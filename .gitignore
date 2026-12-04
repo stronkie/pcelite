@@ -1,0 +1,4 @@
+.godot/
+build/
+art_override/
+*.tmp

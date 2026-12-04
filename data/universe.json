@@ -1,0 +1,8319 @@
+{
+ "systems": [
+  {
+   "id": 0,
+   "name": "SOL",
+   "key": "SOL",
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0,
+   "star": 0,
+   "econ": 0,
+   "gov": 6,
+   "tech": 15,
+   "pop": 120,
+   "planets": [
+    {
+     "name": "EARTH",
+     "colour": [
+      0.13333333333333333,
+      0.4,
+      0.8
+     ],
+     "port": "LONDON SPACEPORT",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    },
+    {
+     "name": "MARS",
+     "colour": [
+      0.8,
+      0.3333333333333333,
+      0.13333333333333333
+     ],
+     "port": "OLYMPUS PORT",
+     "pos": [
+      -230000,
+      60000,
+      170000
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "GATEWAY STATION",
+   "belt": "CERES BELT",
+   "desc": "THE CRADLE OF HUMANITY. EARTH AND MARS ARE THE HEART OF THE FEDERATION.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": [
+    140000,
+    -30000,
+    -120000
+   ],
+   "sun_size": 50000,
+   "sun_colour": [
+    1.0,
+    0.9333333333333333,
+    0.4
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "FREEPORT ONE",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP INDOMITABLE",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": 1,
+   "name": "ALPHA CENTAURI",
+   "key": "ALPHA CENTAURI",
+   "x": -1.6338523871658615,
+   "y": -1.3661126412038234,
+   "z": -3.8159091483544954,
+   "star": 0,
+   "econ": 5,
+   "gov": 6,
+   "tech": 12,
+   "pop": 40,
+   "planets": [
+    {
+     "name": "NEW EDEN",
+     "colour": [
+      0.2,
+      0.6666666666666666,
+      0.26666666666666666
+     ],
+     "port": "EDEN LANDING",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    },
+    {
+     "name": "PROXIMA B",
+     "colour": [
+      0.6,
+      0.4,
+      0.26666666666666666
+     ],
+     "port": "PROXIMA OUTPOST",
+     "pos": [
+      210000,
+      -50000,
+      260000
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "CENTAURI HIGH",
+   "belt": "CENTAURI BELT",
+   "desc": "THE FIRST COLONY. FAMOUS FOR ITS FRUIT AND THE ORCHARDS OF NEW EDEN.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": [
+    -150000,
+    40000,
+    -140000
+   ],
+   "sun_size": 50000,
+   "sun_colour": [
+    1.0,
+    0.9333333333333333,
+    0.4
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "RIDGEWAY OUTPOST",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP RESOLUTE",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": 2,
+   "name": "BARNARD'S STAR",
+   "key": "BARNARDS STAR",
+   "x": -0.05701999693435696,
+   "y": -5.9398269519638065,
+   "z": 0.48662562681588434,
+   "star": 2,
+   "econ": 2,
+   "gov": 2,
+   "tech": 8,
+   "pop": 6,
+   "planets": [
+    {
+     "name": "BARNARD B",
+     "colour": [
+      0.5333333333333333,
+      0.6666666666666666,
+      0.7333333333333333
+     ],
+     "port": "ICEHOLD",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "BARNARD RELAY",
+   "belt": "BARNARD DRIFT",
+   "desc": "A COLD RED DWARF. MINERS AND DRIFTERS WORK THE ICE. STRANGE SIGNALS REPORTED.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": [
+    120000,
+    60000,
+    150000
+   ],
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "MINERS HAVEN",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    }
+   ],
+   "links": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": 3,
+   "name": "WOLF 359",
+   "key": "WOLF 359",
+   "x": -7.503449228657514,
+   "y": 2.134464325876537,
+   "z": 0.9601623375864033,
+   "star": 2,
+   "econ": 3,
+   "gov": 0,
+   "tech": 6,
+   "pop": 3,
+   "planets": [
+    {
+     "name": "CINDER",
+     "colour": [
+      0.5333333333333333,
+      0.2,
+      0.2
+     ],
+     "port": "ASHFALL",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "FREEPORT 359",
+   "belt": "THE SCRAPYARD",
+   "desc": "NO LAW HERE. PIRATES OF THE BLACK NOVA GANG SELL STOLEN GOODS AT FREEPORT 359.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": [
+    -130000,
+    -60000,
+    130000
+   ],
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "PIONEER POST",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    8,
+    10,
+    92
+   ]
+  },
+  {
+   "id": 4,
+   "name": "LALANDE 21185",
+   "key": "LALANDE 21185",
+   "x": -6.521226925167789,
+   "y": 1.6460878735709914,
+   "z": 4.880583377317635,
+   "star": 2,
+   "econ": 4,
+   "gov": 3,
+   "tech": 7,
+   "pop": 5,
+   "planets": [
+    {
+     "name": "LALANDE B",
+     "colour": [
+      0.5333333333333333,
+      0.4,
+      0.2
+     ],
+     "port": "DUSTBOWL",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "LALANDE OUTPOST",
+   "belt": null,
+   "desc": "A HARSH DICTATORSHIP OF FARMERS. THE GOVERNOR WATCHES EVERY SHIP.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "NEWHOPE DEPOT",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP VANGUARD",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    9,
+    12
+   ]
+  },
+  {
+   "id": 5,
+   "name": "SIRIUS",
+   "key": "SIRIUS",
+   "x": -1.6121589026646292,
+   "y": 8.077237729498151,
+   "z": -2.4736964918378224,
+   "star": 4,
+   "econ": 0,
+   "gov": 6,
+   "tech": 15,
+   "pop": 30,
+   "planets": [
+    {
+     "name": "SIRIUS PRIME",
+     "colour": [
+      0.6666666666666666,
+      0.6666666666666666,
+      0.7333333333333333
+     ],
+     "port": "FLEET YARDS",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "ADMIRALTY STATION",
+   "belt": null,
+   "desc": "HOME OF THE FEDERAL NAVY. THE BRIGHTEST STAR IN EARTHS SKY. SHIPYARDS GALORE.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": null,
+   "sun_size": 65000,
+   "sun_colour": [
+    0.8,
+    0.8666666666666667,
+    1.0
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "CINDER DOCK",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP DAUNTLESS",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    14,
+    16,
+    18
+   ]
+  },
+  {
+   "id": 6,
+   "name": "LUYTEN 726-8",
+   "key": "LUYTEN 726-8",
+   "x": 7.541943776175599,
+   "y": 3.4775487554557514,
+   "z": -2.6904718415984767,
+   "star": 2,
+   "econ": 2,
+   "gov": 1,
+   "tech": 6,
+   "pop": 4,
+   "planets": [
+    {
+     "name": "BLAZE",
+     "colour": [
+      0.6666666666666666,
+      0.3333333333333333,
+      0.13333333333333333
+     ],
+     "port": "EMBER CITY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "FLARE STATION",
+   "belt": null,
+   "desc": "UV CETI FLARES WITHOUT WARNING. THE FEUDAL LORDS HERE LIVE UNDERGROUND.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "BRIGHTWATER",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    20,
+    22,
+    24,
+    90
+   ]
+  },
+  {
+   "id": 7,
+   "name": "ROSS 154",
+   "key": "ROSS 154",
+   "x": 1.9135017716984628,
+   "y": -8.664041941759834,
+   "z": -3.9195520408757587,
+   "star": 2,
+   "econ": 6,
+   "gov": 4,
+   "tech": 5,
+   "pop": 3,
+   "planets": [
+    {
+     "name": "ROSS 154 B",
+     "colour": [
+      0.4,
+      0.6666666666666666,
+      0.4
+     ],
+     "port": "COMMUNE ONE",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "ROSS DEPOT",
+   "belt": null,
+   "desc": "A QUIET FARMING COMMUNE. GOOD FOOD, CHEAP AND PLENTIFUL.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "HALCYON POST",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    }
+   ],
+   "links": [
+    7,
+    26,
+    28
+   ]
+  },
+  {
+   "id": 8,
+   "name": "ROSS 248",
+   "key": "ROSS 248",
+   "x": 7.365368528834576,
+   "y": -0.5823618636050458,
+   "z": 7.176503403069748,
+   "star": 2,
+   "econ": 7,
+   "gov": 5,
+   "tech": 4,
+   "pop": 1,
+   "planets": [
+    {
+     "name": "VOYAGER",
+     "colour": [
+      0.3333333333333333,
+      0.4666666666666667,
+      0.6
+     ],
+     "port": "VOYAGER POINT",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "VOYAGER DOCK",
+   "belt": null,
+   "desc": "NAMED AFTER THE OLD PROBE THAT WILL PASS HERE ONE DAY. A SLEEPY BACKWATER.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "KESTREL YARD",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    }
+   ],
+   "links": [
+    30,
+    32,
+    34
+   ]
+  },
+  {
+   "id": 9,
+   "name": "EPSILON ERIDANI",
+   "key": "EPSILON ERIDANI",
+   "x": 6.181852131933776,
+   "y": 8.273482850327005,
+   "z": -1.719036283575995,
+   "star": 1,
+   "econ": 1,
+   "gov": 6,
+   "tech": 13,
+   "pop": 25,
+   "planets": [
+    {
+     "name": "NEW TRITON",
+     "colour": [
+      0.4,
+      0.7333333333333333,
+      0.8
+     ],
+     "port": "TRITON CITY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    },
+    {
+     "name": "AEGIR",
+     "colour": [
+      0.7333333333333333,
+      0.5333333333333333,
+      0.26666666666666666
+     ],
+     "port": null,
+     "pos": [
+      210000,
+      -50000,
+      260000
+     ],
+     "radius": 44000,
+     "giant": true
+    }
+   ],
+   "station": "ERIDANI STATION",
+   "belt": "ERIDANI BELT",
+   "desc": "BUSY FACTORY WORLD UNDER THE GAS GIANT AEGIR. RICH DEBRIS BELTS FOR MINERS.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": [
+    -150000,
+    40000,
+    -140000
+   ],
+   "sun_size": 40000,
+   "sun_colour": [
+    1.0,
+    0.6666666666666666,
+    0.26666666666666666
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "LONGREACH",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP SENTINEL",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    21,
+    36,
+    38,
+    40
+   ]
+  },
+  {
+   "id": 10,
+   "name": "LACAILLE 9352",
+   "key": "LACAILLE 9352",
+   "x": 8.43210478705925,
+   "y": -2.0295583268057467,
+   "z": -6.266618055869202,
+   "star": 2,
+   "econ": 4,
+   "gov": 5,
+   "tech": 7,
+   "pop": 6,
+   "planets": [
+    {
+     "name": "LACAILLE B",
+     "colour": [
+      0.4666666666666667,
+      0.6666666666666666,
+      0.3333333333333333
+     ],
+     "port": "SOUTHERN CROSS",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "LACAILLE HUB",
+   "belt": null,
+   "desc": "FARMS UNDER DOMES ON A WINDY WORLD. A MEMBER OF THE OUTER CONFEDERACY.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "SILVERTON",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP VALIANT",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    23,
+    42,
+    44,
+    46,
+    48,
+    98
+   ]
+  },
+  {
+   "id": 11,
+   "name": "ROSS 128",
+   "key": "ROSS 128",
+   "x": -10.993161600151678,
+   "y": 0.5889542308636695,
+   "z": 0.15372360553398945,
+   "star": 2,
+   "econ": 5,
+   "gov": 7,
+   "tech": 9,
+   "pop": 12,
+   "planets": [
+    {
+     "name": "ROSS 128 B",
+     "colour": [
+      0.26666666666666666,
+      0.6666666666666666,
+      0.3333333333333333
+     ],
+     "port": "QUIET HARBOR",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "ROSS 128 STATION",
+   "belt": null,
+   "desc": "A TEMPERATE WORLD OWNED BY THE ROSS CORPORATION. FINE WINES AND LIQUORS.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "DRIFTWOOD POINT",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP BULWARK",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    11
+   ]
+  },
+  {
+   "id": 12,
+   "name": "EZ AQUARII",
+   "key": "EZ AQUARII",
+   "x": 10.03753193720858,
+   "y": -3.7254483197456536,
+   "z": -2.928990854615639,
+   "star": 2,
+   "econ": 6,
+   "gov": 3,
+   "tech": 5,
+   "pop": 4,
+   "planets": [
+    {
+     "name": "AQUARIUS DEEP",
+     "colour": [
+      0.2,
+      0.4666666666666667,
+      0.7333333333333333
+     ],
+     "port": "DEEPWATER",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "TRIPLE STAR STATION",
+   "belt": null,
+   "desc": "THREE RED SUNS OVER A WATER WORLD. THE ADMIRAL-DICTATOR RULES THE SEAS.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "FREEPORT ONE",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    }
+   ],
+   "links": [
+    43,
+    50,
+    86,
+    91,
+    100
+   ]
+  },
+  {
+   "id": 13,
+   "name": "PROCYON",
+   "key": "PROCYON",
+   "x": -4.791530527130671,
+   "y": 10.357950348723186,
+   "z": 1.0419691842660832,
+   "star": 3,
+   "econ": 0,
+   "gov": 7,
+   "tech": 14,
+   "pop": 45,
+   "planets": [
+    {
+     "name": "PROCYON IV",
+     "colour": [
+      0.5333333333333333,
+      0.5333333333333333,
+      0.6
+     ],
+     "port": "NEO TOKYO",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "PROCYON STARGATE",
+   "belt": null,
+   "desc": "THE CORPORATE CAPITAL. COMPUTERS AND ROBOTS ARE MADE AND SOLD HERE.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": null,
+   "sun_size": 35000,
+   "sun_colour": [
+    1.0,
+    1.0,
+    0.9333333333333333
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "RIDGEWAY OUTPOST",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP TRIUMPH",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    15,
+    52,
+    54
+   ]
+  },
+  {
+   "id": 14,
+   "name": "61 CYGNI",
+   "key": "61 CYGNI",
+   "x": 6.473056836278004,
+   "y": -6.094569821407622,
+   "z": 7.135527582898273,
+   "star": 1,
+   "econ": 1,
+   "gov": 6,
+   "tech": 12,
+   "pop": 20,
+   "planets": [
+    {
+     "name": "CYGNUS PRIME",
+     "colour": [
+      0.3333333333333333,
+      0.6,
+      0.6666666666666666
+     ],
+     "port": "SWAN LANDING",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "SWAN STATION",
+   "belt": null,
+   "desc": "TWIN ORANGE SUNS. A PROUD INDUSTRIAL WORLD OF ENGINEERS AND MACHINES.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": null,
+   "sun_size": 40000,
+   "sun_colour": [
+    1.0,
+    0.6666666666666666,
+    0.26666666666666666
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "MINERS HAVEN",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP INDOMITABLE",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    31,
+    56,
+    58,
+    60,
+    84
+   ]
+  },
+  {
+   "id": 15,
+   "name": "STRUVE 2398",
+   "key": "STRUVE 2398",
+   "x": 1.0789791088577734,
+   "y": -5.7126126606121,
+   "z": 9.922291099965916,
+   "star": 2,
+   "econ": 7,
+   "gov": 2,
+   "tech": 3,
+   "pop": 1,
+   "planets": [
+    {
+     "name": "STRUVE B",
+     "colour": [
+      0.4666666666666667,
+      0.6,
+      0.4
+     ],
+     "port": "MUDFLATS",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "STRUVE POST",
+   "belt": null,
+   "desc": "A POOR AND CROWDED FARM WORLD. THE CLANS ARGUE ABOUT EVERYTHING.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "PIONEER POST",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    }
+   ],
+   "links": [
+    57,
+    62
+   ]
+  },
+  {
+   "id": 16,
+   "name": "GROOMBRIDGE 34",
+   "key": "GROOMBRIDGE 34",
+   "x": 8.315175386056147,
+   "y": 0.6684145188087878,
+   "z": 8.06046402697584,
+   "star": 2,
+   "econ": 3,
+   "gov": 4,
+   "tech": 8,
+   "pop": 7,
+   "planets": [
+    {
+     "name": "GROOMBRIDGE B",
+     "colour": [
+      0.6,
+      0.4666666666666667,
+      0.4666666666666667
+     ],
+     "port": "RED STAR CITY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "GROOMBRIDGE YARD",
+   "belt": null,
+   "desc": "A COMMUNIST WORKERS STATE. ALLOYS AND MACHINE PARTS FOR THE WHOLE SECTOR.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "NEWHOPE DEPOT",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP RESOLUTE",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    33,
+    64,
+    66,
+    85
+   ]
+  },
+  {
+   "id": 17,
+   "name": "EPSILON INDI",
+   "key": "EPSILON INDI",
+   "x": 5.678450187941219,
+   "y": -3.1681614201304527,
+   "z": -9.930501330701652,
+   "star": 1,
+   "econ": 2,
+   "gov": 0,
+   "tech": 7,
+   "pop": 4,
+   "planets": [
+    {
+     "name": "INDUS",
+     "colour": [
+      0.6666666666666666,
+      0.5333333333333333,
+      0.4
+     ],
+     "port": "BADLANDS",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "INDI STATION",
+   "belt": "INDI DEBRIS",
+   "desc": "LAWLESS AND DANGEROUS. TWO BROWN DWARFS HIDE PIRATE NESTS.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": [
+    -150000,
+    40000,
+    -140000
+   ],
+   "sun_size": 40000,
+   "sun_colour": [
+    1.0,
+    0.6666666666666666,
+    0.26666666666666666
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "CINDER DOCK",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    45,
+    68,
+    82,
+    101
+   ]
+  },
+  {
+   "id": 18,
+   "name": "DX CANCRI",
+   "key": "DX CANCRI",
+   "x": -6.406041965456491,
+   "y": 8.362358702116303,
+   "z": 5.3172909713452885,
+   "star": 2,
+   "econ": 3,
+   "gov": 3,
+   "tech": 6,
+   "pop": 3,
+   "planets": [
+    {
+     "name": "CANCER WORKS",
+     "colour": [
+      0.5333333333333333,
+      0.5333333333333333,
+      0.4666666666666667
+     ],
+     "port": "FOUNDRY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "CANCRI STATION",
+   "belt": null,
+   "desc": "A MILITARY DICTATORSHIP BUILT AROUND THE FOUNDRIES OF CANCER WORKS.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "BRIGHTWATER",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    }
+   ],
+   "links": [
+    13,
+    53,
+    70,
+    93
+   ]
+  },
+  {
+   "id": 19,
+   "name": "TAU CETI",
+   "key": "TAU CETI",
+   "x": 10.29192299899899,
+   "y": 5.02341274476532,
+   "z": -3.2695176063763602,
+   "star": 0,
+   "econ": 4,
+   "gov": 5,
+   "tech": 10,
+   "pop": 15,
+   "planets": [
+    {
+     "name": "TAU CETI E",
+     "colour": [
+      0.8,
+      0.5333333333333333,
+      0.26666666666666666
+     ],
+     "port": "CETI LANDING",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    },
+    {
+     "name": "TAU CETI F",
+     "colour": [
+      0.4,
+      0.5333333333333333,
+      0.7333333333333333
+     ],
+     "port": "FROSTPORT",
+     "pos": [
+      260000,
+      30000,
+      -200000
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "CETI WATCH",
+   "belt": "CETI DISK",
+   "desc": "A SUN LIKE OUR OWN WITH A HUGE DUST DISK. THE FRONTIER OF THE CONFEDERACY.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": [
+    -130000,
+    -60000,
+    130000
+   ],
+   "sun_size": 50000,
+   "sun_colour": [
+    1.0,
+    0.9333333333333333,
+    0.4
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "HALCYON POST",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP VANGUARD",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    25,
+    37,
+    72,
+    94,
+    99
+   ]
+  },
+  {
+   "id": 20,
+   "name": "GLIESE 1061",
+   "key": "GLIESE 1061",
+   "x": 5.021036468995234,
+   "y": 6.910863817951461,
+   "z": -8.399378195244529,
+   "star": 2,
+   "econ": 6,
+   "gov": 1,
+   "tech": 4,
+   "pop": 2,
+   "planets": [
+    {
+     "name": "GLIESE 1061 D",
+     "colour": [
+      0.4,
+      0.6666666666666666,
+      0.5333333333333333
+     ],
+     "port": "BARONY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "GLIESE OUTPOST",
+   "belt": null,
+   "desc": "A FEUDAL BARONY OF HERDERS. VISITORS MUST BOW TO THE BARON.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "KESTREL YARD",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    39,
+    74
+   ]
+  },
+  {
+   "id": 21,
+   "name": "LUYTEN'S STAR",
+   "key": "LUYTENS STAR",
+   "x": -4.521643639203167,
+   "y": 11.276366731807492,
+   "z": 1.1127857519930546,
+   "star": 2,
+   "econ": 5,
+   "gov": 6,
+   "tech": 9,
+   "pop": 8,
+   "planets": [
+    {
+     "name": "LUYTEN B",
+     "colour": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.4
+     ],
+     "port": "LUYTEN POST",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "LUYTEN ORBITAL",
+   "belt": null,
+   "desc": "A GREEN SUPER EARTH. ITS GIANT CROPS FEED HALF THE SECTOR.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "LONGREACH",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP DAUNTLESS",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    17,
+    55,
+    71
+   ]
+  },
+  {
+   "id": 22,
+   "name": "TEEGARDEN'S STAR",
+   "key": "TEEGARDENS STAR",
+   "x": 8.71221001400532,
+   "y": 8.195628816331354,
+   "z": 3.6302981939207877,
+   "star": 2,
+   "econ": 5,
+   "gov": 7,
+   "tech": 10,
+   "pop": 9,
+   "planets": [
+    {
+     "name": "TEEGARDEN B",
+     "colour": [
+      0.26666666666666666,
+      0.7333333333333333,
+      0.4
+     ],
+     "port": "GARDEN CITY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "TEEGARDEN STATION",
+   "belt": null,
+   "desc": "THE MOST EARTH LIKE WORLD KNOWN. THE GARDEN CORPORATION OWNS ALL OF IT.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "SILVERTON",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP SENTINEL",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    41,
+    65,
+    88,
+    95
+   ]
+  },
+  {
+   "id": 23,
+   "name": "KAPTEYN'S STAR",
+   "key": "KAPTEYNS STAR",
+   "x": 1.8979194350882855,
+   "y": 8.868735481034703,
+   "z": -9.074818608950281,
+   "star": 2,
+   "econ": 7,
+   "gov": 2,
+   "tech": 4,
+   "pop": 1,
+   "planets": [
+    {
+     "name": "KAPTEYN B",
+     "colour": [
+      0.6,
+      0.5333333333333333,
+      0.4666666666666667
+     ],
+     "port": "OLD TOWN",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "HALO STATION",
+   "belt": "HALO DRIFT",
+   "desc": "AN ANCIENT STAR FROM THE GALACTIC HALO. RUINS OF AN UNKNOWN RACE WERE FOUND.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": [
+    -130000,
+    -60000,
+    130000
+   ],
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "DRIFTWOOD POINT",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    }
+   ],
+   "links": [
+    19,
+    75
+   ]
+  },
+  {
+   "id": 24,
+   "name": "LACAILLE 8760",
+   "key": "LACAILLE 8760",
+   "x": 7.645686223257283,
+   "y": -6.573426080130104,
+   "z": -8.126256933210957,
+   "star": 2,
+   "econ": 2,
+   "gov": 0,
+   "tech": 6,
+   "pop": 2,
+   "planets": [
+    {
+     "name": "AX MIC B",
+     "colour": [
+      0.5333333333333333,
+      0.4666666666666667,
+      0.4
+     ],
+     "port": "BLACKWATER",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "AX MIC STATION",
+   "belt": null,
+   "desc": "A DEN OF SMUGGLERS. KEEP YOUR SHIELDS UP AND YOUR CARGO HIDDEN.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "FREEPORT ONE",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    27,
+    47,
+    51,
+    69,
+    96
+   ]
+  },
+  {
+   "id": 25,
+   "name": "KRUGER 60",
+   "key": "KRUGER 60",
+   "x": 6.467942513418694,
+   "y": -2.7460338381306126,
+   "z": 11.115193106867409,
+   "star": 2,
+   "econ": 1,
+   "gov": 5,
+   "tech": 11,
+   "pop": 10,
+   "planets": [
+    {
+     "name": "KRUGER B",
+     "colour": [
+      0.5333333333333333,
+      0.6666666666666666,
+      0.6
+     ],
+     "port": "KRUGER CITY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "KRUGER DOCKS",
+   "belt": null,
+   "desc": "A CONFEDERATE INDUSTRIAL HUB. GOOD PRICES FOR FOOD AND MEDICINE.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "RIDGEWAY OUTPOST",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP VALIANT",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    35,
+    59,
+    63,
+    67
+   ]
+  },
+  {
+   "id": 26,
+   "name": "VAN MAANEN'S STAR",
+   "key": "VAN MAANENS STAR",
+   "x": 13.686831044507983,
+   "y": 2.9821265333405167,
+   "z": 1.32002927931126,
+   "star": 3,
+   "econ": 2,
+   "gov": 3,
+   "tech": 9,
+   "pop": 3,
+   "planets": [
+    {
+     "name": "CRUCIBLE",
+     "colour": [
+      0.8,
+      0.4,
+      0.2
+     ],
+     "port": "FURNACE",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "MAANEN STATION",
+   "belt": "WHITE DWARF BELT",
+   "desc": "A WHITE DWARF WITH A MOLTEN WORLD. PLATINUM HUNTERS MINE ITS BELT.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": [
+    120000,
+    60000,
+    150000
+   ],
+   "sun_size": 35000,
+   "sun_colour": [
+    1.0,
+    1.0,
+    0.9333333333333333
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "MINERS HAVEN",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP BULWARK",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    73,
+    89
+   ]
+  },
+  {
+   "id": 27,
+   "name": "WOLF 1061",
+   "key": "WOLF 1061",
+   "x": -5.22926315139932,
+   "y": -12.671447422435556,
+   "z": -3.0808646698400413,
+   "star": 2,
+   "econ": 6,
+   "gov": 6,
+   "tech": 8,
+   "pop": 6,
+   "planets": [
+    {
+     "name": "WOLF 1061 C",
+     "colour": [
+      0.4666666666666667,
+      0.6666666666666666,
+      0.4
+     ],
+     "port": "NEW BERGEN",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "WOLF 1061 STATION",
+   "belt": null,
+   "desc": "A SUPER EARTH ON THE EDGE OF THE HABITABLE ZONE. TUNDRA AND RICE FARMS.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "PIONEER POST",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP TRIUMPH",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    29,
+    76
+   ]
+  },
+  {
+   "id": 28,
+   "name": "GLIESE 1",
+   "key": "GLIESE 1",
+   "x": 11.3009710261814,
+   "y": 0.2663221427473798,
+   "z": -8.627023031248434,
+   "star": 2,
+   "econ": 7,
+   "gov": 1,
+   "tech": 3,
+   "pop": 1,
+   "planets": [
+    {
+     "name": "GLIESE 1 B",
+     "colour": [
+      0.4666666666666667,
+      0.4,
+      0.4
+     ],
+     "port": "THE KEEP",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "GLIESE 1 STATION",
+   "belt": null,
+   "desc": "A POOR FEUDAL WORLD. ITS KNIGHTS STILL DUEL WITH OLD LASERS.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "NEWHOPE DEPOT",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    49,
+    78,
+    83,
+    87,
+    97
+   ]
+  },
+  {
+   "id": 29,
+   "name": "ALTAIR",
+   "key": "ALTAIR",
+   "x": 7.682807932747159,
+   "y": -14.636178751150268,
+   "z": 2.578688393911672,
+   "star": 4,
+   "econ": 0,
+   "gov": 7,
+   "tech": 15,
+   "pop": 35,
+   "planets": [
+    {
+     "name": "ALTAIR IV",
+     "colour": [
+      0.6,
+      0.6,
+      0.8
+     ],
+     "port": "KRELL CITY",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "ALTAIR STATION",
+   "belt": null,
+   "desc": "A FAST SPINNING WHITE STAR. THE HIGH TECH CORPORATIONS OF ALTAIR IV.",
+   "sun_pos": [
+    -600000,
+    -180000,
+    300000
+   ],
+   "belt_pos": null,
+   "sun_size": 65000,
+   "sun_colour": [
+    0.8,
+    0.8666666666666667,
+    1.0
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "CINDER DOCK",
+     "pos": [
+      185143,
+      -38000,
+      229224
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP INDOMITABLE",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    61,
+    80
+   ]
+  },
+  {
+   "id": 30,
+   "name": "GLIESE 581",
+   "key": "GLIESE 581",
+   "x": -13.032369133100815,
+   "y": -15.45361269648134,
+   "z": -2.73919867949584,
+   "star": 2,
+   "econ": 5,
+   "gov": 4,
+   "tech": 8,
+   "pop": 5,
+   "planets": [
+    {
+     "name": "ZARMINA",
+     "colour": [
+      0.3333333333333333,
+      0.6666666666666666,
+      0.3333333333333333
+     ],
+     "port": "ZARMINA BASE",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "GLIESE 581 STATION",
+   "belt": null,
+   "desc": "ZARMINAS WORLD. A COMMUNE OF FARMERS FAR FROM THE CENTRE OF THINGS.",
+   "sun_pos": [
+    300000,
+    450000,
+    -380000
+   ],
+   "belt_pos": null,
+   "sun_size": 27500,
+   "sun_colour": [
+    0.9333333333333333,
+    0.4,
+    0.2
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "BRIGHTWATER",
+     "pos": [
+      -158101,
+      102000,
+      -228368
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP RESOLUTE",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    77
+   ]
+  },
+  {
+   "id": 31,
+   "name": "VEGA",
+   "key": "VEGA",
+   "x": 3.1319598194917893,
+   "y": -19.266277425385937,
+   "z": 15.684482199204192,
+   "star": 4,
+   "econ": 1,
+   "gov": 6,
+   "tech": 14,
+   "pop": 22,
+   "planets": [
+    {
+     "name": "VEGA PRIME",
+     "colour": [
+      0.4666666666666667,
+      0.6666666666666666,
+      0.8666666666666667
+     ],
+     "port": "VEGA STARPORT",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    }
+   ],
+   "station": "VEGA STATION",
+   "belt": "VEGA DISK",
+   "desc": "A BRILLIANT BLUE STAR. TOURISTS COME TO SEE THE DUST DISK FROM THE STATION.",
+   "sun_pos": [
+    -420000,
+    300000,
+    -480000
+   ],
+   "belt_pos": [
+    -130000,
+    -60000,
+    130000
+   ],
+   "sun_size": 65000,
+   "sun_colour": [
+    0.8,
+    0.8666666666666667,
+    1.0
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "HALCYON POST",
+     "pos": [
+      228426,
+      42000,
+      -175712
+     ]
+    },
+    {
+     "kind": "battleship",
+     "name": "NAVY BATTLESHIP VANGUARD",
+     "pos": [
+      -14000,
+      4000,
+      -70000
+     ]
+    }
+   ],
+   "links": [
+    81
+   ]
+  },
+  {
+   "id": 32,
+   "name": "FOMALHAUT",
+   "key": "FOMALHAUT",
+   "x": 21.04329727644343,
+   "y": -5.870445646649482,
+   "z": -12.419114607932507,
+   "star": 3,
+   "econ": 3,
+   "gov": 0,
+   "tech": 10,
+   "pop": 4,
+   "planets": [
+    {
+     "name": "FOMALHAUT II",
+     "colour": [
+      0.5333333333333333,
+      0.6666666666666666,
+      0.5333333333333333
+     ],
+     "port": "RINGSIDE",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "radius": 24000,
+     "giant": false
+    },
+    {
+     "name": "DAGON",
+     "colour": [
+      0.6666666666666666,
+      0.6,
+      0.4
+     ],
+     "port": null,
+     "pos": [
+      -230000,
+      60000,
+      170000
+     ],
+     "radius": 44000,
+     "giant": true
+    }
+   ],
+   "station": "FOMALHAUT STATION",
+   "belt": "FOMALHAUT RING",
+   "desc": "THE GREAT RING OF FOMALHAUT IS FULL OF ICE, ROCK AND PIRATES.",
+   "sun_pos": [
+    520000,
+    240000,
+    420000
+   ],
+   "belt_pos": [
+    140000,
+    -30000,
+    -120000
+   ],
+   "sun_size": 35000,
+   "sun_colour": [
+    1.0,
+    1.0,
+    0.9333333333333333
+   ],
+   "bases": [
+    {
+     "kind": "outpost",
+     "name": "KESTREL YARD",
+     "pos": [
+      -198518,
+      72000,
+      146730
+     ]
+    },
+    {
+     "kind": "pirbase",
+     "name": "BLACK NOVA ROCK",
+     "pos": [
+      -160000,
+      -30000,
+      150000
+     ]
+    }
+   ],
+   "links": [
+    79
+   ]
+  }
+ ],
+ "goods": [
+  {
+   "name": "FOOD",
+   "base": 80,
+   "grad": -6,
+   "range": 12
+  },
+  {
+   "name": "TEXTILES",
+   "base": 120,
+   "grad": -4,
+   "range": 16
+  },
+  {
+   "name": "RADIOACTIVES",
+   "base": 300,
+   "grad": -5,
+   "range": 30
+  },
+  {
+   "name": "LIQUOR",
+   "base": 380,
+   "grad": -9,
+   "range": 30
+  },
+  {
+   "name": "LUXURIES",
+   "base": 700,
+   "grad": 14,
+   "range": 60
+  },
+  {
+   "name": "MEDICINE",
+   "base": 450,
+   "grad": 18,
+   "range": 50
+  },
+  {
+   "name": "COMPUTERS",
+   "base": 600,
+   "grad": 30,
+   "range": 60
+  },
+  {
+   "name": "MACHINERY",
+   "base": 450,
+   "grad": 16,
+   "range": 40
+  },
+  {
+   "name": "ALLOYS",
+   "base": 320,
+   "grad": 8,
+   "range": 24
+  },
+  {
+   "name": "FIREARMS",
+   "base": 650,
+   "grad": 20,
+   "range": 60
+  },
+  {
+   "name": "MINERALS",
+   "base": 100,
+   "grad": 3,
+   "range": 10
+  },
+  {
+   "name": "PLATINUM",
+   "base": 1600,
+   "grad": 10,
+   "range": 150
+  }
+ ],
+ "equip": [
+  {
+   "name": "FUEL (FILL THE TANK)",
+   "price": 0,
+   "tech": 1
+  },
+  {
+   "name": "MISSILE",
+   "price": 30,
+   "tech": 2
+  },
+  {
+   "name": "LARGE CARGO BAY  +15T",
+   "price": 400,
+   "tech": 3
+  },
+  {
+   "name": "ECM SYSTEM",
+   "price": 600,
+   "tech": 4
+  },
+  {
+   "name": "FUEL AND CARGO SCOOPS",
+   "price": 400,
+   "tech": 4
+  },
+  {
+   "name": "PULSE LASER",
+   "price": 400,
+   "tech": 3
+  },
+  {
+   "name": "BEAM LASER",
+   "price": 1000,
+   "tech": 6
+  },
+  {
+   "name": "MINING LASER",
+   "price": 800,
+   "tech": 5
+  },
+  {
+   "name": "MILITARY LASER",
+   "price": 6000,
+   "tech": 10
+  },
+  {
+   "name": "SHIELD BOOSTER",
+   "price": 1500,
+   "tech": 8
+  },
+  {
+   "name": "DOCKING COMPUTER",
+   "price": 1500,
+   "tech": 9
+  },
+  {
+   "name": "SHIELD BATTERY  (B)",
+   "price": 100,
+   "tech": 2
+  },
+  {
+   "name": "NANOBOTS  (R REPAIRS)",
+   "price": 150,
+   "tech": 3
+  },
+  {
+   "name": "SPACE MINE  (K DROPS)",
+   "price": 250,
+   "tech": 5
+  },
+  {
+   "name": "CRUISE DISRUPTOR  (V)",
+   "price": 400,
+   "tech": 7
+  },
+  {
+   "name": "REPAIR THE HULL",
+   "price": 0,
+   "tech": 1
+  }
+ ],
+ "ships": [
+  {
+   "name": "SPARROW MK II  STARTER",
+   "price": 8000,
+   "cargo": 20,
+   "speed": 32,
+   "hull": 100,
+   "shield": 64,
+   "missiles": 3,
+   "model": "sparrow",
+   "tech": 1,
+   "guns": 1,
+   "turret": 0
+  },
+  {
+   "name": "FALCON  LIGHT FIGHTER",
+   "price": 40000,
+   "cargo": 25,
+   "speed": 46,
+   "hull": 130,
+   "shield": 96,
+   "missiles": 4,
+   "model": "falcon",
+   "tech": 6,
+   "guns": 2,
+   "turret": 0
+  },
+  {
+   "name": "CONDOR  HEAVY FIGHTER",
+   "price": 90000,
+   "cargo": 35,
+   "speed": 36,
+   "hull": 240,
+   "shield": 140,
+   "missiles": 6,
+   "model": "condor",
+   "tech": 9,
+   "guns": 2,
+   "turret": 1
+  },
+  {
+   "name": "MULE  FREIGHTER",
+   "price": 70000,
+   "cargo": 110,
+   "speed": 26,
+   "hull": 260,
+   "shield": 90,
+   "missiles": 2,
+   "model": "mule",
+   "tech": 5,
+   "guns": 1,
+   "turret": 1
+  },
+  {
+   "name": "VALKYRIE  VERY HEAVY",
+   "price": 220000,
+   "cargo": 30,
+   "speed": 40,
+   "hull": 320,
+   "shield": 180,
+   "missiles": 8,
+   "model": "valkyrie",
+   "tech": 12,
+   "guns": 3,
+   "turret": 1
+  }
+ ],
+ "links": [
+  {
+   "src": 0,
+   "dst": 1,
+   "kind": 1,
+   "rev": 1,
+   "pos": [
+    -129890,
+    -49098,
+    -303362
+   ]
+  },
+  {
+   "src": 1,
+   "dst": 0,
+   "kind": 1,
+   "rev": 0,
+   "pos": [
+    270910,
+    -40901,
+    188434
+   ]
+  },
+  {
+   "src": 0,
+   "dst": 2,
+   "kind": 1,
+   "rev": 3,
+   "pos": [
+    -258915,
+    -17819,
+    204603
+   ]
+  },
+  {
+   "src": 2,
+   "dst": 0,
+   "kind": 1,
+   "rev": 2,
+   "pos": [
+    38404,
+    -27180,
+    -327757
+   ]
+  },
+  {
+   "src": 1,
+   "dst": 2,
+   "kind": 1,
+   "rev": 5,
+   "pos": [
+    260494,
+    -13721,
+    202589
+   ]
+  },
+  {
+   "src": 2,
+   "dst": 1,
+   "kind": 1,
+   "rev": 4,
+   "pos": [
+    -113555,
+    13721,
+    -309846
+   ]
+  },
+  {
+   "src": 2,
+   "dst": 7,
+   "kind": 1,
+   "rev": 7,
+   "pos": [
+    134723,
+    36827,
+    -301246
+   ]
+  },
+  {
+   "src": 7,
+   "dst": 2,
+   "kind": 1,
+   "rev": 6,
+   "pos": [
+    -245603,
+    -36827,
+    220405
+   ]
+  },
+  {
+   "src": 3,
+   "dst": 4,
+   "kind": 1,
+   "rev": 9,
+   "pos": [
+    283058,
+    -46465,
+    169639
+   ]
+  },
+  {
+   "src": 4,
+   "dst": 3,
+   "kind": 1,
+   "rev": 8,
+   "pos": [
+    -80199,
+    -43534,
+    -320106
+   ]
+  },
+  {
+   "src": 3,
+   "dst": 11,
+   "kind": 1,
+   "rev": 11,
+   "pos": [
+    -321526,
+    -4636,
+    -74301
+   ]
+  },
+  {
+   "src": 11,
+   "dst": 3,
+   "kind": 1,
+   "rev": 10,
+   "pos": [
+    321526,
+    -40363,
+    74301
+   ]
+  },
+  {
+   "src": 4,
+   "dst": 18,
+   "kind": 1,
+   "rev": 13,
+   "pos": [
+    285140,
+    20148,
+    166117
+   ]
+  },
+  {
+   "src": 18,
+   "dst": 4,
+   "kind": 1,
+   "rev": 12,
+   "pos": [
+    -84161,
+    -65148,
+    -319087
+   ]
+  },
+  {
+   "src": 5,
+   "dst": 13,
+   "kind": 1,
+   "rev": 15,
+   "pos": [
+    -253254,
+    -38157,
+    211570
+   ]
+  },
+  {
+   "src": 13,
+   "dst": 5,
+   "kind": 1,
+   "rev": 14,
+   "pos": [
+    221345,
+    -51842,
+    -244757
+   ]
+  },
+  {
+   "src": 5,
+   "dst": 21,
+   "kind": 1,
+   "rev": 17,
+   "pos": [
+    -270485,
+    9597,
+    189043
+   ]
+  },
+  {
+   "src": 21,
+   "dst": 5,
+   "kind": 1,
+   "rev": 16,
+   "pos": [
+    207900,
+    -54597,
+    -256276
+   ]
+  },
+  {
+   "src": 5,
+   "dst": 23,
+   "kind": 1,
+   "rev": 19,
+   "pos": [
+    154932,
+    47374,
+    -291369
+   ]
+  },
+  {
+   "src": 23,
+   "dst": 5,
+   "kind": 1,
+   "rev": 18,
+   "pos": [
+    -260048,
+    -47374,
+    203162
+   ]
+  },
+  {
+   "src": 6,
+   "dst": 9,
+   "kind": 1,
+   "rev": 21,
+   "pos": [
+    -268537,
+    -30612,
+    191800
+   ]
+  },
+  {
+   "src": 9,
+   "dst": 6,
+   "kind": 1,
+   "rev": 20,
+   "pos": [
+    268537,
+    -59387,
+    -191800
+   ]
+  },
+  {
+   "src": 6,
+   "dst": 10,
+   "kind": 1,
+   "rev": 23,
+   "pos": [
+    79710,
+    -16521,
+    -320228
+   ]
+  },
+  {
+   "src": 10,
+   "dst": 6,
+   "kind": 1,
+   "rev": 22,
+   "pos": [
+    -282799,
+    -28478,
+    170072
+   ]
+  },
+  {
+   "src": 6,
+   "dst": 19,
+   "kind": 1,
+   "rev": 25,
+   "pos": [
+    322918,
+    49637,
+    -67995
+   ]
+  },
+  {
+   "src": 19,
+   "dst": 6,
+   "kind": 1,
+   "rev": 24,
+   "pos": [
+    -322918,
+    -49637,
+    67995
+   ]
+  },
+  {
+   "src": 7,
+   "dst": 24,
+   "kind": 1,
+   "rev": 27,
+   "pos": [
+    309555,
+    6271,
+    -114348
+   ]
+  },
+  {
+   "src": 24,
+   "dst": 7,
+   "kind": 1,
+   "rev": 26,
+   "pos": [
+    -266044,
+    -51271,
+    195243
+   ]
+  },
+  {
+   "src": 7,
+   "dst": 27,
+   "kind": 1,
+   "rev": 29,
+   "pos": [
+    -327748,
+    32977,
+    38483
+   ]
+  },
+  {
+   "src": 27,
+   "dst": 7,
+   "kind": 1,
+   "rev": 28,
+   "pos": [
+    327748,
+    -32977,
+    -38483
+   ]
+  },
+  {
+   "src": 8,
+   "dst": 14,
+   "kind": 1,
+   "rev": 31,
+   "pos": [
+    -329652,
+    -61536,
+    -15137
+   ]
+  },
+  {
+   "src": 14,
+   "dst": 8,
+   "kind": 1,
+   "rev": 30,
+   "pos": [
+    329652,
+    -28463,
+    15137
+   ]
+  },
+  {
+   "src": 8,
+   "dst": 16,
+   "kind": 1,
+   "rev": 33,
+   "pos": [
+    270506,
+    3752,
+    189013
+   ]
+  },
+  {
+   "src": 16,
+   "dst": 8,
+   "kind": 1,
+   "rev": 32,
+   "pos": [
+    -241568,
+    -48752,
+    -224821
+   ]
+  },
+  {
+   "src": 8,
+   "dst": 25,
+   "kind": 1,
+   "rev": 35,
+   "pos": [
+    -315302,
+    38508,
+    97387
+   ]
+  },
+  {
+   "src": 25,
+   "dst": 8,
+   "kind": 1,
+   "rev": 34,
+   "pos": [
+    73311,
+    -38508,
+    -321753
+   ]
+  },
+  {
+   "src": 9,
+   "dst": 19,
+   "kind": 1,
+   "rev": 37,
+   "pos": [
+    308760,
+    -9750,
+    -116476
+   ]
+  },
+  {
+   "src": 19,
+   "dst": 9,
+   "kind": 1,
+   "rev": 36,
+   "pos": [
+    -308760,
+    9750,
+    116476
+   ]
+  },
+  {
+   "src": 9,
+   "dst": 20,
+   "kind": 1,
+   "rev": 39,
+   "pos": [
+    -56496,
+    40912,
+    -325127
+   ]
+  },
+  {
+   "src": 20,
+   "dst": 9,
+   "kind": 1,
+   "rev": 38,
+   "pos": [
+    269848,
+    -40912,
+    189951
+   ]
+  },
+  {
+   "src": 9,
+   "dst": 22,
+   "kind": 1,
+   "rev": 41,
+   "pos": [
+    250241,
+    -45233,
+    215125
+   ]
+  },
+  {
+   "src": 22,
+   "dst": 9,
+   "kind": 1,
+   "rev": 40,
+   "pos": [
+    -141107,
+    -44766,
+    -298309
+   ]
+  },
+  {
+   "src": 10,
+   "dst": 12,
+   "kind": 1,
+   "rev": 43,
+   "pos": [
+    251635,
+    -5087,
+    213493
+   ]
+  },
+  {
+   "src": 12,
+   "dst": 10,
+   "kind": 1,
+   "rev": 42,
+   "pos": [
+    -143044,
+    -39912,
+    -297385
+   ]
+  },
+  {
+   "src": 10,
+   "dst": 17,
+   "kind": 1,
+   "rev": 45,
+   "pos": [
+    -159620,
+    41584,
+    -288827
+   ]
+  },
+  {
+   "src": 17,
+   "dst": 10,
+   "kind": 1,
+   "rev": 44,
+   "pos": [
+    263297,
+    -41584,
+    198933
+   ]
+  },
+  {
+   "src": 10,
+   "dst": 24,
+   "kind": 1,
+   "rev": 47,
+   "pos": [
+    -128532,
+    -58631,
+    -303939
+   ]
+  },
+  {
+   "src": 24,
+   "dst": 10,
+   "kind": 1,
+   "rev": 46,
+   "pos": [
+    270065,
+    13631,
+    189643
+   ]
+  },
+  {
+   "src": 10,
+   "dst": 28,
+   "kind": 1,
+   "rev": 49,
+   "pos": [
+    254832,
+    6887,
+    -209667
+   ]
+  },
+  {
+   "src": 28,
+   "dst": 10,
+   "kind": 1,
+   "rev": 48,
+   "pos": [
+    -254832,
+    -51887,
+    209667
+   ]
+  },
+  {
+   "src": 12,
+   "dst": 24,
+   "kind": 1,
+   "rev": 51,
+   "pos": [
+    -137961,
+    -8543,
+    -299777
+   ]
+  },
+  {
+   "src": 24,
+   "dst": 12,
+   "kind": 1,
+   "rev": 50,
+   "pos": [
+    247964,
+    53543,
+    217746
+   ]
+  },
+  {
+   "src": 13,
+   "dst": 18,
+   "kind": 1,
+   "rev": 53,
+   "pos": [
+    -262465,
+    -5986,
+    200029
+   ]
+  },
+  {
+   "src": 18,
+   "dst": 13,
+   "kind": 1,
+   "rev": 52,
+   "pos": [
+    116583,
+    5986,
+    -308720
+   ]
+  },
+  {
+   "src": 13,
+   "dst": 21,
+   "kind": 1,
+   "rev": 55,
+   "pos": [
+    319194,
+    47755,
+    83754
+   ]
+  },
+  {
+   "src": 21,
+   "dst": 13,
+   "kind": 1,
+   "rev": 54,
+   "pos": [
+    -319194,
+    -2755,
+    -83754
+   ]
+  },
+  {
+   "src": 14,
+   "dst": 15,
+   "kind": 1,
+   "rev": 57,
+   "pos": [
+    -293184,
+    1145,
+    151469
+   ]
+  },
+  {
+   "src": 15,
+   "dst": 14,
+   "kind": 1,
+   "rev": 56,
+   "pos": [
+    293184,
+    -46145,
+    -151469
+   ]
+  },
+  {
+   "src": 14,
+   "dst": 25,
+   "kind": 1,
+   "rev": 59,
+   "pos": [
+    -286000,
+    55045,
+    164632
+   ]
+  },
+  {
+   "src": 25,
+   "dst": 14,
+   "kind": 1,
+   "rev": 58,
+   "pos": [
+    424,
+    -10045,
+    -329999
+   ]
+  },
+  {
+   "src": 14,
+   "dst": 29,
+   "kind": 1,
+   "rev": 61,
+   "pos": [
+    84675,
+    -70624,
+    -318951
+   ]
+  },
+  {
+   "src": 29,
+   "dst": 14,
+   "kind": 1,
+   "rev": 60,
+   "pos": [
+    -285407,
+    -19375,
+    165658
+   ]
+  },
+  {
+   "src": 15,
+   "dst": 25,
+   "kind": 1,
+   "rev": 63,
+   "pos": [
+    322200,
+    8899,
+    71322
+   ]
+  },
+  {
+   "src": 25,
+   "dst": 15,
+   "kind": 1,
+   "rev": 62,
+   "pos": [
+    -322200,
+    36100,
+    -71322
+   ]
+  },
+  {
+   "src": 16,
+   "dst": 22,
+   "kind": 1,
+   "rev": 65,
+   "pos": [
+    29456,
+    22581,
+    -328682
+   ]
+  },
+  {
+   "src": 22,
+   "dst": 16,
+   "kind": 1,
+   "rev": 64,
+   "pos": [
+    -253242,
+    -22581,
+    211584
+   ]
+  },
+  {
+   "src": 16,
+   "dst": 25,
+   "kind": 1,
+   "rev": 67,
+   "pos": [
+    -294454,
+    34756,
+    148985
+   ]
+  },
+  {
+   "src": 25,
+   "dst": 16,
+   "kind": 1,
+   "rev": 66,
+   "pos": [
+    170761,
+    -34756,
+    -282383
+   ]
+  },
+  {
+   "src": 17,
+   "dst": 24,
+   "kind": 1,
+   "rev": 69,
+   "pos": [
+    271878,
+    -10215,
+    187034
+   ]
+  },
+  {
+   "src": 24,
+   "dst": 17,
+   "kind": 1,
+   "rev": 68,
+   "pos": [
+    -243202,
+    -34784,
+    -223052
+   ]
+  },
+  {
+   "src": 18,
+   "dst": 21,
+   "kind": 1,
+   "rev": 71,
+   "pos": [
+    134965,
+    53742,
+    -301138
+   ]
+  },
+  {
+   "src": 21,
+   "dst": 18,
+   "kind": 1,
+   "rev": 70,
+   "pos": [
+    -245781,
+    36257,
+    220207
+   ]
+  },
+  {
+   "src": 19,
+   "dst": 26,
+   "kind": 1,
+   "rev": 73,
+   "pos": [
+    261773,
+    38876,
+    200934
+   ]
+  },
+  {
+   "src": 26,
+   "dst": 19,
+   "kind": 1,
+   "rev": 72,
+   "pos": [
+    -196247,
+    -38876,
+    -265305
+   ]
+  },
+  {
+   "src": 20,
+   "dst": 23,
+   "kind": 1,
+   "rev": 75,
+   "pos": [
+    -322543,
+    5873,
+    -69756
+   ]
+  },
+  {
+   "src": 23,
+   "dst": 20,
+   "kind": 1,
+   "rev": 74,
+   "pos": [
+    322543,
+    -5873,
+    69756
+   ]
+  },
+  {
+   "src": 27,
+   "dst": 30,
+   "kind": 1,
+   "rev": 77,
+   "pos": [
+    -329684,
+    -8346,
+    14435
+   ]
+  },
+  {
+   "src": 30,
+   "dst": 27,
+   "kind": 1,
+   "rev": 76,
+   "pos": [
+    329684,
+    -36653,
+    -14435
+   ]
+  },
+  {
+   "src": 28,
+   "dst": 32,
+   "kind": 1,
+   "rev": 79,
+   "pos": [
+    307525,
+    -18410,
+    -119700
+   ]
+  },
+  {
+   "src": 32,
+   "dst": 28,
+   "kind": 1,
+   "rev": 78,
+   "pos": [
+    -307525,
+    -26589,
+    119700
+   ]
+  },
+  {
+   "src": 29,
+   "dst": 31,
+   "kind": 1,
+   "rev": 81,
+   "pos": [
+    -256997,
+    -13890,
+    207008
+   ]
+  },
+  {
+   "src": 31,
+   "dst": 29,
+   "kind": 1,
+   "rev": 80,
+   "pos": [
+    108248,
+    -31109,
+    -311740
+   ]
+  },
+  {
+   "src": 17,
+   "dst": 28,
+   "kind": 2,
+   "rev": 83,
+   "pos": [
+    379923,
+    55303,
+    88078
+   ]
+  },
+  {
+   "src": 28,
+   "dst": 17,
+   "kind": 2,
+   "rev": 82,
+   "pos": [
+    -379923,
+    34696,
+    -88078
+   ]
+  },
+  {
+   "src": 14,
+   "dst": 16,
+   "kind": 2,
+   "rev": 85,
+   "pos": [
+    348532,
+    20288,
+    174999
+   ]
+  },
+  {
+   "src": 16,
+   "dst": 14,
+   "kind": 2,
+   "rev": 84,
+   "pos": [
+    -348532,
+    -65288,
+    -174999
+   ]
+  },
+  {
+   "src": 12,
+   "dst": 28,
+   "kind": 2,
+   "rev": 87,
+   "pos": [
+    84425,
+    56975,
+    -380752
+   ]
+  },
+  {
+   "src": 28,
+   "dst": 12,
+   "kind": 2,
+   "rev": 86,
+   "pos": [
+    -328930,
+    -56975,
+    209534
+   ]
+  },
+  {
+   "src": 22,
+   "dst": 26,
+   "kind": 2,
+   "rev": 89,
+   "pos": [
+    353716,
+    29359,
+    -164269
+   ]
+  },
+  {
+   "src": 26,
+   "dst": 22,
+   "kind": 2,
+   "rev": 88,
+   "pos": [
+    -353716,
+    15640,
+    164269
+   ]
+  },
+  {
+   "src": 6,
+   "dst": 12,
+   "kind": 2,
+   "rev": 91,
+   "pos": [
+    388230,
+    -66608,
+    -37105
+   ]
+  },
+  {
+   "src": 12,
+   "dst": 6,
+   "kind": 2,
+   "rev": 90,
+   "pos": [
+    -388230,
+    -23391,
+    37105
+   ]
+  },
+  {
+   "src": 3,
+   "dst": 18,
+   "kind": 2,
+   "rev": 93,
+   "pos": [
+    281188,
+    63683,
+    270246
+   ]
+  },
+  {
+   "src": 18,
+   "dst": 3,
+   "kind": 2,
+   "rev": 92,
+   "pos": [
+    -95252,
+    -63683,
+    -378189
+   ]
+  },
+  {
+   "src": 19,
+   "dst": 22,
+   "kind": 2,
+   "rev": 95,
+   "pos": [
+    -330361,
+    -35483,
+    207270
+   ]
+  },
+  {
+   "src": 22,
+   "dst": 19,
+   "kind": 2,
+   "rev": 94,
+   "pos": [
+    87038,
+    -54516,
+    -380163
+   ]
+  },
+  {
+   "src": 24,
+   "dst": 28,
+   "kind": 2,
+   "rev": 97,
+   "pos": [
+    386390,
+    20519,
+    -52934
+   ]
+  },
+  {
+   "src": 28,
+   "dst": 24,
+   "kind": 2,
+   "rev": 96,
+   "pos": [
+    -386390,
+    -20519,
+    52934
+   ]
+  },
+  {
+   "src": 10,
+   "dst": 19,
+   "kind": 2,
+   "rev": 99,
+   "pos": [
+    289010,
+    66158,
+    261864
+   ]
+  },
+  {
+   "src": 19,
+   "dst": 10,
+   "kind": 2,
+   "rev": 98,
+   "pos": [
+    -205635,
+    -21158,
+    -331382
+   ]
+  },
+  {
+   "src": 12,
+   "dst": 17,
+   "kind": 2,
+   "rev": 101,
+   "pos": [
+    -206125,
+    1671,
+    -331077
+   ]
+  },
+  {
+   "src": 17,
+   "dst": 12,
+   "kind": 2,
+   "rev": 100,
+   "pos": [
+    289398,
+    -46671,
+    261435
+   ]
+  }
+ ],
+ "models": {
+  "sparrow": {
+   "pts": [
+    [
+     18,
+     2,
+     54
+    ],
+    [
+     -18,
+     2,
+     54
+    ],
+    [
+     0,
+     14,
+     6
+    ],
+    [
+     62,
+     -2,
+     -26
+    ],
+    [
+     -62,
+     -2,
+     -26
+    ],
+    [
+     22,
+     12,
+     -30
+    ],
+    [
+     -22,
+     12,
+     -30
+    ],
+    [
+     26,
+     -9,
+     -30
+    ],
+    [
+     -26,
+     -9,
+     -30
+    ],
+    [
+     0,
+     -9,
+     22
+    ],
+    [
+     36,
+     2,
+     -30
+    ],
+    [
+     -36,
+     2,
+     -30
+    ],
+    [
+     -14,
+     5,
+     -30
+    ],
+    [
+     -4,
+     5,
+     -30
+    ],
+    [
+     -4,
+     -2,
+     -30
+    ],
+    [
+     -14,
+     -2,
+     -30
+    ],
+    [
+     4,
+     5,
+     -30
+    ],
+    [
+     14,
+     5,
+     -30
+    ],
+    [
+     14,
+     -2,
+     -30
+    ],
+    [
+     4,
+     -2,
+     -30
+    ]
+   ],
+   "faces": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     9,
+     0,
+     1
+    ],
+    [
+     2,
+     0,
+     5
+    ],
+    [
+     5,
+     0,
+     3
+    ],
+    [
+     3,
+     0,
+     9
+    ],
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     4,
+     1,
+     6
+    ],
+    [
+     9,
+     1,
+     4
+    ],
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     5,
+     3,
+     10
+    ],
+    [
+     7,
+     3,
+     9
+    ],
+    [
+     10,
+     3,
+     7
+    ],
+    [
+     11,
+     4,
+     6
+    ],
+    [
+     9,
+     4,
+     8
+    ],
+    [
+     8,
+     4,
+     11
+    ],
+    [
+     8,
+     11,
+     6,
+     5,
+     10,
+     7
+    ],
+    [
+     8,
+     7,
+     9
+    ]
+   ],
+   "decals": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     12
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     19,
+     16
+    ]
+   ],
+   "radius": 67
+  },
+  "falcon": {
+   "pts": [
+    [
+     0,
+     0,
+     76
+    ],
+    [
+     14,
+     9,
+     -30
+    ],
+    [
+     -14,
+     9,
+     -30
+    ],
+    [
+     46,
+     -3,
+     -42
+    ],
+    [
+     -46,
+     -3,
+     -42
+    ],
+    [
+     12,
+     -8,
+     -40
+    ],
+    [
+     -12,
+     -8,
+     -40
+    ],
+    [
+     0,
+     14,
+     -16
+    ],
+    [
+     -6,
+     4,
+     -34
+    ],
+    [
+     6,
+     4,
+     -34
+    ],
+    [
+     6,
+     -3,
+     -36
+    ],
+    [
+     -6,
+     -3,
+     -36
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     0,
+     5
+    ],
+    [
+     7,
+     0,
+     3
+    ],
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     7
+    ],
+    [
+     5,
+     0,
+     6
+    ],
+    [
+     4,
+     2,
+     1,
+     3
+    ],
+    [
+     7,
+     1,
+     2
+    ],
+    [
+     3,
+     1,
+     7
+    ],
+    [
+     7,
+     2,
+     4
+    ],
+    [
+     4,
+     3,
+     5,
+     6
+    ]
+   ],
+   "decals": [
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   "radius": 76
+  },
+  "condor": {
+   "pts": [
+    [
+     22,
+     14,
+     70
+    ],
+    [
+     -22,
+     14,
+     70
+    ],
+    [
+     22,
+     -14,
+     70
+    ],
+    [
+     -22,
+     -14,
+     70
+    ],
+    [
+     40,
+     22,
+     10
+    ],
+    [
+     -40,
+     22,
+     10
+    ],
+    [
+     40,
+     -20,
+     10
+    ],
+    [
+     -40,
+     -20,
+     10
+    ],
+    [
+     36,
+     22,
+     -70
+    ],
+    [
+     -36,
+     22,
+     -70
+    ],
+    [
+     36,
+     -20,
+     -70
+    ],
+    [
+     -36,
+     -20,
+     -70
+    ],
+    [
+     12,
+     30,
+     -40
+    ],
+    [
+     -12,
+     30,
+     -40
+    ],
+    [
+     0,
+     30,
+     30
+    ],
+    [
+     -20,
+     10,
+     -70
+    ],
+    [
+     -6,
+     10,
+     -70
+    ],
+    [
+     -6,
+     -8,
+     -70
+    ],
+    [
+     -20,
+     -8,
+     -70
+    ],
+    [
+     6,
+     10,
+     -70
+    ],
+    [
+     20,
+     10,
+     -70
+    ],
+    [
+     20,
+     -8,
+     -70
+    ],
+    [
+     6,
+     -8,
+     -70
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     14
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ],
+    [
+     14,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     1,
+     5
+    ],
+    [
+     5,
+     1,
+     14
+    ],
+    [
+     6,
+     2,
+     3,
+     7
+    ],
+    [
+     8,
+     4,
+     6,
+     10
+    ],
+    [
+     12,
+     4,
+     8
+    ],
+    [
+     14,
+     4,
+     12
+    ],
+    [
+     11,
+     7,
+     5,
+     9
+    ],
+    [
+     9,
+     5,
+     13
+    ],
+    [
+     13,
+     5,
+     14
+    ],
+    [
+     11,
+     10,
+     6,
+     7
+    ],
+    [
+     9,
+     8,
+     10,
+     11
+    ],
+    [
+     13,
+     12,
+     8,
+     9
+    ],
+    [
+     14,
+     12,
+     13
+    ]
+   ],
+   "decals": [
+    [
+     15,
+     16
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     22,
+     19
+    ]
+   ],
+   "radius": 81
+  },
+  "talon": {
+   "pts": [
+    [
+     0,
+     0,
+     44
+    ],
+    [
+     34,
+     -2,
+     -24
+    ],
+    [
+     -34,
+     -2,
+     -24
+    ],
+    [
+     8,
+     8,
+     -20
+    ],
+    [
+     -8,
+     8,
+     -20
+    ],
+    [
+     8,
+     -6,
+     -22
+    ],
+    [
+     -8,
+     -6,
+     -22
+    ],
+    [
+     0,
+     10,
+     0
+    ]
+   ],
+   "faces": [
+    [
+     1,
+     0,
+     5
+    ],
+    [
+     7,
+     0,
+     1
+    ],
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     2,
+     0,
+     7
+    ],
+    [
+     5,
+     0,
+     6
+    ],
+    [
+     4,
+     3,
+     1,
+     2
+    ],
+    [
+     2,
+     1,
+     5,
+     6
+    ],
+    [
+     7,
+     1,
+     3
+    ],
+    [
+     4,
+     2,
+     7
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "decals": [],
+   "radius": 44
+  },
+  "corsair": {
+   "pts": [
+    [
+     10,
+     6,
+     50
+    ],
+    [
+     -10,
+     6,
+     50
+    ],
+    [
+     10,
+     -6,
+     50
+    ],
+    [
+     -10,
+     -6,
+     50
+    ],
+    [
+     40,
+     10,
+     -10
+    ],
+    [
+     -40,
+     10,
+     -10
+    ],
+    [
+     40,
+     -10,
+     -10
+    ],
+    [
+     -40,
+     -10,
+     -10
+    ],
+    [
+     24,
+     14,
+     -46
+    ],
+    [
+     -24,
+     14,
+     -46
+    ],
+    [
+     24,
+     -14,
+     -46
+    ],
+    [
+     -24,
+     -14,
+     -46
+    ],
+    [
+     0,
+     20,
+     0
+    ],
+    [
+     0,
+     -18,
+     0
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1,
+     3
+    ],
+    [
+     1,
+     0,
+     12
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ],
+    [
+     12,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     1,
+     5
+    ],
+    [
+     5,
+     1,
+     12
+    ],
+    [
+     13,
+     2,
+     3
+    ],
+    [
+     6,
+     2,
+     13
+    ],
+    [
+     13,
+     3,
+     7
+    ],
+    [
+     8,
+     4,
+     6,
+     10
+    ],
+    [
+     12,
+     4,
+     8
+    ],
+    [
+     11,
+     7,
+     5,
+     9
+    ],
+    [
+     9,
+     5,
+     12
+    ],
+    [
+     10,
+     6,
+     13
+    ],
+    [
+     13,
+     7,
+     11
+    ],
+    [
+     11,
+     9,
+     8,
+     10
+    ],
+    [
+     12,
+     8,
+     9
+    ],
+    [
+     11,
+     10,
+     13
+    ]
+   ],
+   "decals": [],
+   "radius": 53
+  },
+  "lancer": {
+   "pts": [
+    [
+     0,
+     0,
+     58
+    ],
+    [
+     26,
+     0,
+     -30
+    ],
+    [
+     -26,
+     0,
+     -30
+    ],
+    [
+     12,
+     12,
+     -30
+    ],
+    [
+     -12,
+     12,
+     -30
+    ],
+    [
+     12,
+     -10,
+     -30
+    ],
+    [
+     -12,
+     -10,
+     -30
+    ],
+    [
+     0,
+     8,
+     10
+    ],
+    [
+     -8,
+     6,
+     -30
+    ],
+    [
+     8,
+     6,
+     -30
+    ],
+    [
+     8,
+     -4,
+     -30
+    ],
+    [
+     -8,
+     -4,
+     -30
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     5
+    ],
+    [
+     2,
+     0,
+     4
+    ],
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     3
+    ],
+    [
+     4,
+     0,
+     7
+    ],
+    [
+     5,
+     0,
+     6
+    ],
+    [
+     4,
+     3,
+     1,
+     5,
+     6,
+     2
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "decals": [
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   "radius": 58
+  },
+  "hauler": {
+   "pts": [
+    [
+     16,
+     16,
+     90
+    ],
+    [
+     -16,
+     16,
+     90
+    ],
+    [
+     16,
+     -16,
+     90
+    ],
+    [
+     -16,
+     -16,
+     90
+    ],
+    [
+     30,
+     30,
+     -60
+    ],
+    [
+     -30,
+     30,
+     -60
+    ],
+    [
+     30,
+     -30,
+     -60
+    ],
+    [
+     -30,
+     -30,
+     -60
+    ],
+    [
+     30,
+     30,
+     40
+    ],
+    [
+     -30,
+     30,
+     40
+    ],
+    [
+     30,
+     -30,
+     40
+    ],
+    [
+     -30,
+     -30,
+     40
+    ],
+    [
+     -16,
+     16,
+     -60
+    ],
+    [
+     16,
+     16,
+     -60
+    ],
+    [
+     16,
+     -16,
+     -60
+    ],
+    [
+     -16,
+     -16,
+     -60
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1,
+     3
+    ],
+    [
+     9,
+     1,
+     0,
+     8
+    ],
+    [
+     8,
+     0,
+     2,
+     10
+    ],
+    [
+     11,
+     3,
+     1,
+     9
+    ],
+    [
+     10,
+     2,
+     3,
+     11
+    ],
+    [
+     5,
+     4,
+     6,
+     7
+    ],
+    [
+     8,
+     4,
+     5,
+     9
+    ],
+    [
+     6,
+     4,
+     8,
+     10
+    ],
+    [
+     9,
+     5,
+     7,
+     11
+    ],
+    [
+     7,
+     6,
+     10,
+     11
+    ]
+   ],
+   "decals": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "radius": 92
+  },
+  "kharr": {
+   "pts": [
+    [
+     0,
+     0,
+     60
+    ],
+    [
+     50,
+     0,
+     0
+    ],
+    [
+     -50,
+     0,
+     0
+    ],
+    [
+     0,
+     22,
+     0
+    ],
+    [
+     0,
+     -22,
+     0
+    ],
+    [
+     18,
+     0,
+     -40
+    ],
+    [
+     -18,
+     0,
+     -40
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     4
+    ],
+    [
+     2,
+     0,
+     3
+    ],
+    [
+     4,
+     0,
+     2
+    ],
+    [
+     3,
+     1,
+     5
+    ],
+    [
+     5,
+     1,
+     4
+    ],
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     4,
+     2,
+     6
+    ],
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     5,
+     4,
+     6
+    ]
+   ],
+   "decals": [],
+   "radius": 60
+  },
+  "mothership": {
+   "pts": [
+    [
+     0,
+     0,
+     320
+    ],
+    [
+     0,
+     0,
+     -260
+    ],
+    [
+     260,
+     0,
+     0
+    ],
+    [
+     184,
+     99,
+     0
+    ],
+    [
+     0,
+     140,
+     0
+    ],
+    [
+     -184,
+     99,
+     0
+    ],
+    [
+     -260,
+     0,
+     0
+    ],
+    [
+     -184,
+     -99,
+     0
+    ],
+    [
+     0,
+     -140,
+     0
+    ],
+    [
+     184,
+     -99,
+     0
+    ],
+    [
+     139,
+     31,
+     -160
+    ],
+    [
+     57,
+     74,
+     -160
+    ],
+    [
+     -57,
+     74,
+     -160
+    ],
+    [
+     -139,
+     31,
+     -160
+    ],
+    [
+     -139,
+     -31,
+     -160
+    ],
+    [
+     -57,
+     -74,
+     -160
+    ],
+    [
+     57,
+     -74,
+     -160
+    ],
+    [
+     139,
+     -31,
+     -160
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     0,
+     2
+    ],
+    [
+     2,
+     0,
+     9
+    ],
+    [
+     4,
+     0,
+     3
+    ],
+    [
+     5,
+     0,
+     4
+    ],
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     0,
+     6
+    ],
+    [
+     8,
+     0,
+     7
+    ],
+    [
+     9,
+     0,
+     8
+    ],
+    [
+     10,
+     1,
+     11
+    ],
+    [
+     17,
+     1,
+     10
+    ],
+    [
+     11,
+     1,
+     12
+    ],
+    [
+     12,
+     1,
+     13
+    ],
+    [
+     13,
+     1,
+     14
+    ],
+    [
+     14,
+     1,
+     15
+    ],
+    [
+     15,
+     1,
+     16
+    ],
+    [
+     16,
+     1,
+     17
+    ],
+    [
+     3,
+     2,
+     10
+    ],
+    [
+     17,
+     2,
+     9
+    ],
+    [
+     10,
+     2,
+     17
+    ],
+    [
+     4,
+     3,
+     11
+    ],
+    [
+     11,
+     3,
+     10
+    ],
+    [
+     5,
+     4,
+     12
+    ],
+    [
+     12,
+     4,
+     11
+    ],
+    [
+     6,
+     5,
+     13
+    ],
+    [
+     13,
+     5,
+     12
+    ],
+    [
+     7,
+     6,
+     14
+    ],
+    [
+     14,
+     6,
+     13
+    ],
+    [
+     8,
+     7,
+     15
+    ],
+    [
+     15,
+     7,
+     14
+    ],
+    [
+     9,
+     8,
+     16
+    ],
+    [
+     16,
+     8,
+     15
+    ],
+    [
+     17,
+     9,
+     16
+    ]
+   ],
+   "decals": [],
+   "radius": 320
+  },
+  "nightfall": {
+   "pts": [
+    [
+     22,
+     13,
+     110
+    ],
+    [
+     -22,
+     13,
+     110
+    ],
+    [
+     22,
+     -13,
+     110
+    ],
+    [
+     -22,
+     -13,
+     110
+    ],
+    [
+     88,
+     22,
+     -22
+    ],
+    [
+     -88,
+     22,
+     -22
+    ],
+    [
+     88,
+     -22,
+     -22
+    ],
+    [
+     -88,
+     -22,
+     -22
+    ],
+    [
+     53,
+     31,
+     -101
+    ],
+    [
+     -53,
+     31,
+     -101
+    ],
+    [
+     53,
+     -31,
+     -101
+    ],
+    [
+     -53,
+     -31,
+     -101
+    ],
+    [
+     0,
+     44,
+     0
+    ],
+    [
+     0,
+     -40,
+     0
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     12
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ],
+    [
+     12,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     1,
+     5
+    ],
+    [
+     5,
+     1,
+     12
+    ],
+    [
+     13,
+     2,
+     3
+    ],
+    [
+     6,
+     2,
+     13
+    ],
+    [
+     13,
+     3,
+     7
+    ],
+    [
+     8,
+     4,
+     6,
+     10
+    ],
+    [
+     12,
+     4,
+     8
+    ],
+    [
+     11,
+     7,
+     5,
+     9
+    ],
+    [
+     9,
+     5,
+     12
+    ],
+    [
+     10,
+     6,
+     13
+    ],
+    [
+     13,
+     7,
+     11
+    ],
+    [
+     9,
+     8,
+     10,
+     11
+    ],
+    [
+     12,
+     8,
+     9
+    ],
+    [
+     11,
+     10,
+     13
+    ]
+   ],
+   "decals": [],
+   "radius": 118
+  },
+  "station": {
+   "pts": [
+    [
+     -170,
+     -170,
+     0
+    ],
+    [
+     -170,
+     170,
+     0
+    ],
+    [
+     170,
+     -170,
+     0
+    ],
+    [
+     170,
+     170,
+     0
+    ],
+    [
+     -170,
+     0,
+     -170
+    ],
+    [
+     -170,
+     0,
+     170
+    ],
+    [
+     170,
+     0,
+     -170
+    ],
+    [
+     170,
+     0,
+     170
+    ],
+    [
+     0,
+     -170,
+     -170
+    ],
+    [
+     0,
+     -170,
+     170
+    ],
+    [
+     0,
+     170,
+     -170
+    ],
+    [
+     0,
+     170,
+     170
+    ],
+    [
+     -46,
+     14,
+     170
+    ],
+    [
+     46,
+     14,
+     170
+    ],
+    [
+     46,
+     -14,
+     170
+    ],
+    [
+     -46,
+     -14,
+     170
+    ]
+   ],
+   "faces": [
+    [
+     4,
+     0,
+     5,
+     1
+    ],
+    [
+     9,
+     0,
+     8,
+     2
+    ],
+    [
+     8,
+     0,
+     4
+    ],
+    [
+     5,
+     0,
+     9
+    ],
+    [
+     10,
+     1,
+     11,
+     3
+    ],
+    [
+     4,
+     1,
+     10
+    ],
+    [
+     11,
+     1,
+     5
+    ],
+    [
+     7,
+     2,
+     6,
+     3
+    ],
+    [
+     6,
+     2,
+     8
+    ],
+    [
+     9,
+     2,
+     7
+    ],
+    [
+     10,
+     3,
+     6
+    ],
+    [
+     7,
+     3,
+     11
+    ],
+    [
+     8,
+     4,
+     10,
+     6
+    ],
+    [
+     11,
+     5,
+     9,
+     7
+    ]
+   ],
+   "decals": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "radius": 240
+  },
+  "asteroid": {
+   "pts": [
+    [
+     32,
+     0,
+     79
+    ],
+    [
+     -37,
+     34,
+     63
+    ],
+    [
+     6,
+     -72,
+     60
+    ],
+    [
+     41,
+     54,
+     39
+    ],
+    [
+     -84,
+     -15,
+     32
+    ],
+    [
+     71,
+     -45,
+     19
+    ],
+    [
+     -20,
+     75,
+     6
+    ],
+    [
+     -41,
+     -80,
+     -6
+    ],
+    [
+     71,
+     26,
+     -17
+    ],
+    [
+     -76,
+     31,
+     -32
+    ],
+    [
+     29,
+     -61,
+     -39
+    ],
+    [
+     18,
+     58,
+     -51
+    ],
+    [
+     -47,
+     -27,
+     -69
+    ],
+    [
+     36,
+     -8,
+     -92
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     3
+    ],
+    [
+     5,
+     0,
+     2
+    ],
+    [
+     3,
+     0,
+     5
+    ],
+    [
+     2,
+     1,
+     4
+    ],
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     4,
+     1,
+     9
+    ],
+    [
+     9,
+     1,
+     6
+    ],
+    [
+     7,
+     2,
+     4
+    ],
+    [
+     5,
+     2,
+     10
+    ],
+    [
+     10,
+     2,
+     7
+    ],
+    [
+     8,
+     3,
+     5
+    ],
+    [
+     6,
+     3,
+     11
+    ],
+    [
+     11,
+     3,
+     8
+    ],
+    [
+     7,
+     4,
+     12
+    ],
+    [
+     12,
+     4,
+     9
+    ],
+    [
+     8,
+     5,
+     13
+    ],
+    [
+     13,
+     5,
+     10
+    ],
+    [
+     9,
+     6,
+     11
+    ],
+    [
+     10,
+     7,
+     12
+    ],
+    [
+     11,
+     8,
+     13
+    ],
+    [
+     13,
+     9,
+     11
+    ],
+    [
+     12,
+     9,
+     13
+    ],
+    [
+     13,
+     10,
+     12
+    ]
+   ],
+   "decals": [],
+   "radius": 99
+  },
+  "fragment": {
+   "pts": [
+    [
+     14,
+     0,
+     0
+    ],
+    [
+     -10,
+     12,
+     4
+    ],
+    [
+     -8,
+     -10,
+     10
+    ],
+    [
+     0,
+     2,
+     -16
+    ],
+    [
+     4,
+     12,
+     12
+    ]
+   ],
+   "faces": [
+    [
+     3,
+     0,
+     2
+    ],
+    [
+     2,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     3
+    ],
+    [
+     2,
+     1,
+     3
+    ],
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     3,
+     1,
+     4
+    ]
+   ],
+   "decals": [],
+   "radius": 17
+  },
+  "canister": {
+   "pts": [
+    [
+     10,
+     0,
+     14
+    ],
+    [
+     10,
+     0,
+     -14
+    ],
+    [
+     5,
+     9,
+     14
+    ],
+    [
+     5,
+     9,
+     -14
+    ],
+    [
+     -5,
+     9,
+     14
+    ],
+    [
+     -5,
+     9,
+     -14
+    ],
+    [
+     -10,
+     0,
+     14
+    ],
+    [
+     -10,
+     0,
+     -14
+    ],
+    [
+     -5,
+     -9,
+     14
+    ],
+    [
+     -5,
+     -9,
+     -14
+    ],
+    [
+     5,
+     -9,
+     14
+    ],
+    [
+     5,
+     -9,
+     -14
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1,
+     3
+    ],
+    [
+     1,
+     0,
+     10,
+     11
+    ],
+    [
+     8,
+     10,
+     0,
+     2,
+     4,
+     6
+    ],
+    [
+     5,
+     3,
+     1,
+     11,
+     9,
+     7
+    ],
+    [
+     5,
+     4,
+     2,
+     3
+    ],
+    [
+     6,
+     4,
+     5,
+     7
+    ],
+    [
+     8,
+     6,
+     7,
+     9
+    ],
+    [
+     11,
+     10,
+     8,
+     9
+    ]
+   ],
+   "decals": [],
+   "radius": 17
+  },
+  "missile": {
+   "pts": [
+    [
+     0,
+     0,
+     40
+    ],
+    [
+     4,
+     4,
+     20
+    ],
+    [
+     -4,
+     4,
+     20
+    ],
+    [
+     4,
+     -4,
+     20
+    ],
+    [
+     -4,
+     -4,
+     20
+    ],
+    [
+     4,
+     4,
+     -30
+    ],
+    [
+     -4,
+     4,
+     -30
+    ],
+    [
+     4,
+     -4,
+     -30
+    ],
+    [
+     -4,
+     -4,
+     -30
+    ],
+    [
+     12,
+     0,
+     -34
+    ],
+    [
+     -12,
+     0,
+     -34
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     3
+    ],
+    [
+     4,
+     0,
+     2
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     2,
+     1,
+     5,
+     6
+    ],
+    [
+     9,
+     1,
+     3
+    ],
+    [
+     5,
+     1,
+     9
+    ],
+    [
+     4,
+     2,
+     10
+    ],
+    [
+     10,
+     2,
+     6
+    ],
+    [
+     7,
+     3,
+     4,
+     8
+    ],
+    [
+     9,
+     3,
+     7
+    ],
+    [
+     8,
+     4,
+     10
+    ],
+    [
+     10,
+     6,
+     5,
+     9
+    ],
+    [
+     9,
+     7,
+     8,
+     10
+    ]
+   ],
+   "decals": [],
+   "radius": 40
+  },
+  "gate": {
+   "pts": [
+    [
+     702,
+     291,
+     70
+    ],
+    [
+     291,
+     702,
+     70
+    ],
+    [
+     -291,
+     702,
+     70
+    ],
+    [
+     -702,
+     291,
+     70
+    ],
+    [
+     -702,
+     -291,
+     70
+    ],
+    [
+     -291,
+     -702,
+     70
+    ],
+    [
+     291,
+     -702,
+     70
+    ],
+    [
+     702,
+     -291,
+     70
+    ],
+    [
+     702,
+     291,
+     -70
+    ],
+    [
+     291,
+     702,
+     -70
+    ],
+    [
+     -291,
+     702,
+     -70
+    ],
+    [
+     -702,
+     291,
+     -70
+    ],
+    [
+     -702,
+     -291,
+     -70
+    ],
+    [
+     -291,
+     -702,
+     -70
+    ],
+    [
+     291,
+     -702,
+     -70
+    ],
+    [
+     702,
+     -291,
+     -70
+    ],
+    [
+     480,
+     199,
+     70
+    ],
+    [
+     199,
+     480,
+     70
+    ],
+    [
+     -199,
+     480,
+     70
+    ],
+    [
+     -480,
+     199,
+     70
+    ],
+    [
+     -480,
+     -199,
+     70
+    ],
+    [
+     -199,
+     -480,
+     70
+    ],
+    [
+     199,
+     -480,
+     70
+    ],
+    [
+     480,
+     -199,
+     70
+    ],
+    [
+     480,
+     199,
+     -70
+    ],
+    [
+     199,
+     480,
+     -70
+    ],
+    [
+     -199,
+     480,
+     -70
+    ],
+    [
+     -480,
+     199,
+     -70
+    ],
+    [
+     -480,
+     -199,
+     -70
+    ],
+    [
+     -199,
+     -480,
+     -70
+    ],
+    [
+     199,
+     -480,
+     -70
+    ],
+    [
+     480,
+     -199,
+     -70
+    ]
+   ],
+   "faces": [
+    [
+     5,
+     6,
+     7,
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     1,
+     0,
+     8,
+     9
+    ],
+    [
+     8,
+     0,
+     7,
+     15
+    ],
+    [
+     2,
+     1,
+     9,
+     10
+    ],
+    [
+     3,
+     2,
+     10,
+     11
+    ],
+    [
+     4,
+     3,
+     11,
+     12
+    ],
+    [
+     5,
+     4,
+     12,
+     13
+    ],
+    [
+     6,
+     5,
+     13,
+     14
+    ],
+    [
+     7,
+     6,
+     14,
+     15
+    ],
+    [
+     12,
+     11,
+     10,
+     9,
+     8,
+     15,
+     14,
+     13
+    ]
+   ],
+   "decals": [
+    [
+     16,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     31,
+     24
+    ]
+   ],
+   "radius": 763
+  },
+  "ring": {
+   "pts": [
+    [
+     277,
+     115,
+     36
+    ],
+    [
+     115,
+     277,
+     36
+    ],
+    [
+     -115,
+     277,
+     36
+    ],
+    [
+     -277,
+     115,
+     36
+    ],
+    [
+     -277,
+     -115,
+     36
+    ],
+    [
+     -115,
+     -277,
+     36
+    ],
+    [
+     115,
+     -277,
+     36
+    ],
+    [
+     277,
+     -115,
+     36
+    ],
+    [
+     277,
+     115,
+     -36
+    ],
+    [
+     115,
+     277,
+     -36
+    ],
+    [
+     -115,
+     277,
+     -36
+    ],
+    [
+     -277,
+     115,
+     -36
+    ],
+    [
+     -277,
+     -115,
+     -36
+    ],
+    [
+     -115,
+     -277,
+     -36
+    ],
+    [
+     115,
+     -277,
+     -36
+    ],
+    [
+     277,
+     -115,
+     -36
+    ],
+    [
+     194,
+     80,
+     36
+    ],
+    [
+     80,
+     194,
+     36
+    ],
+    [
+     -80,
+     194,
+     36
+    ],
+    [
+     -194,
+     80,
+     36
+    ],
+    [
+     -194,
+     -80,
+     36
+    ],
+    [
+     -80,
+     -194,
+     36
+    ],
+    [
+     80,
+     -194,
+     36
+    ],
+    [
+     194,
+     -80,
+     36
+    ],
+    [
+     194,
+     80,
+     -36
+    ],
+    [
+     80,
+     194,
+     -36
+    ],
+    [
+     -80,
+     194,
+     -36
+    ],
+    [
+     -194,
+     80,
+     -36
+    ],
+    [
+     -194,
+     -80,
+     -36
+    ],
+    [
+     -80,
+     -194,
+     -36
+    ],
+    [
+     80,
+     -194,
+     -36
+    ],
+    [
+     194,
+     -80,
+     -36
+    ]
+   ],
+   "faces": [
+    [
+     5,
+     6,
+     7,
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     1,
+     0,
+     8,
+     9
+    ],
+    [
+     8,
+     0,
+     7,
+     15
+    ],
+    [
+     2,
+     1,
+     9,
+     10
+    ],
+    [
+     3,
+     2,
+     10,
+     11
+    ],
+    [
+     4,
+     3,
+     11,
+     12
+    ],
+    [
+     5,
+     4,
+     12,
+     13
+    ],
+    [
+     6,
+     5,
+     13,
+     14
+    ],
+    [
+     7,
+     6,
+     14,
+     15
+    ],
+    [
+     11,
+     10,
+     9,
+     8,
+     15,
+     14,
+     13,
+     12
+    ]
+   ],
+   "decals": [
+    [
+     16,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     31,
+     24
+    ]
+   ],
+   "radius": 302
+  },
+  "hole": {
+   "pts": [
+    [
+     620,
+     0,
+     0
+    ],
+    [
+     537,
+     310,
+     0
+    ],
+    [
+     310,
+     537,
+     0
+    ],
+    [
+     0,
+     620,
+     0
+    ],
+    [
+     -310,
+     537,
+     0
+    ],
+    [
+     -537,
+     310,
+     0
+    ],
+    [
+     -620,
+     0,
+     0
+    ],
+    [
+     -537,
+     -310,
+     0
+    ],
+    [
+     -310,
+     -537,
+     0
+    ],
+    [
+     0,
+     -620,
+     0
+    ],
+    [
+     310,
+     -537,
+     0
+    ],
+    [
+     537,
+     -310,
+     0
+    ],
+    [
+     0,
+     0,
+     160
+    ],
+    [
+     0,
+     0,
+     -160
+    ]
+   ],
+   "faces": [
+    [
+     12,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     13
+    ],
+    [
+     11,
+     0,
+     12
+    ],
+    [
+     13,
+     0,
+     11
+    ],
+    [
+     12,
+     1,
+     2
+    ],
+    [
+     2,
+     1,
+     13
+    ],
+    [
+     12,
+     2,
+     3
+    ],
+    [
+     3,
+     2,
+     13
+    ],
+    [
+     12,
+     3,
+     4
+    ],
+    [
+     4,
+     3,
+     13
+    ],
+    [
+     12,
+     4,
+     5
+    ],
+    [
+     5,
+     4,
+     13
+    ],
+    [
+     12,
+     5,
+     6
+    ],
+    [
+     6,
+     5,
+     13
+    ],
+    [
+     12,
+     6,
+     7
+    ],
+    [
+     7,
+     6,
+     13
+    ],
+    [
+     12,
+     7,
+     8
+    ],
+    [
+     8,
+     7,
+     13
+    ],
+    [
+     12,
+     8,
+     9
+    ],
+    [
+     9,
+     8,
+     13
+    ],
+    [
+     12,
+     9,
+     10
+    ],
+    [
+     10,
+     9,
+     13
+    ],
+    [
+     12,
+     10,
+     11
+    ],
+    [
+     11,
+     10,
+     13
+    ]
+   ],
+   "decals": [],
+   "radius": 620
+  },
+  "outpost": {
+   "pts": [
+    [
+     160,
+     120,
+     160
+    ],
+    [
+     -160,
+     120,
+     160
+    ],
+    [
+     160,
+     -120,
+     160
+    ],
+    [
+     -160,
+     -120,
+     160
+    ],
+    [
+     160,
+     120,
+     -160
+    ],
+    [
+     -160,
+     120,
+     -160
+    ],
+    [
+     160,
+     -120,
+     -160
+    ],
+    [
+     -160,
+     -120,
+     -160
+    ],
+    [
+     60,
+     220,
+     60
+    ],
+    [
+     -60,
+     220,
+     60
+    ],
+    [
+     60,
+     220,
+     -60
+    ],
+    [
+     -60,
+     220,
+     -60
+    ],
+    [
+     -50,
+     40,
+     160
+    ],
+    [
+     50,
+     40,
+     160
+    ],
+    [
+     50,
+     -40,
+     160
+    ],
+    [
+     -50,
+     -40,
+     160
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1,
+     3
+    ],
+    [
+     1,
+     0,
+     8,
+     9
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ],
+    [
+     10,
+     8,
+     0,
+     4
+    ],
+    [
+     3,
+     1,
+     5,
+     7
+    ],
+    [
+     5,
+     1,
+     9,
+     11
+    ],
+    [
+     6,
+     2,
+     3,
+     7
+    ],
+    [
+     5,
+     4,
+     6,
+     7
+    ],
+    [
+     11,
+     10,
+     4,
+     5
+    ],
+    [
+     9,
+     8,
+     10,
+     11
+    ]
+   ],
+   "decals": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "radius": 256
+  },
+  "battleship": {
+   "pts": [
+    [
+     0,
+     0,
+     1100
+    ],
+    [
+     120,
+     60,
+     500
+    ],
+    [
+     -120,
+     60,
+     500
+    ],
+    [
+     120,
+     -60,
+     500
+    ],
+    [
+     -120,
+     -60,
+     500
+    ],
+    [
+     150,
+     70,
+     -700
+    ],
+    [
+     -150,
+     70,
+     -700
+    ],
+    [
+     150,
+     -70,
+     -700
+    ],
+    [
+     -150,
+     -70,
+     -700
+    ],
+    [
+     0,
+     190,
+     -300
+    ],
+    [
+     60,
+     150,
+     -560
+    ],
+    [
+     -60,
+     150,
+     -560
+    ],
+    [
+     -60,
+     30,
+     -700
+    ],
+    [
+     60,
+     30,
+     -700
+    ],
+    [
+     60,
+     -30,
+     -700
+    ],
+    [
+     -60,
+     -30,
+     -700
+    ]
+   ],
+   "faces": [
+    [
+     1,
+     0,
+     3
+    ],
+    [
+     9,
+     0,
+     1
+    ],
+    [
+     4,
+     0,
+     2
+    ],
+    [
+     2,
+     0,
+     9
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     5,
+     1,
+     3,
+     7
+    ],
+    [
+     10,
+     1,
+     5
+    ],
+    [
+     9,
+     1,
+     10
+    ],
+    [
+     8,
+     4,
+     2,
+     6
+    ],
+    [
+     6,
+     2,
+     11
+    ],
+    [
+     11,
+     2,
+     9
+    ],
+    [
+     7,
+     3,
+     4,
+     8
+    ],
+    [
+     8,
+     6,
+     5,
+     7
+    ],
+    [
+     11,
+     10,
+     5,
+     6
+    ],
+    [
+     11,
+     9,
+     10
+    ]
+   ],
+   "decals": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "radius": 1100
+  },
+  "pirbase": {
+   "pts": [
+    [
+     178,
+     0,
+     481
+    ],
+    [
+     -228,
+     208,
+     430
+    ],
+    [
+     37,
+     -424,
+     403
+    ],
+    [
+     259,
+     338,
+     289
+    ],
+    [
+     -462,
+     -82,
+     228
+    ],
+    [
+     428,
+     -272,
+     167
+    ],
+    [
+     -120,
+     447,
+     88
+    ],
+    [
+     -240,
+     -462,
+     33
+    ],
+    [
+     506,
+     185,
+     -34
+    ],
+    [
+     -514,
+     212,
+     -106
+    ],
+    [
+     184,
+     -393,
+     -143
+    ],
+    [
+     132,
+     420,
+     -214
+    ],
+    [
+     -326,
+     -189,
+     -257
+    ],
+    [
+     403,
+     -89,
+     -391
+    ],
+    [
+     -184,
+     262,
+     -447
+    ],
+    [
+     -20,
+     -155,
+     -420
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     3
+    ],
+    [
+     5,
+     0,
+     2
+    ],
+    [
+     3,
+     0,
+     8
+    ],
+    [
+     8,
+     0,
+     5
+    ],
+    [
+     2,
+     1,
+     4
+    ],
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     4,
+     1,
+     9
+    ],
+    [
+     9,
+     1,
+     6
+    ],
+    [
+     7,
+     2,
+     4
+    ],
+    [
+     5,
+     2,
+     10
+    ],
+    [
+     10,
+     2,
+     7
+    ],
+    [
+     6,
+     3,
+     11
+    ],
+    [
+     11,
+     3,
+     8
+    ],
+    [
+     7,
+     4,
+     12
+    ],
+    [
+     12,
+     4,
+     9
+    ],
+    [
+     8,
+     5,
+     13
+    ],
+    [
+     13,
+     5,
+     10
+    ],
+    [
+     9,
+     6,
+     14
+    ],
+    [
+     14,
+     6,
+     11
+    ],
+    [
+     10,
+     7,
+     15
+    ],
+    [
+     15,
+     7,
+     12
+    ],
+    [
+     11,
+     8,
+     13
+    ],
+    [
+     12,
+     9,
+     14
+    ],
+    [
+     13,
+     10,
+     15
+    ],
+    [
+     14,
+     11,
+     13
+    ],
+    [
+     15,
+     12,
+     14
+    ],
+    [
+     14,
+     13,
+     15
+    ]
+   ],
+   "decals": [],
+   "radius": 586
+  },
+  "mine": {
+   "pts": [
+    [
+     22,
+     0,
+     0
+    ],
+    [
+     -22,
+     0,
+     0
+    ],
+    [
+     0,
+     22,
+     0
+    ],
+    [
+     0,
+     -22,
+     0
+    ],
+    [
+     0,
+     0,
+     22
+    ],
+    [
+     0,
+     0,
+     -22
+    ]
+   ],
+   "faces": [
+    [
+     4,
+     0,
+     2
+    ],
+    [
+     2,
+     0,
+     5
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     5,
+     0,
+     3
+    ],
+    [
+     2,
+     1,
+     4
+    ],
+    [
+     5,
+     1,
+     2
+    ],
+    [
+     4,
+     1,
+     3
+    ],
+    [
+     3,
+     1,
+     5
+    ]
+   ],
+   "decals": [],
+   "radius": 22
+  },
+  "crate": {
+   "pts": [
+    [
+     -18,
+     -12,
+     -18
+    ],
+    [
+     -18,
+     -12,
+     18
+    ],
+    [
+     -18,
+     12,
+     -18
+    ],
+    [
+     -18,
+     12,
+     18
+    ],
+    [
+     18,
+     -12,
+     -18
+    ],
+    [
+     18,
+     -12,
+     18
+    ],
+    [
+     18,
+     12,
+     -18
+    ],
+    [
+     18,
+     12,
+     18
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1,
+     3
+    ],
+    [
+     1,
+     0,
+     4,
+     5
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ],
+    [
+     3,
+     1,
+     5,
+     7
+    ],
+    [
+     6,
+     2,
+     3,
+     7
+    ],
+    [
+     5,
+     4,
+     6,
+     7
+    ]
+   ],
+   "decals": [],
+   "radius": 28
+  },
+  "mule": {
+   "pts": [
+    [
+     40,
+     40,
+     120
+    ],
+    [
+     -40,
+     40,
+     120
+    ],
+    [
+     40,
+     -40,
+     120
+    ],
+    [
+     -40,
+     -40,
+     120
+    ],
+    [
+     60,
+     50,
+     -110
+    ],
+    [
+     -60,
+     50,
+     -110
+    ],
+    [
+     60,
+     -50,
+     -110
+    ],
+    [
+     -60,
+     -50,
+     -110
+    ],
+    [
+     24,
+     60,
+     60
+    ],
+    [
+     -24,
+     60,
+     60
+    ],
+    [
+     0,
+     0,
+     150
+    ],
+    [
+     -40,
+     30,
+     -110
+    ],
+    [
+     40,
+     30,
+     -110
+    ],
+    [
+     40,
+     -30,
+     -110
+    ],
+    [
+     -40,
+     -30,
+     -110
+    ]
+   ],
+   "faces": [
+    [
+     1,
+     0,
+     8,
+     9
+    ],
+    [
+     10,
+     0,
+     1
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ],
+    [
+     2,
+     0,
+     10
+    ],
+    [
+     8,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     1,
+     5
+    ],
+    [
+     10,
+     1,
+     3
+    ],
+    [
+     5,
+     1,
+     9
+    ],
+    [
+     6,
+     2,
+     3,
+     7
+    ],
+    [
+     3,
+     2,
+     10
+    ],
+    [
+     5,
+     4,
+     6,
+     7
+    ],
+    [
+     9,
+     8,
+     4,
+     5
+    ]
+   ],
+   "decals": [
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     14,
+     11
+    ]
+   ],
+   "radius": 150
+  },
+  "valkyrie": {
+   "pts": [
+    [
+     0,
+     0,
+     90
+    ],
+    [
+     20,
+     10,
+     40
+    ],
+    [
+     -20,
+     10,
+     40
+    ],
+    [
+     30,
+     16,
+     -50
+    ],
+    [
+     -30,
+     16,
+     -50
+    ],
+    [
+     30,
+     -12,
+     -50
+    ],
+    [
+     -30,
+     -12,
+     -50
+    ],
+    [
+     0,
+     -12,
+     20
+    ],
+    [
+     90,
+     -4,
+     -60
+    ],
+    [
+     -90,
+     -4,
+     -60
+    ],
+    [
+     -24,
+     8,
+     -50
+    ],
+    [
+     24,
+     8,
+     -50
+    ],
+    [
+     24,
+     -6,
+     -50
+    ],
+    [
+     -24,
+     -6,
+     -50
+    ]
+   ],
+   "faces": [
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     8
+    ],
+    [
+     9,
+     0,
+     2
+    ],
+    [
+     8,
+     0,
+     7
+    ],
+    [
+     7,
+     0,
+     9
+    ],
+    [
+     4,
+     2,
+     1,
+     3
+    ],
+    [
+     3,
+     1,
+     8
+    ],
+    [
+     9,
+     2,
+     4
+    ],
+    [
+     9,
+     4,
+     3,
+     8
+    ],
+    [
+     6,
+     5,
+     7
+    ],
+    [
+     8,
+     5,
+     6,
+     9
+    ],
+    [
+     7,
+     5,
+     8
+    ],
+    [
+     9,
+     6,
+     7
+    ]
+   ],
+   "decals": [
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "radius": 108
+  }
+ },
+ "speakers": [
+  "JACK STRONKS",
+  "PETE STRONKS",
+  "DR ILSA VARGA",
+  "ADMIRAL HALE",
+  "VEX MORROW",
+  "THE KHARR",
+  ""
+ ],
+ "scenes": {
+  "scene_intro": {
+   "npc": 1,
+   "pages": [
+    [
+     6,
+     "THE YEAR 3207. HUMANITY HAS SPREAD TO THE REAL STARS AROUND SOL, FROM ALPHA CENTAURI TO VEGA."
+    ],
+    [
+     6,
+     "AT GATEWAY STATION, HIGH ABOVE EARTH, A MESSAGE WAITS FOR A YOUNG PILOT: COMMANDER JACK 'STRONKIE' STRONKS."
+    ],
+    [
+     1,
+     "JACK, MY BOY. IF YOU SEE THIS, I DID NOT COME BACK FROM BARNARDS STAR."
+    ],
+    [
+     1,
+     "MY OLD SPARROW IS YOURS NOW. LOOK AFTER HER. SHE IS A GOOD SHIP, EVEN IF THE COFFEE MACHINE IS BROKEN."
+    ],
+    [
+     1,
+     "I FOUND SOMETHING OUT THERE, JACK. SOMETHING THAT IS NOT HUMAN. AND SOMEONE WANTS IT BADLY."
+    ],
+    [
+     1,
+     "GO TO MARS. FIND DR ILSA VARGA AT OLYMPUS PORT. TAKE HER THE MEDICINE IN THE HOLD. SHE WILL KNOW WHAT TO DO."
+    ],
+    [
+     0,
+     "UNCLE PETE... YOU OLD FOX. ALL RIGHT. LET'S SEE WHAT YOU GOT ME INTO."
+    ],
+    [
+     6,
+     "MISSION: FLY TO MARS (PRESS N FOR THE NAV TARGET, J FOR THE CRUISE ENGINE) AND LAND AT OLYMPUS PORT (L, SLOWLY)."
+    ]
+   ]
+  },
+  "scene_mars": {
+   "npc": 2,
+   "pages": [
+    [
+     2,
+     "YOU MUST BE JACK. YOU HAVE PETE'S EYES. AND HIS MEDICINE - THANK YOU, OUR CLINIC NEEDED IT."
+    ],
+    [
+     2,
+     "BEFORE HE VANISHED, PETE SENT ME ROCKS FROM THE CERES BELT. THEY SING ON THE SCANNER. LIKE A HEART BEAT."
+    ],
+    [
+     2,
+     "I NEED MORE OF THEM. BRING ME 6 TONNES OF MINERALS FROM THE CERES BELT, HERE IN SOL."
+    ],
+    [
+     0,
+     "MINING? I'M A PILOT, DOCTOR, NOT A ROCK DIGGER."
+    ],
+    [
+     2,
+     "THEN BE A PILOT WHO DIGS ROCKS. BUY SCOOPS, SHOOT THE ASTEROIDS AND FLY OVER THE PIECES. A MINING LASER HELPS."
+    ],
+    [
+     6,
+     "500 CR PAID. MISSION: MINE 6T OF MINERALS IN THE CERES BELT AND BRING THEM TO OLYMPUS PORT ON MARS."
+    ]
+   ]
+  },
+  "scene_crystals": {
+   "npc": 2,
+   "pages": [
+    [
+     2,
+     "INCREDIBLE. THE CRYSTALS IN THESE ROCKS ARE NOT NATURAL, JACK. THEY WERE GROWN. LIKE A SHELL. OR A BEACON."
+    ],
+    [
+     2,
+     "PETE TRACKED THEIR SIGNAL TO BARNARDS STAR. HIS LAST MESSAGE CAME FROM THE BARNARD DRIFT."
+    ],
+    [
+     2,
+     "FIND HIS SHIP, THE LAZARUS. IF HIS FLIGHT LOG SURVIVED, WE WILL KNOW WHAT HE FOUND."
+    ],
+    [
+     0,
+     "BARNARDS STAR. SIX LIGHT YEARS. THE GATES WILL TAKE ME THERE."
+    ],
+    [
+     6,
+     "800 CR PAID. MISSION: OPEN THE GALAXY MAP (G), CHOOSE BARNARDS STAR, PRESS H. SEARCH THE BARNARD DRIFT."
+    ]
+   ]
+  },
+  "scene_lazarus": {
+   "npc": 1,
+   "pages": [
+    [
+     6,
+     "THE LAZARUS DRIFTS IN SILENCE, TUMBLING SLOWLY. ITS HULL IS TORN OPEN BY LASER FIRE."
+    ],
+    [
+     0,
+     "PIRATE LASERS... AND SOMETHING ELSE. THESE BURNS ARE NOT HUMAN. NO SIGN OF PETE."
+    ],
+    [
+     1,
+     "FLIGHT LOG 214. THE BLACK NOVA GANG SELLS THE SINGING CRYSTALS TO SOMEONE. THEY CALL THEMSELVES THE KHARR."
+    ],
+    [
+     1,
+     "VEX MORROW KNOWS I SAW HIM. IF YOU FIND THIS LOG, TAKE IT TO THE NAVY AT SIRIUS. TRUST ADMIRAL HALE."
+    ],
+    [
+     6,
+     "WARNING: BLACK NOVA FIGHTERS INBOUND! MISSION: TAKE THE LOG TO ADMIRALTY STATION AT SIRIUS. CHOOSE SIRIUS ON THE GALAXY MAP (G) AND PRESS H."
+    ]
+   ]
+  },
+  "scene_admiral": {
+   "npc": 3,
+   "pages": [
+    [
+     3,
+     "A CIVILIAN WITH A FLIGHT LOG FOR ME? ...PETE STRONKS. I FLEW WITH HIM IN THE WAR. A GOOD MAN."
+    ],
+    [
+     3,
+     "THIS CONFIRMS IT. VEX MORROW AND HIS BLACK NOVA ARE TRADING WITH AN ALIEN POWER. THE KHARR."
+    ],
+    [
+     3,
+     "MY FLEET IS TIED UP ON THE BORDER. BUT A SMALL SHIP COULD SLIP INTO WOLF 359 WITHOUT BEING SEEN."
+    ],
+    [
+     3,
+     "FIND VEX MORROW'S FLAGSHIP, THE NIGHTFALL, AND DESTROY IT. THE NAVY PAYS 1500 CR NOW AND 4000 CR AFTER."
+    ],
+    [
+     0,
+     "FOR UNCLE PETE. I'LL DO IT, ADMIRAL."
+    ],
+    [
+     6,
+     "MISSION: DESTROY THE NIGHTFALL AT WOLF 359. IT WAITS NEAR FREEPORT 359. A BETTER LASER AND MISSILES WILL HELP."
+    ]
+   ]
+  },
+  "scene_vex": {
+   "npc": 4,
+   "pages": [
+    [
+     4,
+     "YOU FOOL! YOU THINK YOU HAVE WON? THE KHARR ARE ALREADY HERE!"
+    ],
+    [
+     4,
+     "THEIR MOTHERSHIP WAITS AT TAU CETI. SOON IT OPENS THE GATE, AND YOUR FEDERATION BURNS!"
+    ],
+    [
+     6,
+     "THE NIGHTFALL BREAKS APART. ITS DATA CORE TUMBLES INTO YOUR HOLD."
+    ],
+    [
+     6,
+     "MISSION: RETURN TO ADMIRALTY STATION AT SIRIUS."
+    ]
+   ]
+  },
+  "scene_report": {
+   "npc": 3,
+   "pages": [
+    [
+     3,
+     "WELL DONE, COMMANDER. THE DATA CORE CONFIRMS IT: A KHARR MOTHERSHIP AT TAU CETI."
+    ],
+    [
+     3,
+     "IT FEEDS ON THE CRYSTALS TO POWER A GATE. ONCE THE GATE OPENS, THEIR WHOLE FLEET COMES THROUGH."
+    ],
+    [
+     2,
+     "JACK! IT'S ILSA. THE CRYSTALS RESONATE - A MILITARY LASER CAN SHATTER THE MOTHERSHIP'S HULL."
+    ],
+    [
+     3,
+     "HERE ARE YOUR 4000 CR. BUY THE BEST LASER YOU CAN. TAU CETI IS 12 LIGHT YEARS FROM SOL."
+    ],
+    [
+     3,
+     "HERE ARE YOUR 4000 CR. BUY THE BEST LASER YOU CAN. TAU CETI IS A FEW GATE JUMPS FROM SOL."
+    ],
+    [
+     6,
+     "MISSION: DESTROY THE KHARR MOTHERSHIP AT TAU CETI. CHOOSE TAU CETI ON THE GALAXY MAP (G) AND PRESS H."
+    ]
+   ]
+  },
+  "scene_demoend": {
+   "npc": 1,
+   "pages": [
+    [
+     6,
+     "THE BLACK NOVA FIGHTERS ARE DRIVEN OFF. PETE'S FLIGHT LOG IS SAFE IN YOUR HOLD."
+    ],
+    [
+     0,
+     "SIRIUS, ADMIRAL HALE... AND SOMEWHERE OUT THERE, UNCLE PETE. HOLD ON, I'M COMING."
+    ],
+    [
+     6,
+     "THIS IS THE END OF THE FREE DEMO OF STRONKIE'S SPACE TRADER. THANK YOU FOR PLAYING!"
+    ],
+    [
+     6,
+     "IN THE FULL GAME: ALL 33 STARS, THE SHIPYARD, HYPERDRIVES, SAVING, AND THE STORY ON TO SIRIUS, WOLF 359 AND TAU CETI."
+    ],
+    [
+     6,
+     "GET THE FULL GAME AT STRONKIE.ITCH.IO. CREATED BY MARK STRONKS, STRONKIE SOFT."
+    ]
+   ]
+  },
+  "scene_end": {
+   "npc": 5,
+   "pages": [
+    [
+     5,
+     "SSSKRAAA... THE SINGING STONES... FALL SILENT..."
+    ],
+    [
+     6,
+     "THE MOTHERSHIP BREAKS APART. THE GATE COLLAPSES INTO DUST AND LIGHT."
+    ],
+    [
+     3,
+     "COMMANDER STRONKS, THE FEDERATION OWES YOU EVERYTHING. 20000 CR AND THE THANKS OF THE NAVY."
+    ],
+    [
+     2,
+     "PETE WOULD BE SO PROUD OF YOU, JACK."
+    ],
+    [
+     1,
+     "...JACK? CAN YOU HEAR ME? IT'S PETE. I'M ALIVE. THE KHARR HELD ME ON THAT SHIP. COME AND PICK ME UP?"
+    ],
+    [
+     0,
+     "UNCLE PETE?! HOLD ON, I'M COMING! ...AND I'M FIXING THAT COFFEE MACHINE."
+    ],
+    [
+     6,
+     "THE END... FOR NOW. THE STARS ARE YOURS: TRADE, MINE AND FIGHT YOUR WAY TO ELITE."
+    ],
+    [
+     6,
+     "STRONKIE'S SPACE TRADER - PC EDITION. CREATED BY MARK STRONKS, STRONKIE SOFT."
+    ]
+   ]
+  }
+ },
+ "objectives": [
+  "LAND AT OLYMPUS PORT ON MARS (SOL)",
+  "6T MINERALS FROM CERES BELT TO MARS",
+  "FIND THE LAZARUS AT BARNARDS STAR",
+  "TAKE THE LOG TO SIRIUS (ADMIRALTY)",
+  "DESTROY THE NIGHTFALL AT WOLF 359",
+  "REPORT TO ADMIRALTY STATION, SIRIUS",
+  "DESTROY THE KHARR SHIP AT TAU CETI",
+  "FREE PLAY: TAKE CONTRACTS, REACH ELITE"
+ ]
+}

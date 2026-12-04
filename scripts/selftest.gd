@@ -1,0 +1,179 @@
+extends Node
+## Automatic test run: godot --headless -- --selftest  (add --shots for screenshots)
+var main
+var shots = false
+var out_dir = ""
+var step = 0
+var log_lines = []
+
+func _ready() -> void:
+	shots = "--shots" in OS.get_cmdline_user_args()
+	out_dir = OS.get_environment("SHOT_DIR") if OS.get_environment("SHOT_DIR") != "" else "user://"
+	get_tree().create_timer(240).timeout.connect(func(): p("TIMEOUT"); get_tree().quit(1))
+	run()
+
+func p(s: String) -> void:
+	print("[selftest] ", s)
+
+func wait(n := 10) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func shot(name: String) -> void:
+	if not shots: return
+	await wait(8)
+	await RenderingServer.frame_post_draw
+	var img = get_viewport().get_texture().get_image()
+	img.save_jpg(out_dir.path_join(name + ".jpg"), 0.85)
+	p("shot " + name)
+
+func run() -> void:
+	p("art dir %s, title texture %s" % [Art.ext_dir, Art.tex("backgrounds/title.jpg").get_class()])
+	main.show_title()
+	await wait(20)
+	await shot("01_title")
+	Game.new_commander()
+	main.dock(0, true)
+	await wait(20)
+	await shot("02_station")
+	var st = main.screen
+	for pg in ["market", "equipment", "shipyard", "bulletin", "bar", "commander", "sysdata", "home"]:
+		st.show_page(pg)
+		await wait(4)
+		if pg in ["market", "bar", "shipyard"]: await shot("03_" + pg)
+	p("credits before %d" % Game.credits())
+	var b = Game.buy(0, 5)
+	p("bought food %d, credits %d" % [b, Game.credits()])
+	Game.sell(0, 5)
+	p("equip scoops: '%s'" % Game.buy_eq(Data.EQ_SCOOPS))
+	Game.pay(2000000)
+	p("dock comp: '%s'" % Game.buy_eq(Data.EQ_DOCKCOMP))
+	p("offer: " + Game.offer_text(Game.offers[0]))
+	p("take: '%s'" % Game.take_offer(Game.offers[0]))
+	p(Game.contract_text())
+	main.galaxy_map(false, func(): pass)
+	await wait(10)
+	await shot("04_galaxymap")
+	main.close_overlay()
+	main.galaxy_map(true, func(): pass)
+	await wait(10)
+	await shot("05_starchart")
+	main.close_overlay()
+	p("route Sol->Tau Ceti: %s" % str(Data.route(0, Data.sys_by_key("TAU CETI"), [])))
+	# fly
+	main.launch()
+	await wait(30)
+	var f = main.flight
+	p("flight: %d ents, nav %d" % [f.ents.size(), f.nav.size()])
+	await shot("06_flight_station")
+	Game.opt["camera"] = 1
+	f._set_camera()
+	f.pl.look_at(f.station.position, Vector3.UP)
+	await shot("07_flight_chase")
+	Game.opt["camera"] = 0
+	f._set_camera()
+	# planet view
+	f.pl.position = Vector3(0, 0, 1500)
+	f.pl.look_at(Vector3.ZERO, Vector3.UP)
+	await shot("08_planet")
+	# combat
+	var pir = f.spawn_ship("talon", f.pl.position + f.pl.fwd() * 120)
+	pir.hostile = true
+	await wait(5)
+	await shot("09_pirate")
+	for i in 30:
+		f._hit(pir, 10, f.pl)
+		if pir.dead: break
+	p("pirate dead: %s kills %d" % [pir.dead, Game.c["kills"]])
+	await wait(30)
+	# missiles, ecm, mines
+	var p2 = f.spawn_ship("corsair", f.pl.position + f.pl.fwd() * 400)
+	p2.hostile = true
+	f.lock = p2
+	f._fire_missile()
+	await wait(300)
+	p("missile result: corsair gone %s" % str(not is_instance_valid(p2) or p2.dead))
+	# gate jump
+	for e in f.ents:
+		if e.kind == "gate":
+			f.pl.position = e.position + (-e.global_transform.basis.z) * -20
+			f.pl.set_meta("prev", f.pl.position)
+			f.pl.look_at(e.position, Vector3.UP)
+			p("gate: " + e.label)
+			await shot("10_gate")
+			f.pl.position = e.position + (-e.global_transform.basis.z) * 5
+			break
+	await wait(400)
+	p("after jump: system %s" % Game.cur_sys()["name"])
+	f = main.flight
+	await shot("11_new_system")
+	# lane
+	for e in f.ents:
+		if e.kind == "ring":
+			f._enter_lane(e)
+			break
+	await wait(20)
+	await shot("12_lane")
+	await wait(500)
+	p("lane done: %s %s  flight valid %s same %s" % [str(f.lane.is_empty()), str(f.lane.get("t", -1)), str(is_instance_valid(f)), str(f == main.flight)])
+	# autopilot + dock with computer
+	f.lane = {}
+	f.nav_i = 0
+	f.pl.position = f.station.position + f.station.data["away"] * 600
+	f._start_autopilot()
+	for i in 9:
+		await wait(100)
+		if main.flight: p("ap %s dc %s dist %.0f speed %.1f" % [str(f.autopilot), str(f.dock_comp), f.pl.position.distance_to(f.station.position), f.pl.speed])
+	p("docked by computer: %s" % str(main.flight == null))
+	if main.flight != null:
+		main.dock(0, true)
+	await wait(10)
+	# save / load
+	p("save %s" % str(Game.save_game()))
+	p("load %s" % str(Game.load_game()))
+	# story scenes
+	Game.c["story"] = 0
+	Game.c["system"] = 0
+	main.dock(2, true)
+	await wait(20)
+	await shot("13_cutscene")
+	for i in 30:
+		var cs = main.screen
+		if cs and cs.has_method("next_page"):
+			cs.shown = 9999
+			cs.next_page()
+		await wait(2)
+	p("story now %d: %s" % [Game.c["story"], Game.objective()])
+	# Lazarus in flight
+	Game.c["story"] = 2
+	Game.c["system"] = Data.sys_by_key("BARNARDS STAR")
+	main.launch(0, "port")
+	await wait(20)
+	f = main.flight
+	for e in f.ents:
+		if e.kind == "derelict":
+			f.pl.position = e.position + Vector3(0, 0, 30)
+	await wait(20)
+	p("overlay scene: %s" % str(main.overlay != null))
+	await shot("14_lazarus_scene")
+	if main.overlay:
+		main.overlay.finished = true
+		main.overlay.done.call()
+	await wait(30)
+	p("story %d, ships %d" % [Game.c["story"], f.ents.filter(func(x): return x.is_ship()).size()])
+	await shot("15_fight")
+	# Tau Ceti mothership
+	Game.c["story"] = 6
+	Game.c["system"] = Data.sys_by_key("TAU CETI")
+	main.launch(0, "port")
+	await wait(30)
+	f = main.flight
+	for e in f.ents:
+		if e.is_ship() and e.role == Data.R_MOTHER:
+			f.pl.look_at(e.position, Vector3.UP)
+	await shot("16_mothership")
+	main.quit_to_title()
+	await wait(10)
+	await shot("17_hof")
+	p("DONE OK")
+	get_tree().quit(0)

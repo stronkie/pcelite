@@ -1,0 +1,1024 @@
+[
+ {
+  "folder": "backgrounds",
+  "file": "title.jpg",
+  "size": "1920x1080",
+  "what": "Title screen behind the menu (logo is drawn by the game)",
+  "prompt": "Freelancer style space scene: a big space station with a habitat ring, a trade lane of glowing rings, an Earth-like planet with city lights, a freighter, a colourful nebula, a bright sun. Keep the middle/top fairly calm for the logo."
+ },
+ {
+  "folder": "backgrounds",
+  "file": "loading.jpg",
+  "size": "1920x1080",
+  "what": "Loading screen",
+  "prompt": "The Sparrow (small white/blue fighter) chased by two red Black Nova pirate fighters firing lasers, a station, trade lane rings, a planet, nebula, sun."
+ },
+ {
+  "folder": "backgrounds",
+  "file": "station.jpg",
+  "size": "1920x1080",
+  "what": "Docked at a space station: the main station menu (hangar with the Sparrow on the pad)",
+  "prompt": "Inside a big space station hangar: landing pad with a small fighter, docking slot looking out to space, crew, lights"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "market.jpg",
+  "size": "1920x1080",
+  "what": "Station market screen",
+  "prompt": "A busy cargo market inside a space station: crates, containers, traders, price screens"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "equipment.jpg",
+  "size": "1920x1080",
+  "what": "Equipment shop screen",
+  "prompt": "A ship equipment workshop: lasers, missiles, shield generators on racks, robot arms"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "shipyard.jpg",
+  "size": "1920x1080",
+  "what": "Shipyard screen",
+  "prompt": "A shipyard hall with a starfighter being worked on, big windows to space"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "bar.jpg",
+  "size": "1920x1080",
+  "what": "The bar (patrons are shown on top)",
+  "prompt": "A smoky sci-fi space station bar: neon lights, counter, bottles, pilots at tables, window to space"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "bulletin.jpg",
+  "size": "1920x1080",
+  "what": "Bulletin board (contracts) screen",
+  "prompt": "A station notice board area: big holographic screens with job offers"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "commander.jpg",
+  "size": "1920x1080",
+  "what": "Commander screen",
+  "prompt": "The pilot quarters on a station: bunk, locker, flight suit, window to space"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "outpost.jpg",
+  "size": "1920x1080",
+  "what": "Docked at a trading outpost",
+  "prompt": "A small rusty trading outpost interior, cargo and miners"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "battleship.jpg",
+  "size": "1920x1080",
+  "what": "Docked on a Navy battleship",
+  "prompt": "A military hangar deck on a huge navy battleship, fighters lined up, navy crew"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "pirbase.jpg",
+  "size": "1920x1080",
+  "what": "Docked at a Black Nova pirate rock",
+  "prompt": "A pirate base carved into an asteroid: dark, red lights, stolen cargo, rough pilots"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "options.jpg",
+  "size": "1920x1080",
+  "what": "Options screen",
+  "prompt": "A dark ship computer console, calm"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "hof.jpg",
+  "size": "1920x1080",
+  "what": "Hall of Fame screen",
+  "prompt": "A wall of honour with portraits and medals of famous space pilots, golden light"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "port.jpg",
+  "size": "1920x1080",
+  "what": "Landed at a planet spaceport (city ports like Olympus Port, London Spaceport)",
+  "prompt": "A spaceport on a planet surface: landing pad with a small fighter, city towers, alien sky, a big moon"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "map.jpg",
+  "size": "1920x1080",
+  "what": "Behind the galaxy map and the star chart (dark!)",
+  "prompt": "A very dark deep-space star field with a faint nebula, almost black so the map stays readable"
+ },
+ {
+  "folder": "backgrounds",
+  "file": "gameover.jpg",
+  "size": "1920x1080",
+  "what": "Game over (your ship is destroyed)",
+  "prompt": "Wreckage of a small fighter drifting in space, burning debris, a planet below"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "intro.jpg",
+  "size": "1920x1080",
+  "what": "Gateway Station above Earth; a message from uncle Pete",
+  "prompt": "Gateway Station high above Earth, the Sparrow docked, a hologram message of an old pilot"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "mars.jpg",
+  "size": "1920x1080",
+  "what": "Olympus Port on Mars, Dr Ilsa Varga's clinic",
+  "prompt": "Olympus Port on Mars: red dusty sky, domes, the clinic of a scientist"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "crystals.jpg",
+  "size": "1920x1080",
+  "what": "Varga's lab: the singing crystals",
+  "prompt": "A science lab with strange glowing blue-green crystals humming on a table"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "lazarus.jpg",
+  "size": "1920x1080",
+  "what": "The wreck of the Lazarus in the Barnard Drift",
+  "prompt": "A torn-open derelict ship tumbling among ice asteroids around a red dwarf star"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "admiral.jpg",
+  "size": "1920x1080",
+  "what": "Admiralty Station at Sirius, Admiral Hale",
+  "prompt": "A navy admiral's office on a station, a big window to a blue-white star and navy ships"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "vex.jpg",
+  "size": "1920x1080",
+  "what": "The Nightfall explodes at Wolf 359",
+  "prompt": "A big black pirate flagship exploding in space near a lawless station"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "report.jpg",
+  "size": "1920x1080",
+  "what": "Back at Admiralty Station: the Kharr mothership plan",
+  "prompt": "A navy briefing room, hologram of a huge alien mothership"
+ },
+ {
+  "folder": "cutscenes",
+  "file": "end.jpg",
+  "size": "1920x1080",
+  "what": "The Kharr mothership is destroyed - the end",
+  "prompt": "A huge alien mothership breaking apart in a golden explosion, a small fighter flying away, sunrise over a planet"
+ },
+ {
+  "folder": "portraits",
+  "file": "jack.png",
+  "size": "512x640",
+  "what": "Commander Jack \"Stronkie\" Stronks - the player (Mark)",
+  "prompt": "Young space pilot with a headset, flight suit, friendly brave face - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "pete.png",
+  "size": "512x640",
+  "what": "Uncle Pete Stronks (shown as a hologram message)",
+  "prompt": "Old grey-bearded space trader, warm smile, as a green-blue hologram - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "varga.png",
+  "size": "512x640",
+  "what": "Dr Ilsa Varga, scientist on Mars",
+  "prompt": "Clever woman scientist in her 40s, lab coat, dark hair, Mars clinic - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "hale.png",
+  "size": "512x640",
+  "what": "Admiral Hale of the Federal Navy",
+  "prompt": "Stern older navy admiral, dark skin, grey hair, white uniform with medals - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "vex.png",
+  "size": "512x640",
+  "what": "Vex Morrow, leader of the Black Nova pirates",
+  "prompt": "Scarred pirate captain, mean grin, black and red armour - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "kharr.png",
+  "size": "512x640",
+  "what": "The Kharr (alien)",
+  "prompt": "Insect/reptile alien with green glowing eyes, organic armour - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "narrator.png",
+  "size": "512x640",
+  "what": "Narrator pages (no person: a space picture)",
+  "prompt": "A small fighter over a blue planet, stars - portrait from the chest up, looking at the camera"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_0.png",
+  "size": "512x640",
+  "what": "Bar patron 0: CAPTAIN ROSA VEGA",
+  "prompt": "Bar patron Captain Rosa Vega, a tough woman freighter captain, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_1.png",
+  "size": "512x640",
+  "what": "Bar patron 1: OLD JEB HARLAN",
+  "prompt": "Bar patron Old Jeb Harlan, an old bearded miner, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_2.png",
+  "size": "512x640",
+  "what": "Bar patron 2: DOCTOR YUKI TANAKA",
+  "prompt": "Bar patron Doctor Yuki Tanaka, a Japanese woman doctor, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_3.png",
+  "size": "512x640",
+  "what": "Bar patron 3: SERGEANT OMAR REYES",
+  "prompt": "Bar patron Sergeant Omar Reyes, a navy sergeant with a helmet, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_4.png",
+  "size": "512x640",
+  "what": "Bar patron 4: LENA KOVAC",
+  "prompt": "Bar patron Lena Kovac, a young woman mechanic with goggles, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_5.png",
+  "size": "512x640",
+  "what": "Bar patron 5: BROTHER AMOS",
+  "prompt": "Bar patron Brother Amos, a bald monk with a beard, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_6.png",
+  "size": "512x640",
+  "what": "Bar patron 6: MIRA OKONKWO",
+  "prompt": "Bar patron Mira Okonkwo, a Nigerian woman trader, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_7.png",
+  "size": "512x640",
+  "what": "Bar patron 7: THE DUTCHMAN",
+  "prompt": "Bar patron The Dutchman, a mysterious old Dutch smuggler, in a space bar, portrait from the chest up"
+ },
+ {
+  "folder": "planets",
+  "file": "earth.jpg",
+  "size": "2048x1024",
+  "what": "EARTH (SOL): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "mars.jpg",
+  "size": "2048x1024",
+  "what": "MARS (SOL): a dry desert world: sand, canyons and dust storms, no oceans",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a dry desert world: sand, canyons and dust storms, no oceans, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "new_eden.jpg",
+  "size": "2048x1024",
+  "what": "NEW EDEN (ALPHA CENTAURI): a green jungle world with shallow seas and thick clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a green jungle world with shallow seas and thick clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "proxima_b.jpg",
+  "size": "2048x1024",
+  "what": "PROXIMA B (ALPHA CENTAURI): a grey-brown rocky world with craters and thin air",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a grey-brown rocky world with craters and thin air, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "barnard_b.jpg",
+  "size": "2048x1024",
+  "what": "BARNARD B (BARNARD'S STAR): a frozen world: white and pale blue ice sheets, cracks, a little rock",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a frozen world: white and pale blue ice sheets, cracks, a little rock, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "cinder.jpg",
+  "size": "2048x1024",
+  "what": "CINDER (WOLF 359): a volcanic world: black rock with glowing lava rivers",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a volcanic world: black rock with glowing lava rivers, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "lalande_b.jpg",
+  "size": "2048x1024",
+  "what": "LALANDE B (LALANDE 21185): a dry desert world: sand, canyons and dust storms, no oceans",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a dry desert world: sand, canyons and dust storms, no oceans, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "sirius_prime.jpg",
+  "size": "2048x1024",
+  "what": "SIRIUS PRIME (SIRIUS): a city world: grey continents covered in cities, oceans, city lights on the night side",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a city world: grey continents covered in cities, oceans, city lights on the night side, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "blaze.jpg",
+  "size": "2048x1024",
+  "what": "BLAZE (LUYTEN 726-8): a volcanic world: black rock with glowing lava rivers",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a volcanic world: black rock with glowing lava rivers, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "ross_154_b.jpg",
+  "size": "2048x1024",
+  "what": "ROSS 154 B (ROSS 154): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "voyager.jpg",
+  "size": "2048x1024",
+  "what": "VOYAGER (ROSS 248): a water world: deep blue ocean, small islands, white clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a water world: deep blue ocean, small islands, white clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "new_triton.jpg",
+  "size": "2048x1024",
+  "what": "NEW TRITON (EPSILON ERIDANI): a water world: deep blue ocean, small islands, white clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a water world: deep blue ocean, small islands, white clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "aegir.jpg",
+  "size": "2048x1024",
+  "what": "AEGIR (EPSILON ERIDANI): a gas giant with coloured cloud bands and storms (no surface)",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a gas giant with coloured cloud bands and storms (no surface), photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "lacaille_b.jpg",
+  "size": "2048x1024",
+  "what": "LACAILLE B (LACAILLE 9352): a green jungle world with shallow seas and thick clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a green jungle world with shallow seas and thick clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "ross_128_b.jpg",
+  "size": "2048x1024",
+  "what": "ROSS 128 B (ROSS 128): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "aquarius_deep.jpg",
+  "size": "2048x1024",
+  "what": "AQUARIUS DEEP (EZ AQUARII): a water world: deep blue ocean, small islands, white clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a water world: deep blue ocean, small islands, white clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "procyon_iv.jpg",
+  "size": "2048x1024",
+  "what": "PROCYON IV (PROCYON): a city world: grey continents covered in cities, oceans, city lights on the night side",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a city world: grey continents covered in cities, oceans, city lights on the night side, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "cygnus_prime.jpg",
+  "size": "2048x1024",
+  "what": "CYGNUS PRIME (61 CYGNI): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "struve_b.jpg",
+  "size": "2048x1024",
+  "what": "STRUVE B (STRUVE 2398): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "groombridge_b.jpg",
+  "size": "2048x1024",
+  "what": "GROOMBRIDGE B (GROOMBRIDGE 34): a grey-brown rocky world with craters and thin air",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a grey-brown rocky world with craters and thin air, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "indus.jpg",
+  "size": "2048x1024",
+  "what": "INDUS (EPSILON INDI): a dry desert world: sand, canyons and dust storms, no oceans",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a dry desert world: sand, canyons and dust storms, no oceans, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "cancer_works.jpg",
+  "size": "2048x1024",
+  "what": "CANCER WORKS (DX CANCRI): a city world: grey continents covered in cities, oceans, city lights on the night side",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a city world: grey continents covered in cities, oceans, city lights on the night side, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "tau_ceti_e.jpg",
+  "size": "2048x1024",
+  "what": "TAU CETI E (TAU CETI): a dry desert world: sand, canyons and dust storms, no oceans",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a dry desert world: sand, canyons and dust storms, no oceans, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "tau_ceti_f.jpg",
+  "size": "2048x1024",
+  "what": "TAU CETI F (TAU CETI): a frozen world: white and pale blue ice sheets, cracks, a little rock",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a frozen world: white and pale blue ice sheets, cracks, a little rock, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "gliese_1061_d.jpg",
+  "size": "2048x1024",
+  "what": "GLIESE 1061 D (GLIESE 1061): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "luyten_b.jpg",
+  "size": "2048x1024",
+  "what": "LUYTEN B (LUYTEN'S STAR): a green jungle world with shallow seas and thick clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a green jungle world with shallow seas and thick clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "teegarden_b.jpg",
+  "size": "2048x1024",
+  "what": "TEEGARDEN B (TEEGARDEN'S STAR): a green jungle world with shallow seas and thick clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a green jungle world with shallow seas and thick clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "kapteyn_b.jpg",
+  "size": "2048x1024",
+  "what": "KAPTEYN B (KAPTEYN'S STAR): a grey-brown rocky world with craters and thin air",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a grey-brown rocky world with craters and thin air, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "ax_mic_b.jpg",
+  "size": "2048x1024",
+  "what": "AX MIC B (LACAILLE 8760): a grey-brown rocky world with craters and thin air",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a grey-brown rocky world with craters and thin air, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "kruger_b.jpg",
+  "size": "2048x1024",
+  "what": "KRUGER B (KRUGER 60): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "crucible.jpg",
+  "size": "2048x1024",
+  "what": "CRUCIBLE (VAN MAANEN'S STAR): a volcanic world: black rock with glowing lava rivers",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a volcanic world: black rock with glowing lava rivers, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "wolf_1061_c.jpg",
+  "size": "2048x1024",
+  "what": "WOLF 1061 C (WOLF 1061): a frozen world: white and pale blue ice sheets, cracks, a little rock",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a frozen world: white and pale blue ice sheets, cracks, a little rock, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "gliese_1_b.jpg",
+  "size": "2048x1024",
+  "what": "GLIESE 1 B (GLIESE 1): a grey-brown rocky world with craters and thin air",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a grey-brown rocky world with craters and thin air, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "altair_iv.jpg",
+  "size": "2048x1024",
+  "what": "ALTAIR IV (ALTAIR): a city world: grey continents covered in cities, oceans, city lights on the night side",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a city world: grey continents covered in cities, oceans, city lights on the night side, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "zarmina.jpg",
+  "size": "2048x1024",
+  "what": "ZARMINA (GLIESE 581): a green jungle world with shallow seas and thick clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a green jungle world with shallow seas and thick clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "vega_prime.jpg",
+  "size": "2048x1024",
+  "what": "VEGA PRIME (VEGA): a water world: deep blue ocean, small islands, white clouds",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a water world: deep blue ocean, small islands, white clouds, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "fomalhaut_ii.jpg",
+  "size": "2048x1024",
+  "what": "FOMALHAUT II (FOMALHAUT): an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of an Earth-like world: blue oceans, green and brown continents, white clouds, ice caps, photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "planets",
+  "file": "dagon.jpg",
+  "size": "2048x1024",
+  "what": "DAGON (FOMALHAUT): a gas giant with coloured cloud bands and storms (no surface)",
+  "prompt": "Seamless equirectangular (2:1) planet surface map of a gas giant with coloured cloud bands and storms (no surface), photo-realistic, as seen from orbit"
+ },
+ {
+  "folder": "suns",
+  "file": "sun_0.jpg",
+  "size": "1024x512",
+  "what": "Surface of a yellow (like our Sun) star",
+  "prompt": "Seamless equirectangular map of a yellow (like our Sun) star surface: granulation, sunspots, bright"
+ },
+ {
+  "folder": "suns",
+  "file": "sun_1.jpg",
+  "size": "1024x512",
+  "what": "Surface of a orange star",
+  "prompt": "Seamless equirectangular map of a orange star surface: granulation, sunspots, bright"
+ },
+ {
+  "folder": "suns",
+  "file": "sun_2.jpg",
+  "size": "1024x512",
+  "what": "Surface of a red dwarf star",
+  "prompt": "Seamless equirectangular map of a red dwarf star surface: granulation, sunspots, bright"
+ },
+ {
+  "folder": "suns",
+  "file": "sun_3.jpg",
+  "size": "1024x512",
+  "what": "Surface of a white star",
+  "prompt": "Seamless equirectangular map of a white star surface: granulation, sunspots, bright"
+ },
+ {
+  "folder": "suns",
+  "file": "sun_4.jpg",
+  "size": "1024x512",
+  "what": "Surface of a blue-white star",
+  "prompt": "Seamless equirectangular map of a blue-white star surface: granulation, sunspots, bright"
+ },
+ {
+  "folder": "space",
+  "file": "sky_0.jpg",
+  "size": "4096x2048",
+  "what": "Space sky (stars and nebula) around a yellow (like our Sun) star",
+  "prompt": "Seamless equirectangular 360 degree space panorama: stars, the Milky Way band and a purple-blue nebula"
+ },
+ {
+  "folder": "space",
+  "file": "sky_1.jpg",
+  "size": "4096x2048",
+  "what": "Space sky (stars and nebula) around a orange star",
+  "prompt": "Seamless equirectangular 360 degree space panorama: stars, the Milky Way band and a orange-purple nebula"
+ },
+ {
+  "folder": "space",
+  "file": "sky_2.jpg",
+  "size": "4096x2048",
+  "what": "Space sky (stars and nebula) around a red dwarf star",
+  "prompt": "Seamless equirectangular 360 degree space panorama: stars, the Milky Way band and a deep red nebula"
+ },
+ {
+  "folder": "space",
+  "file": "sky_3.jpg",
+  "size": "4096x2048",
+  "what": "Space sky (stars and nebula) around a white star",
+  "prompt": "Seamless equirectangular 360 degree space panorama: stars, the Milky Way band and a pale blue nebula"
+ },
+ {
+  "folder": "space",
+  "file": "sky_4.jpg",
+  "size": "4096x2048",
+  "what": "Space sky (stars and nebula) around a blue-white star",
+  "prompt": "Seamless equirectangular 360 degree space panorama: stars, the Milky Way band and a blue-violet nebula"
+ },
+ {
+  "folder": "ships",
+  "file": "sparrow.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the SPARROW (player), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, player colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "falcon.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the FALCON (player), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, player colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "condor.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the CONDOR (player), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, player colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "mule.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the MULE (player), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, player colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "valkyrie.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the VALKYRIE (player), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, player colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "talon.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the TALON (pirate), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, pirate colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "corsair.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the CORSAIR (pirate), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, pirate colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "lancer.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the LANCER (police), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, police colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "hauler.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the HAULER (trader), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, trader colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "kharr.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the KHARR (alien), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, organic alien colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "nightfall.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the NIGHTFALL (boss), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, boss colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "mothership.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the MOTHERSHIP (alien), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, organic alien colour scheme"
+ },
+ {
+  "folder": "ships",
+  "file": "missile.png",
+  "size": "1024x1024",
+  "what": "Hull texture of the MISSILE (missile), wrapped on the 3D ship",
+  "prompt": "Seamless tileable square sci-fi spaceship hull plating texture, missile colour scheme"
+ },
+ {
+  "folder": "stations",
+  "file": "station.png",
+  "size": "1024x1024",
+  "what": "Texture of the station",
+  "prompt": "Seamless tileable square texture: space station hull plating with windows and lights"
+ },
+ {
+  "folder": "stations",
+  "file": "outpost.png",
+  "size": "1024x1024",
+  "what": "Texture of the outpost",
+  "prompt": "Seamless tileable square texture: old industrial outpost metal plating with lights"
+ },
+ {
+  "folder": "stations",
+  "file": "battleship.png",
+  "size": "1024x1024",
+  "what": "Texture of the battleship",
+  "prompt": "Seamless tileable square texture: grey navy warship armour plating with portholes"
+ },
+ {
+  "folder": "stations",
+  "file": "pirbase.png",
+  "size": "1024x1024",
+  "what": "Texture of the pirbase",
+  "prompt": "Seamless tileable square texture: dark rough asteroid rock with metal patches"
+ },
+ {
+  "folder": "stations",
+  "file": "gate.png",
+  "size": "1024x1024",
+  "what": "Texture of the gate",
+  "prompt": "Seamless tileable square texture: jump gate structure metal with blue energy conduits"
+ },
+ {
+  "folder": "stations",
+  "file": "ring.png",
+  "size": "1024x1024",
+  "what": "Texture of the ring",
+  "prompt": "Seamless tileable square texture: trade lane ring metal with yellow and black hazard stripes"
+ },
+ {
+  "folder": "stations",
+  "file": "asteroid.png",
+  "size": "1024x1024",
+  "what": "Texture of the asteroid",
+  "prompt": "Seamless tileable square texture: grey-brown asteroid rock surface"
+ },
+ {
+  "folder": "stations",
+  "file": "crate.png",
+  "size": "1024x1024",
+  "what": "Texture of the crate",
+  "prompt": "Seamless tileable square texture: cargo container metal with stencil marks"
+ },
+ {
+  "folder": "stations",
+  "file": "lazarus.png",
+  "size": "1024x1024",
+  "what": "Texture of the lazarus",
+  "prompt": "Seamless tileable square texture: burnt, torn starship hull plating"
+ },
+ {
+  "folder": "shipyard",
+  "file": "sparrow.jpg",
+  "size": "1280x720",
+  "what": "Shipyard picture of the SPARROW MK II  STARTER",
+  "prompt": "The Sparrow spaceship (starter) in a shipyard hangar, dramatic lighting"
+ },
+ {
+  "folder": "shipyard",
+  "file": "falcon.jpg",
+  "size": "1280x720",
+  "what": "Shipyard picture of the FALCON  LIGHT FIGHTER",
+  "prompt": "The Falcon spaceship (light fighter) in a shipyard hangar, dramatic lighting"
+ },
+ {
+  "folder": "shipyard",
+  "file": "condor.jpg",
+  "size": "1280x720",
+  "what": "Shipyard picture of the CONDOR  HEAVY FIGHTER",
+  "prompt": "The Condor spaceship (heavy fighter) in a shipyard hangar, dramatic lighting"
+ },
+ {
+  "folder": "shipyard",
+  "file": "mule.jpg",
+  "size": "1280x720",
+  "what": "Shipyard picture of the MULE  FREIGHTER",
+  "prompt": "The Mule spaceship (freighter) in a shipyard hangar, dramatic lighting"
+ },
+ {
+  "folder": "shipyard",
+  "file": "valkyrie.jpg",
+  "size": "1280x720",
+  "what": "Shipyard picture of the VALKYRIE  VERY HEAVY",
+  "prompt": "The Valkyrie spaceship (very heavy) in a shipyard hangar, dramatic lighting"
+ },
+ {
+  "folder": "goods",
+  "file": "food.png",
+  "size": "256x256",
+  "what": "Market icon: FOOD",
+  "prompt": "Square icon picture of crates of fresh food, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "textiles.png",
+  "size": "256x256",
+  "what": "Market icon: TEXTILES",
+  "prompt": "Square icon picture of rolls of cloth, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "radioactives.png",
+  "size": "256x256",
+  "what": "Market icon: RADIOACTIVES",
+  "prompt": "Square icon picture of glowing radioactive barrels, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "liquor.png",
+  "size": "256x256",
+  "what": "Market icon: LIQUOR",
+  "prompt": "Square icon picture of bottles of liquor, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "luxuries.png",
+  "size": "256x256",
+  "what": "Market icon: LUXURIES",
+  "prompt": "Square icon picture of luxury goods (jewels, perfume), on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "medicine.png",
+  "size": "256x256",
+  "what": "Market icon: MEDICINE",
+  "prompt": "Square icon picture of medicine boxes with a red cross, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "computers.png",
+  "size": "256x256",
+  "what": "Market icon: COMPUTERS",
+  "prompt": "Square icon picture of computer chips and terminals, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "machinery.png",
+  "size": "256x256",
+  "what": "Market icon: MACHINERY",
+  "prompt": "Square icon picture of machine parts and gears, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "alloys.png",
+  "size": "256x256",
+  "what": "Market icon: ALLOYS",
+  "prompt": "Square icon picture of metal alloy bars, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "firearms.png",
+  "size": "256x256",
+  "what": "Market icon: FIREARMS",
+  "prompt": "Square icon picture of boxes of laser guns, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "minerals.png",
+  "size": "256x256",
+  "what": "Market icon: MINERALS",
+  "prompt": "Square icon picture of chunks of raw ore, on a dark background"
+ },
+ {
+  "folder": "goods",
+  "file": "platinum.png",
+  "size": "256x256",
+  "what": "Market icon: PLATINUM",
+  "prompt": "Square icon picture of shiny platinum bars, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_00.png",
+  "size": "256x256",
+  "what": "Equipment icon: FUEL (FILL THE TANK)",
+  "prompt": "Square icon picture of a spaceship fuel, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_01.png",
+  "size": "256x256",
+  "what": "Equipment icon: MISSILE",
+  "prompt": "Square icon picture of a spaceship missile, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_02.png",
+  "size": "256x256",
+  "what": "Equipment icon: LARGE CARGO BAY  +15T",
+  "prompt": "Square icon picture of a spaceship large cargo bay, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_03.png",
+  "size": "256x256",
+  "what": "Equipment icon: ECM SYSTEM",
+  "prompt": "Square icon picture of a spaceship ecm system, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_04.png",
+  "size": "256x256",
+  "what": "Equipment icon: FUEL AND CARGO SCOOPS",
+  "prompt": "Square icon picture of a spaceship fuel and cargo scoops, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_05.png",
+  "size": "256x256",
+  "what": "Equipment icon: PULSE LASER",
+  "prompt": "Square icon picture of a spaceship pulse laser, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_06.png",
+  "size": "256x256",
+  "what": "Equipment icon: BEAM LASER",
+  "prompt": "Square icon picture of a spaceship beam laser, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_07.png",
+  "size": "256x256",
+  "what": "Equipment icon: MINING LASER",
+  "prompt": "Square icon picture of a spaceship mining laser, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_08.png",
+  "size": "256x256",
+  "what": "Equipment icon: MILITARY LASER",
+  "prompt": "Square icon picture of a spaceship military laser, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_09.png",
+  "size": "256x256",
+  "what": "Equipment icon: SHIELD BOOSTER",
+  "prompt": "Square icon picture of a spaceship shield booster, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_10.png",
+  "size": "256x256",
+  "what": "Equipment icon: DOCKING COMPUTER",
+  "prompt": "Square icon picture of a spaceship docking computer, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_11.png",
+  "size": "256x256",
+  "what": "Equipment icon: SHIELD BATTERY  (B)",
+  "prompt": "Square icon picture of a spaceship shield battery, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_12.png",
+  "size": "256x256",
+  "what": "Equipment icon: NANOBOTS  (R REPAIRS)",
+  "prompt": "Square icon picture of a spaceship nanobots, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_13.png",
+  "size": "256x256",
+  "what": "Equipment icon: SPACE MINE  (K DROPS)",
+  "prompt": "Square icon picture of a spaceship space mine, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_14.png",
+  "size": "256x256",
+  "what": "Equipment icon: CRUISE DISRUPTOR  (V)",
+  "prompt": "Square icon picture of a spaceship cruise disruptor, on a dark background"
+ },
+ {
+  "folder": "equipment",
+  "file": "eq_15.png",
+  "size": "256x256",
+  "what": "Equipment icon: REPAIR THE HULL",
+  "prompt": "Square icon picture of a spaceship repair the hull, on a dark background"
+ },
+ {
+  "folder": "ui",
+  "file": "logo.png",
+  "size": "1400x360",
+  "what": "The game logo on the title screen (transparent PNG)",
+  "prompt": "Game logo \"STRONKIE'S SPACE TRADER\" chrome and gold letters, transparent background"
+ },
+ {
+  "folder": "ui",
+  "file": "cockpit.png",
+  "size": "1920x1080",
+  "what": "Cockpit frame around the flight view (transparent PNG, the window must stay see-through)",
+  "prompt": "First person starfighter cockpit frame, dashboard at the bottom, struts at the sides, the window area fully transparent"
+ },
+ {
+  "folder": "ui",
+  "file": "stronkie_soft_banner.jpg",
+  "size": "2576x859",
+  "what": "Stronkie Soft banner shown when the game starts (your 2026 banner)",
+  "prompt": ""
+ }
+]
