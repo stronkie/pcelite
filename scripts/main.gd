@@ -233,6 +233,7 @@ func map_screen(mode: int, back: Callable) -> void:
 	open_overlay(m)
 
 func open_dev() -> void:
+	if Game.DEMO: return
 	if overlay and overlay.get_script() and str(overlay.get_script().resource_path).ends_with("devmenu.gd"):
 		return
 	if flight:

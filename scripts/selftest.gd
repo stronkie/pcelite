@@ -12,6 +12,13 @@ func _ready() -> void:
 	if "--extra" in OS.get_cmdline_user_args():
 		extra_shots()
 		return
+	if "--demoflag" in OS.get_cmdline_user_args():
+		p("DEMOFLAG %s allow AC %s allow Sirius %s" % [str(Game.DEMO), str(Game.demo_allows(1)), str(Game.demo_allows(5))])
+		get_tree().quit(0)
+		return
+	if "--keyart" in OS.get_cmdline_user_args():
+		key_art()
+		return
 	if "--shipview" in OS.get_cmdline_user_args():
 		ship_view()
 		return
@@ -328,4 +335,32 @@ func ship_view() -> void:
 		c.position = v[0]
 		c.look_at(Vector3.ZERO, Vector3.UP if v[1] != "top" else Vector3.FORWARD)
 		await shot("ship_" + v[1])
+	get_tree().quit(0)
+
+func key_art() -> void:
+	Game.new_commander()
+	main.launch()
+	await wait(400)
+	var f = main.flight
+	Game.opt["camera"] = 1
+	f._set_camera()
+	await wait(5)
+	f.set_physics_process(false)
+	if f.hud: f.hud.visible = false
+	var st = f.station
+	var away: Vector3 = st.data["away"]
+	var side = away.cross(Vector3.UP).normalized()
+	var c = Camera3D.new(); c.fov = 50; c.far = 200000
+	f.add_child(c); c.current = true
+	var sets = [[away * 230 + side * 110 + Vector3(0, 40, 0), Vector3(2.6, 0.9, -5.0), "k1"],
+		[away * 180 - side * 120 + Vector3(0, -20, 0), Vector3(-3.0, 1.2, -4.2), "k2"],
+		[away * 260 + side * 60 + Vector3(0, 70, 0), Vector3(1.2, 2.0, -5.5), "k3"],
+		[away * 150 + side * 160, Vector3(3.5, -0.6, -3.6), "k4"]]
+	for v in sets:
+		f.pl.position = st.position + v[0]
+		f.pl.look_at(f.pl.position + (f.pl.position - st.position).normalized() * 100 + side * 30, Vector3.UP)
+		f.pl.rotate_object_local(Vector3.FORWARD, 0.35)
+		c.global_position = f.pl.global_position + f.pl.global_transform.basis * v[1]
+		c.look_at(f.pl.global_position.lerp(st.global_position, 0.004), Vector3.UP)
+		await shot("key_" + v[2])
 	get_tree().quit(0)

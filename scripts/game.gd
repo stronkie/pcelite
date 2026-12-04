@@ -16,6 +16,12 @@ var market = {"price": [], "qty": []}
 var offers: Array = []
 var patrons: Array = []
 var dev = {"on": false, "god": false, "fuel": false}
+## the free demo (exported with the "demo" feature): Sol, Alpha Centauri and Barnard's Star, the first two chapters
+var DEMO = OS.has_feature("demo")
+const DEMO_SYSTEMS = ["SOL", "ALPHA CENTAURI", "BARNARDS STAR"]
+
+func demo_allows(sys_id: int) -> bool:
+	return not DEMO or str(Data.systems[sys_id]["key"]) in DEMO_SYSTEMS
 var rng = RandomNumberGenerator.new()
 var playing = false
 
@@ -614,6 +620,7 @@ func story_after(scene: String) -> String:
 			c["cargo"][Data.G_MINERALS] -= 6
 			pay(8000); c["story"] = 2
 			c["target"] = Data.sys_by_key("BARNARDS STAR")
+			if DEMO: return "800.0 CR PAID  -  END OF THE DEMO STORY: THE LAZARUS SIGNAL GOES ON IN THE FULL GAME"
 			return "800.0 CR PAID"
 		"scene_lazarus":
 			c["story"] = 3

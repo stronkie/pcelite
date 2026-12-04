@@ -34,6 +34,7 @@ var dock_comp = false
 var tractor = false
 var lane = {}                 # active trade lane: from, to, t, len
 var jumping = 0.0
+var gate_msg_t = 0.0
 var jump_link = -1
 var dead_t = -1.0
 var shield_wait = 0.0
@@ -617,6 +618,9 @@ func _engine_glow(e: Ent, col: Color) -> Node3D:
 	m.emission_enabled = true; m.emission = col; m.emission_energy_multiplier = 4.0
 	mi.material_override = m
 	mi.position = Vector3(0, 0, e.radius * 0.75)
+	if e.model == "sparrow":     # the Cobra: a small glow between its two engines
+		s.radius = e.radius * 0.1; s.height = s.radius * 2
+		mi.position = Vector3(0, -e.radius * 0.015, e.radius * 0.45)
 	e.add_child(mi)
 	return mi
 
@@ -869,6 +873,7 @@ func _physics_process(dt: float) -> void:
 		_update_beams(dt)
 		return
 	Game.c["time"] = float(Game.c.get("time", 0.0)) + dt
+	if gate_msg_t > 0: gate_msg_t -= dt
 	if jumping > 0:
 		jumping -= dt
 		flash = clampf(1.0 - absf(jumping - 0.8) / 0.8, 0, 1)
@@ -1692,7 +1697,7 @@ func _check_places() -> void:
 							pl.speed = 5
 							say("TOO FAST - DOCK SLOWLY!", UI.RED)
 			"derelict":
-				if pl.position.distance_to(e.position) < e.radius + 45 and int(Game.c["story"]) == 2:
+				if pl.position.distance_to(e.position) < e.radius + 45 and int(Game.c["story"]) == 2 and not Game.DEMO:
 					e.kind = "derelict_done"
 					main.play_scene("scene_lazarus", func(): pass)
 					return
@@ -1714,6 +1719,12 @@ func _crossed(e: Ent, prev: Vector3, r: float) -> bool:
 
 func _start_jump(link: int) -> void:
 	if jumping > 0: return
+	if not Game.demo_allows(int(Data.links[link]["dst"])):
+		if gate_msg_t <= 0.0:
+			say("DEMO: THIS GATE OPENS IN THE FULL GAME", UI.YELLOW)
+			Snd.play("error")
+		gate_msg_t = 3.0
+		return
 	jumping = 1.6
 	jump_link = link
 	autopilot = false; dock_comp = false

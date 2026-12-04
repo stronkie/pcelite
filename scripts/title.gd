@@ -45,7 +45,13 @@ func _ready() -> void:
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.offset_left = -700; msg.offset_right = 700; msg.offset_top = -150; msg.offset_bottom = -110
 	add_child(msg)
-	var foot = UI.label("CREATED BY MARK STRONKS, STRONKIE SOFT  -  ENHANCED EDITION V%s FOR PC  -  THE REAL STARS NEAR SOL AWAIT YOU" % Data.VERSION, 22, UI.GREY)
+	if Game.DEMO:
+		var dl = UI.label("FREE DEMO", 44, UI.YELLOW, true)
+		dl.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		dl.offset_left = -400; dl.offset_right = 400; dl.offset_top = 360; dl.offset_bottom = 420
+		add_child(dl)
+	var foot = UI.label("CREATED BY MARK STRONKS, STRONKIE SOFT  -  ENHANCED EDITION V%s FOR PC%s  -  THE REAL STARS NEAR SOL AWAIT YOU" % [Data.VERSION, "  -  DEMO: 3 STAR SYSTEMS, THE FIRST TWO CHAPTERS" if Game.DEMO else ""], 22, UI.GREY)
 	foot.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foot.offset_left = -900; foot.offset_right = 900; foot.offset_top = -60; foot.offset_bottom = -24
