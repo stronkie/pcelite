@@ -147,16 +147,63 @@ def effects():
     S['engine'] = (hum + np.convolve(np.concatenate([noise(n), noise(n)[:300]]), np.ones(300) / 300, 'valid')[:n] * 3 * .3) * .5
     S['tractor'] = np.sin(2 * np.pi * (300 + 20 * np.sin(2 * np.pi * 4 * t)) * t) * .25
     S['lane'] = lowpass(np.concatenate([noise(n), noise(n)[:200]]), 200)[:n] * 8 * .5 + np.sin(2 * np.pi * 70 * t) * .3
+    # ---- PC Edition V1.1: more and richer sounds
+    def fmtone(f, ratio, idx, dur, dec):
+        n = int(dur * R); t = np.arange(n) / R
+        return np.sin(2 * np.pi * f * t + idx * np.exp(-t / dec) * np.sin(2 * np.pi * f * ratio * t))
+    n = int(.25 * R); t = np.arange(n) / R
+    S['laser'] = (sweep(2600, 420, .25, 'sq') * .35 + sweep(1300, 200, .25) * .45 + lowpass(noise(n), 3) * .15) * env(n, curve=1.6) * .8
+    n = int(.4 * R); t = np.arange(n) / R
+    S['shield_hit'] = (sweep(900, 300, .4) * .4 + np.sin(2 * np.pi * 120 * t) * .3 + noise(n, 3) * .25) * env(n, curve=2) * .8
+    n = int(.7 * R); t = np.arange(n) / R
+    S['hull_hit'] = (fmtone(180, 1.41, 6, .7, .15) * .5 + lowpass(noise(n), 6) * 2 * .4) * env(n, curve=2.5) * .9
+    n = int(2.4 * R); t = np.arange(n) / R
+    low = np.sin(2 * np.pi * np.cumsum(40 + 60 * np.exp(-t / .2)) / R) * np.exp(-t / .5)
+    crack = lowpass(noise(n), 12) * 3 * np.exp(-t / .9) * (0.6 + 0.4 * (noise(n) > 0.96))
+    S['boom'] = np.tanh((low * .9 + crack * .6) * 1.6) * .9
+    n = int(4.0 * R); t = np.arange(n) / R
+    low = np.sin(2 * np.pi * np.cumsum(30 + 50 * np.exp(-t / .3)) / R) * np.exp(-t / 1.0)
+    S['bigboom'] = np.tanh((low + lowpass(noise(n), 30) * 4 * np.exp(-t / 1.4)) * 1.5) * .95
+    n = int(.5 * R); t = np.arange(n) / R
+    S['lock'] = np.sin(2 * np.pi * 1760 * t) * ((t * 12).astype(int) % 2) * .35 * env(n, curve=.4)
+    n = int(1.0 * R); t = np.arange(n) / R
+    S['warn_shield'] = np.sin(2 * np.pi * (700 + 200 * ((t * 4).astype(int) % 2)) * t) * .3 * env(n, curve=.3)
+    S['warn_hull'] = np.tanh(np.sin(2 * np.pi * (440 + 440 * ((t * 6).astype(int) % 2)) * t) * 3) * .3 * env(n, curve=.3)
+    n = int(.35 * R); t = np.arange(n) / R
+    S['radio'] = (lowpass(noise(n), 2) * .4 * np.exp(-t / .08) + np.sin(2 * np.pi * 1200 * t) * .25 * (t > .12) * np.exp(-(t - .12) / .1))
+    n = int(4.0 * R); t = np.arange(n) / R
+    S['launch'] = (sweep(60, 500, 4.0, 'saw') * .3 + lowpass(noise(n), 5) * 2.5 * .4) * np.minimum(1, t / 1.5) * np.exp(-np.maximum(0, t - 3) / .5) * .8
+    S['reentry'] = lowpass(noise(n), 30) * 5 * .6 * np.sin(np.pi * t / 4.0) ** .7 + np.sin(2 * np.pi * 45 * t) * .3 * np.sin(np.pi * t / 4.0)
+    n = int(.8 * R); t = np.arange(n) / R
+    S['clamp'] = (fmtone(90, 1.5, 4, .8, .08) * .7 + lowpass(noise(n), 20) * 4 * np.exp(-t / .05)) * env(n, curve=3) * .9
+    n = int(.9 * R); t = np.arange(n) / R
+    S['door'] = (lowpass(noise(n), 10) * 3 * np.sin(np.pi * t / .9) * .5 + sweep(200, 90, .9) * .2 * np.sin(np.pi * t / .9))
+    n = int(.6 * R); t = np.arange(n) / R
+    S['whoosh'] = lowpass(noise(n), 8) * 3 * np.sin(np.pi * t / .6) ** 2 * .5
+    n = int(.04 * R); t = np.arange(n) / R
+    S['hover'] = np.sin(2 * np.pi * 2200 * t) * .12 * env(n, curve=2)
+    # loops for the station rooms and flying
+    n = int(4.0 * R); t = np.arange(n) / R
+    def loopnoise(k):
+        x = lowpass(np.concatenate([noise(n), noise(n)[:k]]), k)[:n]
+        return x / (np.abs(x).max() + 1e-9)
+    S['amb_hangar'] = loopnoise(80) * .35 + np.sin(2 * np.pi * 60 * t) * .12 + np.sin(2 * np.pi * 120 * t) * .05
+    murmur = loopnoise(25) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * t))
+    clinks = np.zeros(n)
+    rr = np.random.default_rng(9)
+    for k in range(10):
+        i = rr.integers(0, n - 4000); f = rr.uniform(2500, 4200)
+        clinks[i:i + 4000] += np.sin(2 * np.pi * f * np.arange(4000) / R) * np.exp(-np.arange(4000) / 600) * .25
+    S['amb_bar'] = murmur * .35 + clinks
+    S['amb_market'] = loopnoise(40) * .3 + np.sin(2 * np.pi * 900 * t) * .08 * ((t * 1.5 % 2) < .15)
+    S['afterburn'] = loopnoise(6) * .45 + np.sin(2 * np.pi * 80 * t) * .2
+    S['cruise_loop'] = loopnoise(3) * .3 + np.sin(2 * np.pi * 110 * t) * .15 + np.sin(2 * np.pi * 165 * t) * .08
     return S
 
 def main():
     md = os.path.join(ROOT, 'audio', 'music'); sd = os.path.join(ROOT, 'audio', 'sfx')
     os.makedirs(md, exist_ok=True); os.makedirs(sd, exist_ok=True)
-    for name, (ch, fs) in tunes().items():
-        x = render(ch, fs)
-        x = np.concatenate([x, render(ch, fs)]) if len(x) < 25 * R else x
-        p = os.path.join(md, name + '.wav'); save_wav(p, x); ogg(p, p[:-4] + '.ogg')
-        print('music', name, '%.1f s' % (len(x) / R))
+    # (the music is made by make_music_fm.py)
     x = reverb(ambience(), 3.0, 0.4)
     p = os.path.join(md, 'space.wav'); save_wav(p, x / np.abs(x).max() * .6); ogg(p, p[:-4] + '.ogg')
     for k, v in effects().items():

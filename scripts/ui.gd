@@ -156,3 +156,21 @@ static func bar(value: float, maxv: float, col: Color, w := 220, h := 16) -> Con
 	b.add_theme_stylebox_override("background", bg)
 	b.add_theme_stylebox_override("fill", fg)
 	return b
+
+## a panel in the middle of the screen that takes the size of what is in it
+static func center_panel(parent: Control, minw := 0) -> PanelContainer:
+	var p = PanelContainer.new()
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	p.grow_vertical = Control.GROW_DIRECTION_BOTH
+	p.offset_left = 0; p.offset_right = 0; p.offset_top = 0; p.offset_bottom = 0
+	if minw > 0: p.custom_minimum_size.x = minw
+	parent.add_child(p)
+	return p
+
+## picks a font size so a text of this length fits a box
+static func size_for(text: String, big := 32, chars_per_size := 5.0, box_chars := 900.0) -> int:
+	var sz = big
+	while sz > 18 and text.length() * sz / chars_per_size > box_chars * 32 / chars_per_size:
+		sz -= 2
+	return sz

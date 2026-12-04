@@ -7,11 +7,12 @@ var t = 0.0
 var logo: TextureRect
 
 func _ready() -> void:
-	var bg = UI.image("backgrounds/title.jpg")
-	UI.full(bg)
-	add_child(bg)
+	if main.flight == null:
+		var bg = UI.image("backgrounds/title.jpg")
+		UI.full(bg)
+		add_child(bg)
 	var shade = ColorRect.new()
-	shade.color = Color(0, 0, 0.03, 0.25)
+	shade.color = Color(0, 0, 0.03, 0.12)
 	UI.full(shade)
 	add_child(shade)
 	logo = UI.image("ui/logo.png", Vector2.ZERO, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
@@ -20,8 +21,11 @@ func _ready() -> void:
 	add_child(logo)
 	var p = UI.panel()
 	p.set_anchors_preset(Control.PRESET_CENTER)
-	p.offset_left = -300; p.offset_right = 300; p.offset_top = -40; p.offset_bottom = 400
+	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	p.offset_left = -300; p.offset_right = 300; p.offset_top = -20; p.offset_bottom = -20
 	add_child(p)
+	p.modulate.a = 0.0
+	create_tween().tween_property(p, "modulate:a", 1.0, 1.0).set_delay(0.6)
 	var v = UI.vbox(10)
 	p.add_child(v)
 	v.add_child(UI.button("1  NEW GAME", main.new_game, 30))
@@ -52,8 +56,15 @@ func _process(d: float) -> void:
 	logo.modulate = Color(1, 1, 1, 0.9 + 0.1 * sin(t * 2.0))
 
 func _load() -> void:
-	if not main.load_game():
-		msg.text = "NO SAVED GAME FOUND"
+	if not Game.has_save():
+		msg.text = "NO SAVED GAME FOUND"; return
+	Game.slot_menu(main, false, _loaded)
+
+func _loaded(ok: bool, slot) -> void:
+	if ok:
+		main.dock(0, true)
+	elif str(slot) != "-1":
+		msg.text = "THAT SAVED GAME COULD NOT BE LOADED"
 
 func _unhandled_input(e: InputEvent) -> void:
 	if main.overlay: return
@@ -64,6 +75,3 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_3, KEY_KP_3: main.controls(func(): pass)
 			KEY_4, KEY_KP_4: main.options(func(): pass)
 			KEY_5, KEY_KP_5: main.show_hof()
-			KEY_D:
-				if e.ctrl_pressed and e.shift_pressed:
-					main.dev_menu(func(): pass)

@@ -11,10 +11,7 @@ var edit: LineEdit
 func _ready() -> void:
 	var bg = UI.image("backgrounds/gameover.jpg" if game_over else "backgrounds/hof.jpg")
 	UI.full(bg); add_child(bg)
-	var p = UI.panel()
-	p.set_anchors_preset(Control.PRESET_CENTER)
-	p.offset_left = -620; p.offset_right = 620; p.offset_top = -420; p.offset_bottom = 420
-	add_child(p)
+	var p = UI.center_panel(self, 900)
 	var v = UI.vbox(10)
 	p.add_child(v)
 	if game_over:

@@ -9,7 +9,8 @@ const MAX_FUEL := 100
 const FREEPLAY := 7
 
 var c = {}                    # the commander
-var opt = {"steer": 0, "invert": false, "music": true, "sfx": 0, "mouse": true, "fullscreen": true, "music_db": 0.0, "cockpit": false, "camera": 0}
+var opt = {"steer": 0, "invert": false, "music": true, "sfx": 0, "mouse": true, "fullscreen": true, "music_db": 0.0, "cockpit": false, "camera": 0,
+	"ui_scale": 0, "difficulty": 1, "quality": 1}
 var hof: Array = []
 var market = {"price": [], "qty": []}
 var offers: Array = []
@@ -30,13 +31,21 @@ func new_commander() -> void:
 		"target": Data.sys_by_key("ALPHA CENTAURI"), "fuel": MAX_FUEL, "hull": 100, "ship": 0,
 		"laser": Data.EQ_PULSE, "eq": {}, "missiles": 3, "batt": 2, "nano": 1, "mines": 0, "disrupt": 0,
 		"cargo": [], "kills": 0, "legal": 0, "story": 0, "jobs": 0, "day": 0, "rep": [10, 10, -20],
-		"holes": [], "wing": false, "contract": {}, "news": {}, "elite_award": false, "chapters": 0,
+		"holes": [], "wing": 0, "prices": {}, "stock": {}, "contract": {}, "news": {}, "elite_award": false, "chapters": 0,
 		"bounty_kills": 0, "time": 0.0,
 	}
 	for i in 13:
 		c["cargo"].append(0)
 	c["cargo"][12] = 3              # Pete's medicine for Dr Varga
 	playing = true
+
+func wing_count() -> int:
+	var w = c.get("wing", 0)
+	if typeof(w) == TYPE_BOOL: return 1 if w else 0
+	return int(w)
+
+func diff_mul() -> float:
+	return [0.6, 1.0, 1.4][int(opt.get("difficulty", 1))]
 
 func ship() -> Dictionary:
 	return Data.ships[c["ship"]]
@@ -175,6 +184,70 @@ func new_market() -> void:
 			p = int(p * 0.8)
 		market["price"].append(max(p, 1))
 		market["qty"].append(clampi(q, 0, 60))
+	# the stock remembers what you bought and sold; it refills over the days
+	var key = "%d:%d" % [int(c["system"]), int(c["port"])]
+	var stk: Dictionary = c["stock"] if c.has("stock") else {}
+	if stk.has(key):
+		var old: Array = stk[key]["qty"]
+		var days = int(c["day"]) - int(stk[key]["day"])
+		for i in market["qty"].size():
+			var want = int(market["qty"][i])
+			var have = int(old[i]) if i < old.size() else want
+			market["qty"][i] = clampi(int(move_toward(have, want, 4 * maxi(days, 0) + 1)), 0, 60)
+	remember_market()
+
+func remember_market() -> void:
+	var key = "%d:%d" % [int(c["system"]), int(c["port"])]
+	if not c.has("prices"): c["prices"] = {}
+	if not c.has("stock"): c["stock"] = {}
+	c["prices"][key] = {"day": int(c["day"]), "price": market["price"].duplicate(), "name": port_name()}
+	c["stock"][key] = {"day": int(c["day"]), "qty": market["qty"].duplicate()}
+
+## the trade computer: the best deals between here and the markets you know
+func trade_tips_here() -> String:
+	var here = "%d:%d" % [int(c["system"]), int(c["port"])]
+	var deals = []
+	for key in c.get("prices", {}):
+		if key == here: continue
+		var pr: Dictionary = c["prices"][key]
+		var sysi = int(str(key).split(":")[0])
+		var j = Data.jumps(int(c["system"]), sysi, c["holes"]) if sysi != int(c["system"]) else 0
+		if j < 0: continue
+		for g in Data.goods.size():
+			var buy_p = int(market["price"][g]); var sell_p = int(pr["price"][g])
+			var gain = sell_p - buy_p
+			if gain > buy_p / 8 and int(market["qty"][g]) > 0:
+				deals.append([gain, "BUY %s HERE (%s), SELLS FOR %s AT %s, %s (%s, %d DAYS OLD)" % [Data.goods[g]["name"], Data.cr(buy_p), Data.cr(sell_p),
+					pr["name"], Data.systems[sysi]["name"], "HERE" if j == 0 else "%d JUMPS" % j, int(c["day"]) - int(pr["day"])]])
+	for g in Data.goods.size():
+		if int(c["cargo"][g]) <= 0: continue
+		var best = -1; var bk = ""
+		for key in c.get("prices", {}):
+			var pr2: Dictionary = c["prices"][key]
+			if int(pr2["price"][g]) > best: best = int(pr2["price"][g]); bk = key
+		if best > int(market["price"][g]) and bk != here:
+			var si = int(str(bk).split(":")[0])
+			deals.append([999999, "YOUR %s SELLS BEST AT %s, %s: %s" % [Data.goods[g]["name"], c["prices"][bk]["name"], Data.systems[si]["name"], Data.cr(best)]])
+	deals.sort_custom(func(a, b): return a[0] > b[0])
+	var out = []
+	for k in mini(5, deals.size()): out.append(deals[k][1])
+	if out.is_empty() and c.get("prices", {}).size() <= 1:
+		return "VISIT MORE MARKETS: THE TRADE COMPUTER REMEMBERS EVERY PRICE YOU SEE."
+	return "\n".join(out)
+
+func trade_tips_for(sysi: int) -> String:
+	var out = []
+	for key in c.get("prices", {}):
+		if int(str(key).split(":")[0]) != sysi: continue
+		var pr: Dictionary = c["prices"][key]
+		var lo = 0; var hi = 0
+		for g in Data.goods.size():
+			var rel = float(pr["price"][g]) / maxf(1.0, float(Data.goods[g]["base"]))
+			if rel < float(pr["price"][lo]) / maxf(1.0, float(Data.goods[lo]["base"])): lo = g
+			if rel > float(pr["price"][hi]) / maxf(1.0, float(Data.goods[hi]["base"])): hi = g
+		out.append("%s (DAY %d): CHEAP %s, DEAR %s" % [pr["name"], pr["day"], Data.goods[lo]["name"], Data.goods[hi]["name"]])
+	if out.is_empty(): return ""
+	return "TRADE COMPUTER:\n" + "\n".join(out)
 
 func buy(i: int, n: int) -> int:
 	var done = 0
@@ -209,7 +282,7 @@ func eq_price(e: int) -> int:
 
 func eq_state(e: int) -> String:
 	## "" can buy, else why not
-	if int(Data.equip[e]["tech"]) > int(cur_sys()["tech"]):
+	if int(Data.equip[e]["tech"]) > int(cur_sys()["tech"]) and not dev.get("shops", false):
 		return "NOT SOLD HERE"
 	match e:
 		Data.EQ_FUEL:
@@ -259,7 +332,7 @@ func ship_cost(i: int) -> int:
 
 func buy_ship(i: int) -> String:
 	if i == int(c["ship"]): return "THIS IS YOUR SHIP"
-	if int(Data.ships[i]["tech"]) > int(cur_sys()["tech"]): return "NOT SOLD HERE"
+	if int(Data.ships[i]["tech"]) > int(cur_sys()["tech"]) and not dev.get("shops", false): return "NOT SOLD HERE"
 	if credits() < ship_cost(i): return "NOT ENOUGH CREDITS"
 	var old_cap = cargo_cap()
 	var cap_new = int(Data.ships[i]["cargo"]) + (15 if has_eq(Data.EQ_CARGOBAY) else 0)
@@ -291,13 +364,22 @@ func pick_dest(maxj := 3) -> int:
 
 func make_offer(bonus := 1.0) -> Dictionary:
 	var here: int = c["system"]
-	var types = [1, 2, 3, 4]
+	var types = [1, 2, 3, 4, 6]
 	if free_play(): types.append(5)
 	var t: int = types[rng.randi_range(0, types.size() - 1)]
 	var o = {"type": t}
 	var dest = pick_dest()
 	if t == 4:
 		dest = here
+	if t == 6:
+		var gl = []
+		for li in Data.systems[here]["links"]:
+			if int(Data.links[int(li)]["kind"]) == 1: gl.append(int(li))
+		if gl.is_empty():
+			t = 4; o["type"] = 4; dest = here
+		else:
+			o["link"] = gl[rng.randi_range(0, gl.size() - 1)]
+			dest = int(Data.links[int(o["link"])]["dst"])
 	if dest < 0:
 		t = 4; o["type"] = 4; dest = here
 	o["dest"] = dest
@@ -322,6 +404,11 @@ func make_offer(bonus := 1.0) -> Dictionary:
 		5:
 			o["amt"] = rng.randi_range(2, 4)
 			o["reward"] = (900 + int(o["amt"]) * 500 + j * 250) * 10
+		6:
+			o["amt"] = 1
+			o["good"] = rng.randi_range(0, Data.PASSENGERS.size() - 1)
+			o["reward"] = rng.randi_range(900, 1600) * 10
+			o["jumps"] = 2
 	if not o.has("jumps"):
 		o["jumps"] = j * 2 + 2
 	o["reward"] = int(int(o["reward"]) * _reward_scale() * bonus)
@@ -336,6 +423,7 @@ func offer_text(o: Dictionary) -> String:
 		3: return "BOUNTY: %d PIRATES AT %s" % [o["amt"], dn]
 		4: return "MINING: %dT %s TO %s" % [o["amt"], Data.goods[int(o["good"])]["name"], port_name()]
 		5: return "HUNT: %d KHARR SCOUTS AT %s" % [o["amt"], dn]
+		6: return "ESCORT: GUARD A FREIGHTER FROM %s TO THE GATE TO %s" % [port_name() if o.get("port", "") == "" else o["port"], dn]
 	return ""
 
 func new_offers() -> void:
@@ -356,9 +444,21 @@ func take_offer(o: Dictionary) -> String:
 	c["contract"] = k
 	if int(k["type"]) == 1:
 		c["cargo"][12] += int(k["amt"])
-	if int(k["dest"]) != int(c["system"]):
+	if int(k["dest"]) != int(c["system"]) and int(k["type"]) != 6:
 		c["target"] = int(k["dest"])
 	return ""
+
+func escort_done(ok: bool) -> String:
+	var k: Dictionary = c["contract"]
+	if k.is_empty() or int(k["type"]) != 6: return ""
+	c["contract"] = {}
+	if ok:
+		pay(int(k["reward"]))
+		c["jobs"] += 1
+		rep_add(Data.FAC_TRADERS, 5)
+		return "ESCORT COMPLETE! THE FREIGHTER PAYS " + Data.cr(int(k["reward"]))
+	rep_add(Data.FAC_TRADERS, -3)
+	return "ESCORT FAILED - THE FREIGHTER IS LOST"
 
 func cancel_contract() -> void:
 	var k: Dictionary = c["contract"]
@@ -438,9 +538,9 @@ func new_patrons() -> void:
 	patrons = []
 	var used = []
 	for i in 3:
-		var who = rng.randi_range(0, 7)
+		var who = rng.randi_range(0, Data.PATRONS.size() - 1)
 		while used.has(who):
-			who = (who + 1) % 8
+			who = (who + 1) % Data.PATRONS.size()
 		used.append(who)
 		var kinds = ["job", "rumour", "tip", "faction", "wing"]
 		var k: String = kinds[rng.randi_range(0, kinds.size() - 1)]
@@ -455,7 +555,7 @@ func new_patrons() -> void:
 				else:
 					p["hole"] = h
 			"wing":
-				if c["wing"]:
+				if wing_count() >= 3:
 					p["kind"] = "faction"
 		if p["kind"] == "tip":
 			var cands = []
@@ -548,18 +648,86 @@ func check_elite() -> String:
 	return ""
 
 # ------------------------------------------------------------------ saving
-func save_game() -> bool:
-	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+func slot_path(slot) -> String:
+	if str(slot) == "1": return SAVE_PATH
+	return "user://SpaceTraderPC_%s.sav" % str(slot)
+
+func save_game(slot = 1) -> bool:
+	var f = FileAccess.open(slot_path(slot), FileAccess.WRITE)
 	if f == null: return false
-	f.store_string(JSON.stringify({"version": Data.VERSION, "c": c}))
+	f.store_string(JSON.stringify({"version": Data.VERSION, "c": c, "when": Time.get_datetime_string_from_system(false, true)}))
 	return true
 
-func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+func autosave() -> void:
+	save_game("auto")
 
-func load_game() -> bool:
-	if not has_save(): return false
-	var f = FileAccess.open(SAVE_PATH, FileAccess.READ)
+func slot_info(slot) -> String:
+	if not FileAccess.file_exists(slot_path(slot)): return "EMPTY"
+	var d = JSON.parse_string(FileAccess.open(slot_path(slot), FileAccess.READ).get_as_text())
+	if typeof(d) != TYPE_DICTIONARY or not d.has("c"): return "DAMAGED"
+	var cc: Dictionary = d["c"]
+	return "%s  -  %s  -  %s  -  %s" % [Data.systems[int(cc.get("system", 0))]["name"], Data.cr(int(cc.get("credits", 0))), Data.RANK_NAMES[Data.rank_of(int(cc.get("kills", 0)))], str(d.get("when", ""))]
+
+func has_save(slot = -1) -> bool:
+	if str(slot) == "-1":
+		for sl in [1, 2, 3, "auto"]:
+			if FileAccess.file_exists(slot_path(sl)): return true
+		return false
+	return FileAccess.file_exists(slot_path(slot))
+
+## the save / load screen: three slots and the autosave
+func slot_menu(main, saving: bool, done: Callable) -> void:
+	var cnode = Control.new()
+	var dim = ColorRect.new(); dim.color = Color(0, 0, 0, 0.6); UI.full(dim); cnode.add_child(dim)
+	var p = UI.center_panel(cnode, 1000)
+	var v = UI.vbox(12)
+	p.add_child(v)
+	v.add_child(UI.label("SAVE GAME" if saving else "LOAD GAME", 34, UI.ORANGE, true))
+	var slots = [1, 2, 3] if saving else [1, 2, 3, "auto"]
+	var keys = {}
+	for sl in slots:
+		var s2 = sl
+		var nm = ("SLOT %s" % str(sl)) if str(sl) != "auto" else "AUTOSAVE (LAST DOCKING)"
+		var b = UI.button("%s:   %s" % [nm, slot_info(sl)], _slot_pick.bind(main, saving, s2, done), 22)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.disabled = (not saving) and not has_save(sl)
+		v.add_child(b)
+		keys[KEY_1 + slots.find(sl)] = b.pressed.emit
+	var cancel = _slot_cancel.bind(main, done)
+	v.add_child(UI.button("BACK  (ESC)", cancel, 22))
+	keys[KEY_ESCAPE] = cancel
+	cnode.set_meta("keys", keys)
+	main.open_overlay(cnode)
+
+func _slot_cancel(main, done: Callable) -> void:
+	main.close_overlay()
+	done.call(false, -1)
+
+func _slot_pick(main, saving: bool, slot, done: Callable) -> void:
+	main.close_overlay()
+	if saving:
+		done.call(save_game(slot), slot)
+	else:
+		done.call(load_game(slot), slot)
+
+func save_menu(main, st) -> void:
+	slot_menu(main, true, _saved.bind(st))
+
+func _saved(ok: bool, slot, st) -> void:
+	if str(slot) != "-1" and is_instance_valid(st):
+		st.say(("GAME SAVED IN SLOT %s" % str(slot)) if ok else "SAVE FAILED")
+
+func load_game(slot = -1) -> bool:
+	if str(slot) == "-1":
+		var best = ""; var bt = 0
+		for sl in [1, 2, 3, "auto"]:
+			if FileAccess.file_exists(slot_path(sl)):
+				var mt = FileAccess.get_modified_time(slot_path(sl))
+				if mt > bt: bt = mt; best = str(sl)
+		if best == "": return false
+		slot = best
+	if not has_save(slot): return false
+	var f = FileAccess.open(slot_path(slot), FileAccess.READ)
 	var d = JSON.parse_string(f.get_as_text())
 	if typeof(d) != TYPE_DICTIONARY or not d.has("c"): return false
 	new_commander()
@@ -578,6 +746,7 @@ func load_game() -> bool:
 	var hl = []
 	for v in c["holes"]: hl.append(int(v))
 	c["holes"] = hl
+	c["wing"] = wing_count()
 	c["port"] = 0
 	playing = true
 	return true
@@ -591,10 +760,13 @@ func load_options() -> void:
 	var d = JSON.parse_string(FileAccess.open(OPT_PATH, FileAccess.READ).get_as_text())
 	if typeof(d) == TYPE_DICTIONARY:
 		for k in d: opt[k] = d[k]
-		for k in ["steer", "sfx", "camera"]:
+		for k in ["steer", "sfx", "camera", "ui_scale", "difficulty", "quality"]:
 			opt[k] = int(opt[k])
 
 func apply_window() -> void:
+	var tree = Engine.get_main_loop()
+	if tree is SceneTree:
+		tree.root.content_scale_factor = [1.0, 0.85, 1.15][int(opt.get("ui_scale", 0))]
 	if OS.has_feature("headless"): return
 	if opt["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -608,7 +780,7 @@ func load_hof() -> void:
 		var d = JSON.parse_string(FileAccess.open(HOF_PATH, FileAccess.READ).get_as_text())
 		if typeof(d) == TYPE_ARRAY: hof = d
 	if hof.is_empty():
-		var names = ["PETE STRONKS", "ADMIRAL HALE", "ILSA VARGA", "ROSA VEGA", "JEB HARLAN", "LENA KOVAC", "THE DUTCHMAN", "BROTHER AMOS"]
+		var names = ["PETE STRONKS", "ADMIRAL HALE", "ILSA VARGA", "ROSA VEGA", "ENSIGN RICKY", "LYRA", "CAPTAIN LECHUCKLE", "LARRY"]
 		for i in 8:
 			hof.append({"name": names[i], "rank": max(0, 7 - i), "score": 20000 - i * 2500})
 	for h in hof:

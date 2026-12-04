@@ -24,6 +24,10 @@ L                          LAND ON THE NEAREST PLANET (SLOWLY!)
 F3 / F4                    CHASE CAMERA / COCKPIT FRAME ON-OFF
 P / O / ESC                PAUSE / OPTIONS / QUIT TO THE TITLE
 F11 OR ALT+ENTER           FULL SCREEN / WINDOW
+Y                          SYSTEM MAP (CLICK A PLACE TO FLY THERE)
+1 / 2 / 3                  WINGMEN: ATTACK MY TARGET / FORM UP / FREE FIGHT
+MOUSE WHEEL / TAB+N        NEXT NAV TARGET     R-CLICK HOLD = AFTERBURNER
+F12                        DEVELOPER MODE (CHEATS FOR TESTING)
 
 FLY THROUGH A JUMP GATE TO THE NEXT STAR, OR INTO A TRADE LANE RING TO RACE
 ALONG.  BASES: D ASKS TO DOCK.  THE BAR HAS JOBS, RUMOURS AND WINGMEN.
@@ -34,11 +38,7 @@ BLUE POLICE AND NAVY, CYAN WINGMEN AND GATES."""
 func _ready() -> void:
 	var bgi = UI.image("backgrounds/options.jpg"); UI.full(bgi); bgi.modulate = Color(1, 1, 1, 0.9); add_child(bgi)
 	var dim = ColorRect.new(); dim.color = Color(0, 0, 0, 0.35); UI.full(dim); add_child(dim)
-	var p = UI.panel()
-	p.set_anchors_preset(Control.PRESET_CENTER)
-	p.offset_left = -560 if not show_keys else -760; p.offset_right = -p.offset_left
-	p.offset_top = -380 if not show_keys else -470; p.offset_bottom = -p.offset_top
-	add_child(p)
+	var p = UI.center_panel(self, 900)
 	box = UI.vbox(12)
 	p.add_child(box)
 	build()
@@ -64,6 +64,9 @@ func build() -> void:
 		["6  SCREEN", "FULL SCREEN" if o["fullscreen"] else "WINDOW", func(): o["fullscreen"] = not o["fullscreen"]; Game.apply_window()],
 		["7  COCKPIT FRAME", "ON" if o["cockpit"] else "OFF", func(): o["cockpit"] = not o["cockpit"]],
 		["8  CAMERA", "CHASE" if int(o["camera"]) == 1 else "COCKPIT", func(): o["camera"] = 1 - int(o["camera"])],
+		["9  TEXT SIZE", ["NORMAL", "SMALL", "LARGE"][int(o.get("ui_scale", 0))], func(): o["ui_scale"] = (int(o.get("ui_scale", 0)) + 1) % 3; Game.apply_window()],
+		["0  DIFFICULTY", ["EASY", "NORMAL", "HARD"][int(o.get("difficulty", 1))], func(): o["difficulty"] = (int(o.get("difficulty", 1)) + 1) % 3],
+		["-  GRAPHICS", ["FAST", "BEAUTIFUL"][int(o.get("quality", 1))], func(): o["quality"] = 1 - int(o.get("quality", 1))],
 	]
 	for r in rows:
 		var h = UI.hbox(20)
@@ -72,7 +75,7 @@ func build() -> void:
 		var cb: Callable = r[2]
 		h.add_child(UI.expand(UI.button(r[1], func(): cb.call(); Game.save_options(); build(), 26)))
 		box.add_child(h)
-	box.add_child(UI.label("SAVED ON THIS PC.  CHANGE IT ANY TIME WITH O IN FLIGHT.", 20, UI.GREY))
+	box.add_child(UI.label("SAVED ON THIS PC.  CHANGE IT ANY TIME WITH O IN FLIGHT.  F12: DEVELOPER MODE", 20, UI.GREY))
 	box.add_child(UI.button("BACK  (ESC)", func(): back.call(), 26))
 
 func _input(e: InputEvent) -> void:
@@ -84,6 +87,8 @@ func _input(e: InputEvent) -> void:
 		if show_keys: return
 		var n: int = e.keycode - KEY_1
 		if e.keycode >= KEY_KP_1 and e.keycode <= KEY_KP_9: n = e.keycode - KEY_KP_1
+		if e.keycode == KEY_0 or e.keycode == KEY_KP_0: n = 9
+		if e.keycode == KEY_MINUS: n = 10
 		var btns = []
 		for h in box.get_children():
 			if h is HBoxContainer: btns.append(h.get_child(1))

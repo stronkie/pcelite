@@ -18,7 +18,8 @@ Created By Mark Stronks, Stronkie Soft (c) 2026.
 ```
 python3 tools/make_data.py          # data/universe.json from the Amiga data
 python3 tools/make_art.py           # the starting pictures
-python3 tools/make_audio.py         # music and sound
+python3 tools/make_audio.py         # sound effects
+python3 tools/make_music_fm.py      # the FM music (Elite II classical pieces)
 godot --headless --import
 godot --headless --export-release "Windows Desktop" build/StronkiesSpaceTrader_PC.exe
 python3 tools/make_packs.py 1.0     # the release zip and the pictures zip

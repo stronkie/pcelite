@@ -5,7 +5,7 @@ extends Node
 ## Enhanced Edition data by tools/make_data.py (data/universe.json).
 
 const SCALE := 1.0 / 50.0          # Amiga world units -> PC units
-const VERSION := "1.0"
+const VERSION := "1.1"
 const ITCH_URL := "https://stronkie.itch.io/"
 const DISCORD_URL := "https://discord.gg/agn4aWZum"
 
@@ -87,7 +87,9 @@ const NEWS := [
 	{"text": "NAVY SHORE LEAVE - LUXURIES WANTED", "good": 4, "mul": 1.6},
 	{"text": "FACTORY FIRE - MACHINERY WANTED", "good": 7, "mul": 1.6},
 ]
-const PATRONS := ["CAPTAIN ROSA VEGA", "OLD JEB HARLAN", "DOCTOR YUKI TANAKA", "SERGEANT OMAR REYES", "LENA KOVAC", "BROTHER AMOS", "MIRA OKONKWO", "THE DUTCHMAN"]
+const PATRONS := ["CAPTAIN ROSA VEGA", "THE OLD TRADER", "DOCTOR KENJI TANAKA", "ENSIGN RICKY", "LYRA", "ELDER ZOOMA",
+	"LARRY", "CAPTAIN LECHUCKLE", "THE SPACE PARROT", "STATION ROBOT 001", "INSULT-O-TRON 3000", "THE STRONKIE GATE GUARD",
+	"LUMI", "A STRONKIE TOURIST", "A STRONKIE COWBOY", "THE GUARD RABBIT", "A STRONKIE MECHANIC", "A STRONKIE EXPLORER"]
 const PASSENGERS := ["DR NILS ROO", "SISTER MAE OKAFOR", "THE TWINS VALE", "PROFESSOR IKARI", "BARON KESSLER", "A NERVOUS SPY", "CAPTAIN LUNA REYES", "A MINER AND HIS DOG"]
 const PORTRAITS := ["jack", "pete", "varga", "hale", "vex", "kharr", "narrator"]
 const SCENE_ART := {"scene_intro": "intro", "scene_mars": "mars", "scene_crystals": "crystals", "scene_lazarus": "lazarus",

@@ -105,6 +105,10 @@ func _unhandled_input(e: InputEvent) -> void:
 			Game.apply_window(); Game.save_options()
 			get_viewport().set_input_as_handled()
 			return
+		if e.keycode == KEY_F12 or (e.keycode == KEY_D and e.ctrl_pressed and e.shift_pressed):
+			get_viewport().set_input_as_handled()
+			open_dev()
+			return
 		if screen and screen.has_meta("skip"):
 			var cb: Callable = screen.get_meta("skip")
 			screen.remove_meta("skip")
@@ -113,16 +117,29 @@ func _unhandled_input(e: InputEvent) -> void:
 func show_title() -> void:
 	end_flight()
 	Game.playing = false
+	# the live 3D fly-by round Gateway Station behind the title
+	if not test_mode or "--shots" in OS.get_cmdline_user_args():
+		var keep = Game.c.duplicate(true)
+		if Game.c.is_empty(): Game.new_commander()
+		Game.playing = false
+		var f = load("res://scripts/flight.gd").new()
+		f.main = self
+		f.demo = true
+		flight = f
+		add_child(f)
+		f.start("port", 0)
 	var t = load("res://scripts/title.gd").new()
 	t.main = self
 	set_screen(t)
 	Snd.play_music("title")
 
 func new_game() -> void:
+	end_flight()
 	Game.new_commander()
 	play_scene("scene_intro", func(): dock(0, true))
 
 func load_game() -> bool:
+	end_flight()
 	if not Game.load_game():
 		return false
 	dock(0, true)
@@ -136,9 +153,7 @@ func dock(port: int, quiet := false) -> void:
 	st.main = self
 	set_screen(st)
 	Snd.play_music("dock")
-	if not quiet:
-		Snd.play("dock")
-	st.arrive()
+	st.arrive(not quiet)
 
 func launch(from_port := -1, arrival := "") -> void:
 	clear_screen()
@@ -180,6 +195,7 @@ func game_over() -> void:
 	Snd.play_music("scene")
 
 func show_hof() -> void:
+	end_flight()
 	var s = load("res://scripts/hof.gd").new()
 	s.main = self
 	set_screen(s)
@@ -208,13 +224,77 @@ func controls(back: Callable) -> void:
 	open_overlay(o)
 
 func galaxy_map(chart: bool, back: Callable) -> void:
+	map_screen(2 if chart else 1, back)
+
+func map_screen(mode: int, back: Callable) -> void:
 	var m = load("res://scripts/mapscreen.gd").new()
-	m.chart = chart
+	m.mode = mode
 	m.back = func(): close_overlay(); back.call()
 	open_overlay(m)
+
+func open_dev() -> void:
+	if overlay and overlay.get_script() and str(overlay.get_script().resource_path).ends_with("devmenu.gd"):
+		return
+	if flight:
+		flight._menu(func(): dev_menu(flight._back))
+	else:
+		dev_menu(func():
+			if screen and screen.has_method("refresh"): screen.refresh())
 
 func dev_menu(back: Callable) -> void:
 	var d = load("res://scripts/devmenu.gd").new()
 	d.main = self
 	d.back = func(): close_overlay(); back.call()
 	open_overlay(d)
+
+## a YES / NO question that works while the game is paused (Y / N / ESC, or click)
+func confirm(text: String, yes: Callable, no: Callable = Callable()) -> void:
+	var c = Control.new()
+	var dim = ColorRect.new(); dim.color = Color(0, 0, 0, 0.55); UI.full(dim); c.add_child(dim)
+	var p = UI.panel()
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.offset_left = -420; p.offset_right = 420; p.offset_top = -120; p.offset_bottom = 120
+	c.add_child(p)
+	var v = UI.vbox(20)
+	p.add_child(v)
+	var l = UI.label(text, 32, UI.YELLOW, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(l)
+	var h = UI.hbox(30)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	var do_yes = func(): close_overlay(); yes.call()
+	var do_no = func():
+		close_overlay()
+		if no.is_valid(): no.call()
+	h.add_child(UI.button("Y  YES", do_yes, 30, 200))
+	h.add_child(UI.button("N  NO", do_no, 30, 200))
+	v.add_child(h)
+	c.set_meta("keys", {KEY_Y: do_yes, KEY_N: do_no, KEY_ESCAPE: do_no, KEY_ENTER: do_yes})
+	open_overlay(c)
+
+## a message box that waits for a key (used for the pause)
+func notice(text: String, done: Callable, keys := [KEY_P, KEY_ESCAPE, KEY_ENTER, KEY_SPACE]) -> void:
+	var c = Control.new()
+	var p = UI.panel()
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.offset_left = -360; p.offset_right = 360; p.offset_top = -90; p.offset_bottom = 90
+	c.add_child(p)
+	var v = UI.vbox(14)
+	p.add_child(v)
+	var l = UI.label(text, 36, UI.YELLOW, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(l)
+	var fin = func(): close_overlay(); done.call()
+	v.add_child(UI.button("CONTINUE", fin, 26))
+	var km = {}
+	for k in keys: km[k] = fin
+	c.set_meta("keys", km)
+	open_overlay(c)
+
+func _input(e: InputEvent) -> void:
+	if overlay and overlay.has_meta("keys") and e is InputEventKey and e.pressed and not e.echo:
+		var km: Dictionary = overlay.get_meta("keys")
+		if km.has(e.keycode):
+			get_viewport().set_input_as_handled()
+			km[e.keycode].call()

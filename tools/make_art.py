@@ -373,12 +373,20 @@ def main():
               ('vex', 'Vex Morrow, leader of the Black Nova pirates', 'Scarred pirate captain, mean grin, black and red armour'),
               ('kharr', 'The Kharr (alien)', 'Insect/reptile alien with green glowing eyes, organic armour'),
               ('narrator', 'Narrator pages (no person: a space picture)', 'A small fighter over a blue planet, stars')]
+    FACES = json.load(open(os.path.join(HERE, 'faces.json')))
     for k, what, pr in people:
+        if k in FACES:
+            LIST.append({'folder': 'portraits', 'file': k + '.jpg', 'size': '900x1125', 'what': 'YOUR PICTURE (%s): %s' % (FACES[k][0], FACES[k][1]), 'prompt': ''})
+            continue
         save(portrait(k) if want('portraits') else None, 'portraits', k + '.png', (512, 640), what, pr + ' - portrait from the chest up, looking at the camera')
     pn = ['CAPTAIN ROSA VEGA', 'OLD JEB HARLAN', 'DOCTOR YUKI TANAKA', 'SERGEANT OMAR REYES', 'LENA KOVAC', 'BROTHER AMOS', 'MIRA OKONKWO', 'THE DUTCHMAN']
     pdesc = ['a tough woman freighter captain', 'an old bearded miner', 'a Japanese woman doctor', 'a navy sergeant with a helmet',
              'a young woman mechanic with goggles', 'a bald monk with a beard', 'a Nigerian woman trader', 'a mysterious old Dutch smuggler']
-    for k in range(8):
+    for k in range(18):
+        key = 'patron_%d' % k
+        if key in FACES:
+            LIST.append({'folder': 'portraits', 'file': key + '.jpg', 'size': '900x1125', 'what': 'Bar regular %d - YOUR PICTURE (%s): %s' % (k, FACES[key][0], FACES[key][1]), 'prompt': ''})
+            continue
         save(portrait('patron_%d' % k) if want('portraits') else None, 'portraits', 'patron_%d.png' % k, (512, 640),
              'Bar patron %d: %s' % (k, pn[k]), pd := 'Bar patron %s, %s, in a space bar, portrait from the chest up' % (pn[k].title(), pdesc[k]))
     # ------------- planets and suns
@@ -454,6 +462,9 @@ def main():
     if want('ui') and os.path.exists(ban): b = Image.open(ban)
     else: b = Image.new('RGB', (2576, 859), (20, 20, 40)) if want('ui') else None
     save(b, 'ui', 'stronkie_soft_banner.jpg', (2576, 859), 'Stronkie Soft banner shown when the game starts (your 2026 banner)', '')
+    # Mark's own picture of Gateway Station (Sol): not made here, keep the same layout to replace it
+    LIST.append({'folder': 'stations', 'file': 'sol_station_views.png', 'size': '1536x1024',
+                 'what': "YOUR PICTURE: Gateway Station (Sol), the Trident Hub, from 6 sides. The game builds the station in this shape and paints it with these views. A sharper version must keep the same layout (top/bottom/rear on the top row, left/front/right below, the station in the same place in each view).", 'prompt': ''})
     json.dump(LIST, open(os.path.join(HERE, 'art_list.json'), 'w'), indent=1)
     print('art: %d pictures' % len(LIST))
 

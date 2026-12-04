@@ -9,6 +9,12 @@ var log_lines = []
 func _ready() -> void:
 	shots = "--shots" in OS.get_cmdline_user_args()
 	out_dir = OS.get_environment("SHOT_DIR") if OS.get_environment("SHOT_DIR") != "" else "user://"
+	if "--extra" in OS.get_cmdline_user_args():
+		extra_shots()
+		return
+	if "--station" in OS.get_cmdline_user_args():
+		station_shots()
+		return
 	get_tree().create_timer(240).timeout.connect(func(): p("TIMEOUT"); get_tree().quit(1))
 	run()
 
@@ -30,17 +36,23 @@ func shot(name: String) -> void:
 func run() -> void:
 	p("art dir %s, title texture %s" % [Art.ext_dir, Art.tex("backgrounds/title.jpg").get_class()])
 	main.show_title()
-	await wait(20)
+	await wait(120)
 	await shot("01_title")
+	await wait(500)
+	await shot("01b_title_later")
 	Game.new_commander()
-	main.dock(0, true)
-	await wait(20)
+	main.dock(0, false)
+	await wait(60)
+	await shot("02_station_arrive")
+	await wait(200)
 	await shot("02_station")
 	var st = main.screen
 	for pg in ["market", "equipment", "shipyard", "bulletin", "bar", "commander", "sysdata", "home"]:
 		st.show_page(pg)
 		await wait(4)
-		if pg in ["market", "bar", "shipyard"]: await shot("03_" + pg)
+		if shots:
+			await wait(150)
+			await shot("03_" + pg)
 	p("credits before %d" % Game.credits())
 	var b = Game.buy(0, 5)
 	p("bought food %d, credits %d" % [b, Game.credits()])
@@ -59,11 +71,26 @@ func run() -> void:
 	await wait(10)
 	await shot("05_starchart")
 	main.close_overlay()
+	if "--quick" in OS.get_cmdline_user_args():
+		main.play_scene("scene_intro", func(): pass)
+		await wait(200)
+		await shot("q_cutscene")
+		main.options(func(): pass)
+		await wait(10)
+		await shot("q_options")
+		main.close_overlay()
+		main.controls(func(): pass)
+		await wait(10)
+		await shot("q_controls")
+		get_tree().quit(0)
+		return
 	p("route Sol->Tau Ceti: %s" % str(Data.route(0, Data.sys_by_key("TAU CETI"), [])))
 	# fly
 	main.launch()
 	await wait(30)
 	var f = main.flight
+	await shot("06a_launch_cine")
+	await wait(260)
 	p("flight: %d ents, nav %d" % [f.ents.size(), f.nav.size()])
 	await shot("06_flight_station")
 	Game.opt["camera"] = 1
@@ -81,6 +108,15 @@ func run() -> void:
 	pir.hostile = true
 	await wait(5)
 	await shot("09_pirate")
+	main.map_screen(0, func(): pass)
+	await wait(10)
+	await shot("09b_systemmap")
+	main.close_overlay()
+	main.open_dev()
+	await wait(5)
+	await shot("09c_devmenu")
+	main.close_overlay()
+	get_tree().paused = false
 	for i in 30:
 		f._hit(pir, 10, f.pl)
 		if pir.dead: break
@@ -104,6 +140,7 @@ func run() -> void:
 			f.pl.position = e.position + (-e.global_transform.basis.z) * 5
 			break
 	await wait(400)
+	await wait(150)
 	p("after jump: system %s" % Game.cur_sys()["name"])
 	f = main.flight
 	await shot("11_new_system")
@@ -121,7 +158,7 @@ func run() -> void:
 	f.nav_i = 0
 	f.pl.position = f.station.position + f.station.data["away"] * 600
 	f._start_autopilot()
-	for i in 9:
+	for i in 14:
 		await wait(100)
 		if main.flight: p("ap %s dc %s dist %.0f speed %.1f" % [str(f.autopilot), str(f.dock_comp), f.pl.position.distance_to(f.station.position), f.pl.speed])
 	p("docked by computer: %s" % str(main.flight == null))
@@ -148,7 +185,7 @@ func run() -> void:
 	Game.c["story"] = 2
 	Game.c["system"] = Data.sys_by_key("BARNARDS STAR")
 	main.launch(0, "port")
-	await wait(20)
+	await wait(280)
 	f = main.flight
 	for e in f.ents:
 		if e.kind == "derelict":
@@ -166,14 +203,72 @@ func run() -> void:
 	Game.c["story"] = 6
 	Game.c["system"] = Data.sys_by_key("TAU CETI")
 	main.launch(0, "port")
-	await wait(30)
+	await wait(280)
 	f = main.flight
 	for e in f.ents:
 		if e.is_ship() and e.role == Data.R_MOTHER:
 			f.pl.look_at(e.position, Vector3.UP)
 	await shot("16_mothership")
-	main.quit_to_title()
+	var k = InputEventKey.new(); k.keycode = KEY_ESCAPE; k.pressed = true
+	f._unhandled_input(k)
+	await wait(5)
+	p("esc: paused %s overlay %s" % [str(get_tree().paused), str(main.overlay != null)])
+	await shot("16b_quit_dialog")
+	var y = InputEventKey.new(); y.keycode = KEY_Y; y.pressed = true
+	main._input(y)
 	await wait(10)
+	p("after Y: flight %s paused %s screen %s" % [str(main.flight != null), str(get_tree().paused), main.screen.get_script().resource_path if main.screen else "none"])
 	await shot("17_hof")
 	p("DONE OK")
+	get_tree().quit(0)
+
+func station_shots() -> void:
+	Game.new_commander()
+	main.launch()
+	await wait(20)
+	var f = main.flight
+	var st = f.station
+	var away: Vector3 = st.data["away"]
+	var views = [[away * 150 + Vector3(40, 30, 0), "a_front"], [Vector3(140, 50, 20), "b_side"], [Vector3(0, 190, 1), "c_top"],
+		[-away * 130 + Vector3(-50, -20, 0), "d_rear"], [away * 150 + Vector3(0, 2, 0), "e_mouth"], [Vector3(-100, -40, 70), "f_low"]]
+	f.set_physics_process(false)
+	Game.opt["camera"] = 0
+	f._set_camera()
+	for v in views:
+		f.pl.position = st.position + v[0]
+		f.pl.look_at(st.position + (away * float(st.data["mouth"]) if v[1] == "e_mouth" else Vector3.ZERO), Vector3.UP)
+		await shot("st_" + v[1])
+	get_tree().quit(0)
+
+func extra_shots() -> void:
+	Game.new_commander()
+	main.dock(0, false)
+	await wait(70)
+	await shot("x_arrive1")
+	await wait(80)
+	await shot("x_arrive2")
+	Game.c["story"] = 6
+	Game.c["system"] = Data.sys_by_key("TAU CETI")
+	main.launch(0, "port")
+	await wait(60)
+	await shot("x_launch_tau")
+	await wait(240)
+	var f = main.flight
+	for e in f.ents:
+		if e.is_ship() and e.role == Data.R_MOTHER:
+			f.pl.position = e.position + Vector3(150, 60, 200)
+			f.pl.look_at(e.position, Vector3.UP)
+	f.set_physics_process(false)
+	await shot("x_mother")
+	f.set_physics_process(true)
+	Game.c["system"] = Data.sys_by_key("SOL")
+	Game.c["story"] = 1
+	main.launch(1, "port")
+	await wait(90)
+	await shot("x_takeoff_earth")
+	await wait(300)
+	f = main.flight
+	f._land()
+	await wait(120)
+	await shot("x_landing")
 	get_tree().quit(0)

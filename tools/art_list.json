@@ -176,17 +176,17 @@
  },
  {
   "folder": "portraits",
-  "file": "jack.png",
-  "size": "512x640",
-  "what": "Commander Jack \"Stronkie\" Stronks - the player (Mark)",
-  "prompt": "Young space pilot with a headset, flight suit, friendly brave face - portrait from the chest up, looking at the camera"
+  "file": "jack.jpg",
+  "size": "900x1125",
+  "what": "YOUR PICTURE (01_navy_jacket_man_face.webp): Commander Jack Stronks (you)",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "pete.png",
-  "size": "512x640",
-  "what": "Uncle Pete Stronks (shown as a hologram message)",
-  "prompt": "Old grey-bearded space trader, warm smile, as a green-blue hologram - portrait from the chest up, looking at the camera"
+  "file": "pete.jpg",
+  "size": "900x1125",
+  "what": "YOUR PICTURE (01_old_man_face.webp): Uncle Pete Stronks",
+  "prompt": ""
  },
  {
   "folder": "portraits",
@@ -197,17 +197,17 @@
  },
  {
   "folder": "portraits",
-  "file": "hale.png",
-  "size": "512x640",
-  "what": "Admiral Hale of the Federal Navy",
-  "prompt": "Stern older navy admiral, dark skin, grey hair, white uniform with medals - portrait from the chest up, looking at the camera"
+  "file": "hale.jpg",
+  "size": "900x1125",
+  "what": "YOUR PICTURE (09_blond_man_face.webp): Admiral Hale",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "vex.png",
-  "size": "512x640",
-  "what": "Vex Morrow, leader of the Black Nova pirates",
-  "prompt": "Scarred pirate captain, mean grin, black and red armour - portrait from the chest up, looking at the camera"
+  "file": "vex.jpg",
+  "size": "900x1125",
+  "what": "YOUR PICTURE (03_pirate_guard.webp): Vex Morrow, Black Nova",
+  "prompt": ""
  },
  {
   "folder": "portraits",
@@ -225,59 +225,129 @@
  },
  {
   "folder": "portraits",
-  "file": "patron_0.png",
-  "size": "512x640",
-  "what": "Bar patron 0: CAPTAIN ROSA VEGA",
-  "prompt": "Bar patron Captain Rosa Vega, a tough woman freighter captain, in a space bar, portrait from the chest up"
+  "file": "patron_0.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 0 - YOUR PICTURE (queen_face.webp): Captain Rosa Vega",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_1.png",
-  "size": "512x640",
-  "what": "Bar patron 1: OLD JEB HARLAN",
-  "prompt": "Bar patron Old Jeb Harlan, an old bearded miner, in a space bar, portrait from the chest up"
+  "file": "patron_1.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 1 - YOUR PICTURE (09_old_trader.webp): The Old Trader",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_2.png",
-  "size": "512x640",
-  "what": "Bar patron 2: DOCTOR YUKI TANAKA",
-  "prompt": "Bar patron Doctor Yuki Tanaka, a Japanese woman doctor, in a space bar, portrait from the chest up"
+  "file": "patron_2.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 2 - YOUR PICTURE (03_navy_jacket_man_face.webp): Doctor Kenji Tanaka",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_3.png",
-  "size": "512x640",
-  "what": "Bar patron 3: SERGEANT OMAR REYES",
-  "prompt": "Bar patron Sergeant Omar Reyes, a navy sergeant with a helmet, in a space bar, portrait from the chest up"
+  "file": "patron_3.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 3 - YOUR PICTURE (04_ensign_ricky.webp): Ensign Ricky",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_4.png",
-  "size": "512x640",
-  "what": "Bar patron 4: LENA KOVAC",
-  "prompt": "Bar patron Lena Kovac, a young woman mechanic with goggles, in a space bar, portrait from the chest up"
+  "file": "patron_4.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 4 - YOUR PICTURE (LYRA_face.webp): Lyra",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_5.png",
-  "size": "512x640",
-  "what": "Bar patron 5: BROTHER AMOS",
-  "prompt": "Bar patron Brother Amos, a bald monk with a beard, in a space bar, portrait from the chest up"
+  "file": "patron_5.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 5 - YOUR PICTURE (10_elder_zooma.webp): Elder Zooma",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_6.png",
-  "size": "512x640",
-  "what": "Bar patron 6: MIRA OKONKWO",
-  "prompt": "Bar patron Mira Okonkwo, a Nigerian woman trader, in a space bar, portrait from the chest up"
+  "file": "patron_6.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 6 - YOUR PICTURE (01_larry.webp): Larry",
+  "prompt": ""
  },
  {
   "folder": "portraits",
-  "file": "patron_7.png",
-  "size": "512x640",
-  "what": "Bar patron 7: THE DUTCHMAN",
-  "prompt": "Bar patron The Dutchman, a mysterious old Dutch smuggler, in a space bar, portrait from the chest up"
+  "file": "patron_7.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 7 - YOUR PICTURE (02_captain_lechuckle.webp): Captain LeChuckle (the Dutchman)",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_8.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 8 - YOUR PICTURE (05_parrot.webp): The Space Parrot",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_9.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 9 - YOUR PICTURE (06_station_robot.webp): Station Robot 001",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_10.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 10 - YOUR PICTURE (07_insult_o_tron_3000.webp): The Insult-O-Tron 3000",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_11.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 11 - YOUR PICTURE (08_stronkie_gate_guard.webp): The Stronkie Gate Guard",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_12.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 12 - YOUR PICTURE (05_lumi_face.webp): Lumi",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_13.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 13 - YOUR PICTURE (03_blue_creature_face.webp): A Stronkie Tourist",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_14.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 14 - YOUR PICTURE (08_rabbit_face.webp): A Stronkie Cowboy",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_15.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 15 - YOUR PICTURE (03_guard_rabbit_face.webp): The Guard Rabbit",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_16.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 16 - YOUR PICTURE (04_blue_creature_face.webp): A Stronkie Mechanic",
+  "prompt": ""
+ },
+ {
+  "folder": "portraits",
+  "file": "patron_17.jpg",
+  "size": "900x1125",
+  "what": "Bar regular 17 - YOUR PICTURE (05_blue_bunny_face.webp): A Stronkie Explorer",
+  "prompt": ""
  },
  {
   "folder": "planets",
@@ -1019,6 +1089,13 @@
   "file": "stronkie_soft_banner.jpg",
   "size": "2576x859",
   "what": "Stronkie Soft banner shown when the game starts (your 2026 banner)",
+  "prompt": ""
+ },
+ {
+  "folder": "stations",
+  "file": "sol_station_views.png",
+  "size": "1536x1024",
+  "what": "YOUR PICTURE: Gateway Station (Sol), the Trident Hub, from 6 sides. The game builds the station in this shape and paints it with these views. A sharper version must keep the same layout (top/bottom/rear on the top row, left/front/right below, the station in the same place in each view).",
   "prompt": ""
  }
 ]

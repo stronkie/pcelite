@@ -27,7 +27,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     },
     {
      "name": "MARS",
@@ -43,7 +44,8 @@
       170000
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "desert"
     }
    ],
    "station": "GATEWAY STATION",
@@ -117,7 +119,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "jungle"
     },
     {
      "name": "PROXIMA B",
@@ -133,7 +136,8 @@
       260000
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "rock"
     }
    ],
    "station": "CENTAURI HIGH",
@@ -207,7 +211,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ice"
     }
    ],
    "station": "BARNARD RELAY",
@@ -273,7 +278,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "lava"
     }
    ],
    "station": "FREEPORT 359",
@@ -348,7 +354,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "desert"
     }
    ],
    "station": "LALANDE OUTPOST",
@@ -418,7 +425,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "city"
     }
    ],
    "station": "ADMIRALTY STATION",
@@ -489,7 +497,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "lava"
     }
    ],
    "station": "FLARE STATION",
@@ -561,7 +570,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     }
    ],
    "station": "ROSS DEPOT",
@@ -623,7 +633,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ocean"
     }
    ],
    "station": "VOYAGER DOCK",
@@ -685,7 +696,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ocean"
     },
     {
      "name": "AEGIR",
@@ -701,7 +713,8 @@
       260000
      ],
      "radius": 44000,
-     "giant": true
+     "giant": true,
+     "style": "gas"
     }
    ],
    "station": "ERIDANI STATION",
@@ -777,7 +790,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "jungle"
     }
    ],
    "station": "LACAILLE HUB",
@@ -851,7 +865,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     }
    ],
    "station": "ROSS 128 STATION",
@@ -920,7 +935,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ocean"
     }
    ],
    "station": "TRIPLE STAR STATION",
@@ -984,7 +1000,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "city"
     }
    ],
    "station": "PROCYON STARGATE",
@@ -1055,7 +1072,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     }
    ],
    "station": "SWAN STATION",
@@ -1128,7 +1146,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     }
    ],
    "station": "STRUVE POST",
@@ -1189,7 +1208,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "rock"
     }
    ],
    "station": "GROOMBRIDGE YARD",
@@ -1261,7 +1281,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "desert"
     }
    ],
    "station": "INDI STATION",
@@ -1337,7 +1358,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "city"
     }
    ],
    "station": "CANCRI STATION",
@@ -1400,7 +1422,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "desert"
     },
     {
      "name": "TAU CETI F",
@@ -1416,7 +1439,8 @@
       -200000
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ice"
     }
    ],
    "station": "CETI WATCH",
@@ -1493,7 +1517,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     }
    ],
    "station": "GLIESE OUTPOST",
@@ -1563,7 +1588,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "jungle"
     }
    ],
    "station": "LUYTEN ORBITAL",
@@ -1634,7 +1660,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "jungle"
     }
    ],
    "station": "TEEGARDEN STATION",
@@ -1706,7 +1733,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "rock"
     }
    ],
    "station": "HALO STATION",
@@ -1771,7 +1799,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "rock"
     }
    ],
    "station": "AX MIC STATION",
@@ -1844,7 +1873,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     }
    ],
    "station": "KRUGER DOCKS",
@@ -1916,7 +1946,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "lava"
     }
    ],
    "station": "MAANEN STATION",
@@ -1990,7 +2021,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ice"
     }
    ],
    "station": "WOLF 1061 STATION",
@@ -2060,7 +2092,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "rock"
     }
    ],
    "station": "GLIESE 1 STATION",
@@ -2133,7 +2166,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "city"
     }
    ],
    "station": "ALTAIR STATION",
@@ -2203,7 +2237,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "jungle"
     }
    ],
    "station": "GLIESE 581 STATION",
@@ -2272,7 +2307,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "ocean"
     }
    ],
    "station": "VEGA STATION",
@@ -2345,7 +2381,8 @@
       0
      ],
      "radius": 24000,
-     "giant": false
+     "giant": false,
+     "style": "earth"
     },
     {
      "name": "DAGON",
@@ -2361,7 +2398,8 @@
       170000
      ],
      "radius": 44000,
-     "giant": true
+     "giant": true,
+     "style": "gas"
     }
    ],
    "station": "FOMALHAUT STATION",

@@ -35,10 +35,31 @@ func _draw() -> void:
 	var font: Font = UI.font_m if UI.font_m else ThemeDB.fallback_font
 	var fb: Font = UI.font_b if UI.font_b else ThemeDB.fallback_font
 	var cam: Camera3D = f.cam
+	if f.demo: return
+	if f.cine.size() > 0:
+		# film bars, a caption, the fade
+		var bh = vs.y * 0.1
+		draw_rect(Rect2(0, 0, vs.x, bh), Color.BLACK)
+		draw_rect(Rect2(0, vs.y - bh, vs.x, bh), Color.BLACK)
+		var cap = {"out_station": "LAUNCHING FROM " + str(f.sysd["station"]), "in_station": "DOCKING AT " + str(f.sysd["station"]),
+			"out_planet": "TAKE-OFF", "in_planet": "ENTERING THE ATMOSPHERE", "out_base": "LEAVING THE BASE", "in_base": "DOCKING",
+			"out_gate": "ARRIVING IN " + str(f.sysd["name"])}.get(str(f.cine["kind"]), "")
+		_center(fb, cap, vs.y - bh * 0.45, 30, Color(1, 1, 1, 0.9))
+		draw_string(font, Vector2(vs.x - 330, bh * 0.6), "SPACE: SKIP", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UI.GREY)
+		if f.fade_a > 0: draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0, f.fade_a))
+		return
 	var cockpit: bool = Game.opt["cockpit"] and int(Game.opt["camera"]) == 0 and f.dead_t < 0
-	# white flash (gate jumps, hits)
+	# white flash (gate jumps), hit flashes round the edges
 	if f.flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, vs), Color(1, 1, 1, f.flash))
+	if f.hit_flash.a > 0.01:
+		var hc: Color = f.hit_flash
+		for i in 12:
+			var w = 14.0 * (12 - i)
+			var c2 = Color(hc.r, hc.g, hc.b, hc.a * 0.09)
+			draw_rect(Rect2(0, 0, w, vs.y), c2); draw_rect(Rect2(vs.x - w, 0, w, vs.y), c2)
+			draw_rect(Rect2(0, 0, vs.x, w * 0.6), c2); draw_rect(Rect2(0, vs.y - w * 0.6, vs.x, w * 0.6), c2)
+	_lens_flare(vs)
 	if cockpit and cockpit_tex:
 		draw_texture_rect(cockpit_tex, Rect2(Vector2.ZERO, vs), false)
 	if f.dead_t >= 0:
@@ -77,6 +98,15 @@ func _draw() -> void:
 	if f.lock and is_instance_valid(f.lock) and not cam.is_position_behind(f.lock.position):
 		var lp = cam.unproject_position(f.lock.position)
 		draw_arc(lp, 30 + sin(t * 8) * 3, 0, TAU, 32, UI.RED, 3)
+	# the target star in the sky
+	var ts = int(Game.c["target"])
+	if f.star_dirs.has(ts):
+		var sp = cam.global_position + f.star_dirs[ts] * 5000.0
+		if not cam.is_position_behind(sp):
+			var p4 = cam.unproject_position(sp)
+			draw_arc(p4, 14, 0, TAU, 20, UI.YELLOW, 1.5)
+			draw_string(font, p4 + Vector2(18, 5), "TARGET STAR: " + str(Data.systems[ts]["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.YELLOW)
+	_target_panel(nt, vs, font, fb)
 	# crosshair and the mouse pointer
 	var c0 = vs * 0.5
 	draw_line(c0 + Vector2(-18, 0), c0 + Vector2(-6, 0), Color(0.6, 1, 0.7, 0.8), 2)
@@ -120,6 +150,7 @@ func _draw() -> void:
 	if f.lane.size() > 0: st.append("TRADE LANE")
 	if f.tractor: st.append("TRACTOR")
 	if Game.dev["on"] or Game.dev["god"]: st.append("DEV")
+	if Game.wing_count() > 0 or f.wing_mode != "form": st.append("WINGMEN: " + {"form": "FORM UP", "attack": "ATTACK", "free": "FREE"}[f.wing_mode])
 	if st.size() > 0:
 		_center(fb, "  ".join(st), 70, 26, UI.CYAN)
 	_center(font, "MISSION: " + Game.objective(), 34, 18, Color(0.8, 0.85, 0.95, 0.8))
@@ -205,3 +236,50 @@ func _scanner(c: Vector2, r: Vector2) -> void:
 		var col = _col(e)
 		draw_line(base, base + Vector2(0, hy), Color(col.r, col.g, col.b, 0.6), 1.5)
 		draw_rect(Rect2(base + Vector2(-3, hy - 3), Vector2(6, 6)), col)
+
+func _target_panel(nt, vs: Vector2, font: Font, fb: Font) -> void:
+	if nt == null: return
+	var f = flight
+	var x = vs.x - 430.0; var y = 110.0
+	draw_rect(Rect2(x - 12, y - 30, 410, 150 if nt.is_ship() else 70), Color(0.02, 0.05, 0.1, 0.6))
+	draw_string(fb, Vector2(x, y), nt.label, HORIZONTAL_ALIGNMENT_LEFT, 390, 22, _col(nt))
+	var d: float = nt.position.distance_to(f.pl.position)
+	draw_string(font, Vector2(x, y + 26), _dist(d) + ("   " + str(nt.def.get("name", "")) if nt.is_ship() else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UI.GREY)
+	if nt.is_ship():
+		draw_string(font, Vector2(x, y + 52), "SHIELD", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.GREY)
+		draw_rect(Rect2(x + 80, y + 40, 200, 10), Color(0.1, 0.1, 0.15))
+		draw_rect(Rect2(x + 80, y + 40, 200 * clampf(nt.shield / maxf(1.0, nt.max_hull * 0.35), 0, 1), 10), Color(0.3, 0.7, 1.0))
+		draw_string(font, Vector2(x, y + 74), "HULL", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.GREY)
+		draw_rect(Rect2(x + 80, y + 62, 200, 10), Color(0.1, 0.1, 0.15))
+		draw_rect(Rect2(x + 80, y + 62, 200 * clampf(nt.hull / maxf(1.0, nt.max_hull), 0, 1), 10), UI.GREEN)
+		var role = {Data.R_PIRATE: "BLACK NOVA", Data.R_POLICE: "NAVY", Data.R_TRADER: "TRADER", Data.R_ALIEN: "KHARR", Data.R_BOSS: "BLACK NOVA", Data.R_MOTHER: "KHARR", Data.R_WING: "YOUR WINGMAN"}.get(nt.role, "")
+		var b = int(nt.def.get("bounty", 0))
+		draw_string(font, Vector2(x, y + 100), "%s%s%s" % [role, "   HOSTILE" if nt.hostile else "", ("   BOUNTY %d CR" % b) if b > 0 and nt.role in [Data.R_PIRATE, Data.R_BOSS, Data.R_ALIEN] else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.RED if nt.hostile else UI.CYAN)
+
+func _lens_flare(vs: Vector2) -> void:
+	var f = flight
+	var sun = null
+	for e in f.ents:
+		if e.kind == "sun": sun = e; break
+	if sun == null or f.cam.is_position_behind(sun.position): return
+	var p = f.cam.unproject_position(sun.position)
+	if not Rect2(-200, -200, vs.x + 400, vs.y + 400).has_point(p): return
+	# hidden behind a planet or the station?
+	var dir = (sun.position - f.cam.global_position).normalized()
+	for e in f.ents:
+		if e.kind in ["planet", "station"]:
+			var oc = e.position - f.cam.global_position
+			var tt = oc.dot(dir)
+			if tt > 0 and (oc - dir * tt).length() < e.radius: return
+	var c = vs * 0.5
+	var k = clampf(1.0 - (p - c).length() / (vs.x * 0.7), 0, 1)
+	if k <= 0: return
+	var sc: Array = f.sysd["sun_colour"]
+	var col = Color(sc[0], sc[1], sc[2])
+	for i in 6:
+		var t2 = [0.3, 0.55, 0.8, 1.1, 1.4, 1.75][i]
+		var q = p.lerp(c, t2 * 1.0) if t2 <= 1.0 else c + (c - p) * (t2 - 1.0)
+		var r = [40, 18, 70, 26, 110, 34][i]
+		draw_circle(q, r, Color(col.r, col.g * 0.9, col.b * 0.8 + 0.2 * (i % 2), 0.05 * k))
+		draw_arc(q, r, 0, TAU, 32, Color(col.r, col.g, col.b, 0.08 * k), 2.0)
+	draw_line(p - Vector2(vs.x * 0.3 * k, 0), p + Vector2(vs.x * 0.3 * k, 0), Color(col.r, col.g, col.b, 0.25 * k), 3.0)

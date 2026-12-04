@@ -1,4 +1,4 @@
-STRONKIE'S SPACE TRADER - PC EDITION  V1.0
+STRONKIE'S SPACE TRADER - PC EDITION  V1.1
 The Enhanced Edition of the Amiga 500 game, rebuilt for PC (Windows)
 Created By Mark Stronks, Stronkie Soft (c) 2026
 
@@ -41,7 +41,14 @@ CONTROLS (FLYING)
   L                        land on the nearest planet (slowly)
   F3 / F4                  chase camera / cockpit frame
   P / O / ESC              pause / options / quit to the title
+  Y                        system map (click a place: nav target / fly there)
+  1 / 2 / 3                wingmen: attack my target / form up / free fight
+  Mouse wheel              next / previous nav target
+  Middle mouse button      the nearest enemy becomes your target
+  F12                      developer mode (cheats for testing)
   A gamepad works too: left stick roll and pitch, right stick turn, A fires.
+  Launching, docking, landing and gate jumps play a short camera move:
+  SPACE skips it.
 
   STATIONS: fly slowly into the lit docking slot, or buy a docking computer
   and press D. BASES (outposts, Navy battleships, Black Nova rocks): press D
@@ -52,9 +59,14 @@ CONTROLS (FLYING)
   bars or find them yourself.
 
 AT A STATION OR BASE
-  1 launch  2 market  3 equipment  4 shipyard  5 galaxy map  6 star chart
+  1 launch  2 market  3 equipment  4 shipyard  5 maps  6 star chart
   7 bulletin board (contracts)  8 the bar  9 commander  0 system data,
-  then save game, options, quit. Everything can be clicked with the mouse.
+  S save game (3 slots), O options, Q quit. Everything can be clicked.
+  Inside every port you walk through the live 3D rooms: the hangar with
+  your ship, the market, the equipment shop, the shipyard, the bar, the
+  bulletin board, your quarters and the observation deck.
+  The game saves itself every time you dock (LOAD GAME: AUTOSAVE).
+  The trade computer remembers every price you see and shows the best deals.
 
 HALL OF FAME
   The 8 best commanders. Score: your credits, +50 for every kill, +500 for
@@ -66,13 +78,17 @@ UPGRADED PICTURES
   StronkiesSpaceTrader_PC_Pictures_To_Upgrade.zip (art\planets\earth.jpg ...).
 
 DEVELOPER MODE
-  CTRL+SHIFT+D (title, station or flight): the cheats and shortcuts of the
-  Amiga version (HELP+D there).
+  F12 (or CTRL+SHIFT+D) on the title, in a port or in flight: god mode,
+  infinite fuel and ammo, credits, the best ship, story stages, rank, all
+  jump holes, refills, spawn pirates or Kharr, teleport to any star, dock now.
 
-MUSIC (classical)
-  Title          Morning Mood        (Edvard Grieg, 1875)
-  Cut scenes     Gymnopedie No. 1    (Erik Satie, 1888)
-  Docking        Eine kleine Nachtmusik (W. A. Mozart, 1787)
+MUSIC - the classical music of Frontier: Elite II, in new FM arrangements
+  Title          Pictures at an Exhibition: Promenade / The Great Gate
+                 of Kiev (Modest Mussorgsky, 1874)
+  Docking        On the Beautiful Blue Danube (Johann Strauss II, 1866)
+  Combat         Ride of the Valkyries (Richard Wagner, 1856)
+                 In the Hall of the Mountain King (Edvard Grieg, 1875)
+  Cut scenes     Promenade, quietly (Mussorgsky)
 
 MORE STRONKIE SOFT GAMES
   https://stronkie.itch.io/        Discord: https://discord.gg/agn4aWZum

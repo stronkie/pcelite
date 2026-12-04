@@ -13,6 +13,8 @@ import make_galaxy as MG
 import make_enh as ME
 import make_models as MM
 import make_text as MT
+sys.path.insert(0, HERE)
+from make_art import STYLE
 
 P = stars.xyz(); NAMES = [p[0] for p in P]
 
@@ -38,7 +40,7 @@ def main():
         for k, (pn, pc, port) in enumerate(planets):
             pos = (0, 0, 0) if k == 0 else lay[1]
             r = 24000 if (k == 0 or port) else 44000
-            pl.append({'name': pn, 'colour': col12(pc), 'port': port, 'pos': pos, 'radius': r, 'giant': port is None})
+            pl.append({'name': pn, 'colour': col12(pc), 'port': port, 'pos': pos, 'radius': r, 'giant': port is None, 'style': STYLE.get(pn, 'rock')})
         systems.append({'id': i, 'name': pretty(n), 'key': n, 'x': x, 'y': y, 'z': z, 'star': st, 'econ': econ, 'gov': gov,
                         'tech': tech, 'pop': pop, 'planets': pl, 'station': station, 'belt': belt,
                         'desc': desc.replace('\n', ' '), 'sun_pos': lay[0], 'belt_pos': lay[2] if belt else None,

@@ -35,7 +35,7 @@ static func material(name: String) -> StandardMaterial3D:
 		m.emission_enabled = true
 		m.emission_texture = t
 		m.emission = Color(1, 1, 1)
-		m.emission_energy_multiplier = 0.12 if not (name in ["kharr", "mothership"]) else 0.5
+		m.emission_energy_multiplier = 0.12 if not (name in ["kharr", "mothership"]) else 0.2
 		m.rim_enabled = true
 		m.rim = 0.35
 		m.rim_tint = 0.6
@@ -100,6 +100,8 @@ static func make(name: String, tint := Color.WHITE) -> Node3D:
 		return _make_ring(name)
 	if name == "station":
 		return _make_station()
+	if name == "mothership":
+		return _make_mothership()
 	var mi = MeshInstance3D.new()
 	mi.mesh = mesh(name)
 	var mat = material(name)
@@ -145,6 +147,7 @@ static func radius(name: String) -> float:
 	if name == "station": return 54.0
 	if name == "gate": return 84.0
 	if name == "ring": return 28.0
+	if name == "mothership": return 85.0
 	return float(Data.models.get(name, {"radius": 50})["radius"]) * float(Data.MODEL_SCALE.get(name, 0.05))
 
 static func ring_mesh(ro: float, ri: float, depth: float, seg := 8, ph := PI / 8) -> ArrayMesh:
@@ -243,4 +246,186 @@ static func _make_station() -> Node3D:
 	_part(root, mast, mat, Vector3(0, 0, 60), Vector3(PI / 2, 0, 0))
 	var bl = SphereMesh.new(); bl.radius = 1.6; bl.height = 3.2
 	_part(root, bl, _glow_mat(Color(1, 0.2, 0.2), 6.0), Vector3(0, 0, 86))
+	return root
+
+# ------------------------------------------------------------------ Gateway Station (Sol): "Trident Hub"
+## Built in the shape of Mark's picture art/stations/sol_station_views.png
+## (top, bottom, rear / left, front, right views) and painted with it: every
+## surface takes its colour from the view that looks at it.
+const TRIDENT_S := 0.35          # picture pixels -> game units
+
+static var _trident_mat: ShaderMaterial
+
+static func trident_material() -> ShaderMaterial:
+	if _trident_mat: return _trident_mat
+	var sh = Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D views : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec2 sheet = vec2(1536.0, 1024.0);
+uniform float glow = 2.5;
+varying vec3 lp;
+varying vec3 ln;
+vec3 look(vec2 px) {
+	return texture(views, px / sheet).rgb;
+}
+void vertex() { lp = VERTEX; ln = NORMAL; }
+void fragment() {
+	vec3 n = normalize(ln);
+	vec3 w = pow(abs(n), vec3(4.0));
+	w /= (w.x + w.y + w.z);
+	// the six views: centre of the rings in the picture, pixels per unit
+	vec3 top = look(vec2(340.0 + lp.z * 1.0, 210.0 + lp.x * 1.0));
+	vec3 bot = look(vec2(843.0 + lp.z * 1.02, 208.0 - lp.x * 1.02));
+	vec3 lft = look(vec2(274.0 + lp.z * 0.96, 724.0 - lp.y * 0.96));
+	vec3 rgt = look(vec2(1259.0 - lp.z * 0.96, 724.0 - lp.y * 0.96));
+	vec3 frn = look(vec2(766.0 + lp.x * 1.12, 732.0 - lp.y * 1.12));
+	vec3 rea = look(vec2(1275.0 - lp.x * 0.9, 255.0 - lp.y * 0.9));
+	vec3 cy = n.y > 0.0 ? top : bot;
+	vec3 cx = n.x < 0.0 ? lft : rgt;
+	vec3 cz = n.z < 0.0 ? frn : rea;
+	vec3 c = cx * w.x + cy * w.y + cz * w.z;
+	float lum = dot(c, vec3(0.3, 0.59, 0.11));
+	c = mix(vec3(0.16, 0.17, 0.19), c, smoothstep(0.02, 0.09, lum));
+	ALBEDO = c * 1.25;
+	METALLIC = 0.15;
+	ROUGHNESS = 0.7;
+	SPECULAR = 0.25;
+	vec3 hot = max(c - vec3(0.42, 0.36, 0.25), vec3(0.0));
+	EMISSION = hot * vec3(1.6, 1.25, 0.8) * glow;
+}"""
+	var m = ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("views", Art.tex("stations/sol_station_views.png"))
+	_trident_mat = m
+	return m
+
+static func _tbox(root: Node3D, size: Vector3, centre: Vector3, mat: Material) -> void:
+	var b = BoxMesh.new(); b.size = size
+	_part(root, b, mat, centre)
+
+static func _tcyl(root: Node3D, r0: float, r1: float, y0: float, y1: float, mat: Material, seg := 32, x := 0.0, z := 0.0) -> void:
+	var c = CylinderMesh.new(); c.top_radius = r1; c.bottom_radius = r0; c.height = absf(y1 - y0); c.radial_segments = seg
+	_part(root, c, mat, Vector3(x, (y0 + y1) * 0.5, z))
+
+static func _tring(root: Node3D, ri: float, ro: float, h: float, y: float, mat: Material) -> Node3D:
+	## a hab ring with a square section, made from 48 blocks so it shows segments
+	var ring = Node3D.new()
+	ring.position = Vector3(0, y, 0)
+	root.add_child(ring)
+	var mi = MeshInstance3D.new()
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var seg = 64
+	for i in seg:
+		var a0 = i * TAU / seg; var a1 = (i + 1) * TAU / seg
+		var d0 = Vector3(cos(a0), 0, sin(a0)); var d1 = Vector3(cos(a1), 0, sin(a1))
+		var hh = h * 0.5
+		var top = Vector3(0, hh, 0); var bot = Vector3(0, -hh, 0)
+		_quad(st, d0 * ro + bot, d1 * ro + bot, d1 * ro + top, d0 * ro + top, ((d0 + d1) * 0.5).normalized())
+		_quad(st, d0 * ri + top, d1 * ri + top, d1 * ri + bot, d0 * ri + bot, -((d0 + d1) * 0.5).normalized())
+		_quad(st, d0 * ri + top, d0 * ro + top, d1 * ro + top, d1 * ri + top, Vector3.UP)
+		_quad(st, d0 * ro + bot, d0 * ri + bot, d1 * ri + bot, d1 * ro + bot, Vector3.DOWN)
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	ring.add_child(mi)
+	# the spokes to the core
+	for k in 4:
+		var a = PI / 4 + k * PI / 2
+		var b = BoxMesh.new(); b.size = Vector3(ri - 36, 8, 8)
+		var sp = MeshInstance3D.new(); sp.mesh = b; sp.material_override = mat
+		sp.position = Vector3(cos(a), 0, sin(a)) * (36 + (ri - 36) * 0.5)
+		sp.rotation = Vector3(0, -a, 0)
+		ring.add_child(sp)
+	return ring
+
+static func make_trident() -> Node3D:
+	var root = Node3D.new()
+	var body = Node3D.new()
+	body.scale = Vector3.ONE * TRIDENT_S
+	root.add_child(body)
+	var m = trident_material()
+	# the core and its towers with spires
+	_tcyl(body, 40, 40, -60, 60, m)
+	_tcyl(body, 46, 38, 60, 95, m); _tcyl(body, 30, 26, 95, 130, m); _tcyl(body, 20, 16, 130, 160, m); _tcyl(body, 9, 0.5, 160, 240, m, 12)
+	for k in 4:
+		var a = k * PI / 2 + PI / 4
+		_tcyl(body, 3, 0.3, 120, 200, m, 6, cos(a) * 22, sin(a) * 22)
+	_tcyl(body, 38, 30, -100, -60, m); _tcyl(body, 26, 20, -140, -100, m); _tcyl(body, 14, 10, -170, -140, m); _tcyl(body, 8, 0.5, -255, -170, m, 12)
+	for k in 3:
+		var a2 = k * TAU / 3
+		_tcyl(body, 0.3, 2.5, -215, -140, m, 6, cos(a2) * 14, sin(a2) * 14)
+	# two hab rings (they turn slowly)
+	var r1 = _tring(body, 118, 150, 34, 63, m)
+	var r2 = _tring(body, 118, 150, 34, -60, m)
+	r1.name = "ring_up"; r2.name = "ring_down"
+	# the main beam (the long axis, the bay at -Z) and the cross arm
+	_tbox(body, Vector3(40, 60, 335), Vector3(0, 0, 17.5), m)
+	_tbox(body, Vector3(430, 40, 36), Vector3(0, 0, 0), m)
+	# towers with spires at the arm ends and at the back
+	for tp in [Vector3(-200, 0, 0), Vector3(200, 0, 0), Vector3(0, 0, 178)]:
+		_tbox(body, Vector3(26, 140, 26), tp + Vector3(0, 5, 0), m)
+		_tcyl(body, 4, 0.3, 75, 170, m, 6, tp.x, tp.z)
+		_tcyl(body, 3, 0.3, 75, 140, m, 6, tp.x + 8, tp.z - 6)
+		_tcyl(body, 0.3, 3, -150, -65, m, 6, tp.x, tp.z)
+	# the landing bay: the docking entrance faces -Z
+	_tbox(body, Vector3(140, 22, 150), Vector3(0, 29, -225), m)       # deck roof
+	_tbox(body, Vector3(140, 22, 150), Vector3(0, -29, -225), m)      # floor
+	_tbox(body, Vector3(40, 80, 150), Vector3(-50, 0, -225), m)       # side walls
+	_tbox(body, Vector3(40, 80, 150), Vector3(50, 0, -225), m)
+	_tbox(body, Vector3(60, 36, 10), Vector3(0, 0, -155), m)          # back wall of the bay
+	# the lit entrance and the bay inside
+	var inner = StandardMaterial3D.new()
+	inner.albedo_color = Color(0.2, 0.21, 0.24); inner.metallic = 0.5; inner.roughness = 0.4
+	_tbox(body, Vector3(58, 2, 150), Vector3(0, -17.5, -225), inner)
+	var stripe = _glow_mat(Color(1.0, 0.6, 0.15), 2.0)
+	for k in 8:
+		var sb = BoxMesh.new(); sb.size = Vector3(4, 0.6, 10)
+		_part(body, sb, stripe, Vector3(-20, -16.3, -170 - k * 18))
+		_part(body, sb, stripe, Vector3(20, -16.3, -170 - k * 18))
+	var edge = _glow_mat(Color(0.3, 1.0, 0.45), 5.0)
+	var red = _glow_mat(Color(1.0, 0.25, 0.2), 5.0)
+	for x in [-31, 31]:
+		for y in [-18, 18]:
+			var bl = SphereMesh.new(); bl.radius = 2.2; bl.height = 4.4
+			_part(body, bl, edge if x < 0 else red, Vector3(x, y, -301))
+	for k in 6:
+		var lt = BoxMesh.new(); lt.size = Vector3(50, 1.2, 2)
+		_part(body, lt, _glow_mat(Color(1.0, 0.85, 0.5), 3.0), Vector3(0, 17, -165 - k * 24))
+	var beacon = _glow_mat(Color(1, 0.2, 0.15), 8.0)
+	for tip in [Vector3(0, 240, 0), Vector3(0, -255, 0), Vector3(-200, 170, 0), Vector3(200, 170, 0), Vector3(0, 170, 178)]:
+		var bs = SphereMesh.new(); bs.radius = 3; bs.height = 6
+		var bmi = _part(body, bs, beacon, tip)
+		bmi.name = "beacon"
+	return root
+
+static func _make_mothership() -> Node3D:
+	## the Kharr mothership: an alien hive with spines and a green heart
+	var root = Node3D.new()
+	var m = material("mothership")
+	var body = SphereMesh.new(); body.radius = 45; body.height = 90; body.radial_segments = 32; body.rings = 16
+	var b = _part(root, body, m)
+	b.scale = Vector3(1.0, 0.45, 1.7)
+	var head = SphereMesh.new(); head.radius = 22; head.height = 44
+	_part(root, head, m, Vector3(0, 6, -70)).scale = Vector3(1, 0.6, 1.3)
+	var spine = CylinderMesh.new(); spine.top_radius = 0.5; spine.bottom_radius = 6; spine.height = 70; spine.radial_segments = 8
+	for k in 10:
+		var a = k * TAU / 10
+		var sp = _part(root, spine, m, Vector3(cos(a) * 40, sin(a) * 16, sin(k * 1.7) * 30))
+		sp.rotation = Vector3(0, 0, a - PI / 2)
+		sp.position += Vector3(cos(a), sin(a) * 0.4, 0) * 30
+	for k in 6:
+		var tl = _part(root, spine, m, Vector3((k - 2.5) * 12, 0, 80))
+		tl.rotation = Vector3(-PI / 2 - 0.2, 0, (k - 2.5) * 0.15)
+	var core = SphereMesh.new(); core.radius = 14; core.height = 28
+	_part(root, core, _glow_mat(Color(0.4, 1.0, 0.3), 5.0), Vector3(0, -16, 0))
+	var eye = SphereMesh.new(); eye.radius = 5; eye.height = 10
+	for sx in [-1, 1]:
+		_part(root, eye, _glow_mat(Color(0.6, 1.0, 0.2), 6.0), Vector3(sx * 10, 10, -92))
+	var lt = SphereMesh.new(); lt.radius = 1.8; lt.height = 3.6
+	for k in 16:
+		var a2 = k * TAU / 16
+		_part(root, lt, _glow_mat(Color(0.3, 1.0, 0.4), 4.0), Vector3(cos(a2) * 44, -6, sin(a2) * 74))
+	var light = OmniLight3D.new(); light.light_color = Color(0.4, 1.0, 0.3); light.light_energy = 4; light.omni_range = 160; light.position = Vector3(0, -30, 0)
+	root.add_child(light)
 	return root
