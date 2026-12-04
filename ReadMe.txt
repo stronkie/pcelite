@@ -1,4 +1,4 @@
-STRONKIE'S SPACE TRADER - PC EDITION  V1.1
+STRONKIE'S SPACE TRADER - PC EDITION  V1.2
 The Enhanced Edition of the Amiga 500 game, rebuilt for PC (Windows)
 Created By Mark Stronks, Stronkie Soft (c) 2026
 
@@ -27,6 +27,7 @@ CONTROLS (FLYING)
   Mouse                    steer: the ship turns toward the pointer
   Left / right button      laser / afterburner
   Cursor keys / joystick   roll and pitch (I inverts the pitch)
+  Q / E                    roll left / roll right
   Space                    laser            W / S   faster / slower
   J or TAB                 cruise engine    Z       engine kill (drift)
   N                        next nav target (station, planets, gates, lanes, bases)
@@ -34,7 +35,7 @@ CONTROLS (FLYING)
   H                        course to the target star (over the gates)
   G / C                    galaxy map / star chart
   T / M / U                missile: lock target / fire / unarm
-  E / V                    ECM / cruise disruptor
+  4 / V                    ECM / cruise disruptor
   B / R                    shield battery / nanobots
   K / X                    drop a mine / tractor beam
   F                        hail the nav target

@@ -9,6 +9,7 @@ var box: VBoxContainer
 const KEYS := """MOUSE                      STEER (THE SHIP TURNS TOWARD THE POINTER)
 LEFT / RIGHT BUTTON        LASER / AFTERBURNER
 CURSOR KEYS / JOYSTICK     ROLL AND PITCH (I INVERTS THE PITCH)
+Q / E                      ROLL LEFT / ROLL RIGHT
 SPACE / FIRE               LASER          W / S   FASTER / SLOWER
 J OR TAB                   CRUISE ENGINE  Z       ENGINE KILL (DRIFT)
 N                          NEXT NAV TARGET (STATION, PLANETS, GATES, LANES, BASES)
@@ -16,7 +17,7 @@ D                          AUTOPILOT / DOCK AT A BASE / DOCKING COMPUTER
 H                          COURSE TO THE TARGET STAR (OVER THE GATES)
 G / C                      GALAXY MAP / STAR CHART
 T / M / U                  MISSILE: LOCK TARGET / FIRE / UNARM
-E / V                      ECM / CRUISE DISRUPTOR
+4 / V                      ECM / CRUISE DISRUPTOR
 B / R                      SHIELD BATTERY / NANOBOTS
 K / X                      DROP A MINE / TRACTOR BEAM
 F                          HAIL THE NAV TARGET

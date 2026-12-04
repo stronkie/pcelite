@@ -912,6 +912,7 @@ func _player_controls(dt: float) -> void:
 	if Input.is_key_pressed(KEY_UP): pitch -= 1.0 * inv
 	if Input.is_key_pressed(KEY_DOWN): pitch += 1.0 * inv
 	if Input.is_key_pressed(KEY_Q): roll += 1.0
+	if Input.is_key_pressed(KEY_E): roll -= 1.0
 	if Input.is_key_pressed(KEY_A) and not Input.is_key_pressed(KEY_CTRL): yaw += 0.8
 	# joystick / gamepad
 	if Input.get_connected_joypads().size() > 0:
@@ -1987,7 +1988,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		KEY_U:
 			missile_armed = false; lock = null
 			say("MISSILE UNARMED", UI.GREY)
-		KEY_E: _ecm()
+		KEY_4, KEY_KP_4: _ecm()
 		KEY_V: _disruptor()
 		KEY_B:
 			if int(Game.c["batt"]) > 0:

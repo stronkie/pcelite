@@ -1,0 +1,74 @@
+{
+ "cell": [
+  200,
+  320
+ ],
+ "px_per_m": 157.77777777777777,
+ "feet": 4,
+ "people": {
+  "bix": {
+   "dance": 2,
+   "height": 210
+  },
+  "edmund": {
+   "dance": 4,
+   "height": 271
+  },
+  "gobbo": {
+   "dance": 2,
+   "height": 210
+  },
+  "guard": {
+   "dance": 2,
+   "height": 210
+  },
+  "lumi": {
+   "dance": 2,
+   "height": 178
+  },
+  "lyra": {
+   "dance": 4,
+   "height": 266
+  },
+  "pilot": {
+   "dance": 4,
+   "height": 284
+  },
+  "pilotguard": {
+   "dance": 4,
+   "height": 284
+  },
+  "pip": {
+   "dance": 2,
+   "height": 210
+  },
+  "queen": {
+   "dance": 4,
+   "height": 280
+  },
+  "quill": {
+   "dance": 2,
+   "height": 194
+  },
+  "rabbit": {
+   "dance": 0,
+   "height": 131
+  },
+  "roger": {
+   "dance": 4,
+   "height": 278
+  },
+  "sage": {
+   "dance": 2,
+   "height": 194
+  },
+  "vex": {
+   "dance": 4,
+   "height": 295
+  },
+  "zooma": {
+   "dance": 2,
+   "height": 194
+  }
+ }
+}

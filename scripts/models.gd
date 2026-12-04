@@ -102,6 +102,8 @@ static func make(name: String, tint := Color.WHITE) -> Node3D:
 		return _make_station()
 	if name == "mothership":
 		return _make_mothership()
+	if name == "sparrow" and Art.tex("ships/cobra_top.jpg") != null:
+		return _make_cobra(Data.models.get(name, {"radius": 67})["radius"] * sc)
 	var mi = MeshInstance3D.new()
 	mi.mesh = mesh(name)
 	var mat = material(name)
@@ -428,4 +430,117 @@ static func _make_mothership() -> Node3D:
 		_part(root, lt, _glow_mat(Color(0.3, 1.0, 0.4), 4.0), Vector3(cos(a2) * 44, -6, sin(a2) * 74))
 	var light = OmniLight3D.new(); light.light_color = Color(0.4, 1.0, 0.3); light.light_energy = 4; light.omni_range = 160; light.position = Vector3(0, -30, 0)
 	root.add_child(light)
+	return root
+
+
+# ------------------------------------------------------------------ the player's ship from Mark's photos
+## A Cobra Mk III shaped hull built from the top view photo (outline 100 px = 1 unit,
+## nose at the top of the picture), painted with the top view, the rear view on the
+## back and the engines.  Nose toward -Z like every ship.
+const COBRA_LEN = 9.4
+static func _cobra_hw(z: float) -> float:
+	return 2.2 + 7.0 * clampf(z / 7.17, 0.0, 1.0)
+
+static func _cobra_ht(z: float) -> float:
+	return lerpf(0.35, 1.15, smoothstep(0.0, 3.2, z))
+
+static func _cobra_hb(z: float) -> float:
+	return lerpf(0.4, 1.35, smoothstep(0.0, 4.0, z))
+
+static func _cobra_mat(path: String, dark := 1.0) -> StandardMaterial3D:
+	var m = StandardMaterial3D.new()
+	m.albedo_texture = Art.tex(path)
+	m.albedo_color = Color(dark, dark, dark)
+	m.metallic = 0.3; m.roughness = 0.55
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
+
+static func _top_uv(x: float, z: float) -> Vector2:
+	return Vector2((960.0 + x * 100.0) / 1920.0, (83.0 + z * 100.0) / 1280.0)
+
+static func _rear_uv(x: float, y: float) -> Vector2:
+	return Vector2((960.0 + x * 100.0) / 1920.0, (520.0 - y * 280.0) / 1280.0)
+
+static func _make_cobra(radius: float) -> Node3D:
+	var root = Node3D.new()
+	var body = Node3D.new()
+	root.add_child(body)
+	var oz = COBRA_LEN * 0.5
+	var NU = 24; var NV = 18; var ZT = 7.37
+	var top = SurfaceTool.new(); top.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var bot = SurfaceTool.new(); bot.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var grid_t = []; var grid_b = []
+	for j in NV + 1:
+		var z = ZT * j / float(NV)
+		var rt = []; var rb = []
+		for i in NU + 1:
+			var u = -1.0 + 2.0 * i / float(NU)
+			var x = u * _cobra_hw(z)
+			var f = 1.0 - pow(absf(u), 1.25)
+			rt.append(Vector3(x, _cobra_ht(z) * f, z - oz))
+			rb.append(Vector3(x, -_cobra_hb(z) * pow(maxf(0.0, 1.0 - absf(u)), 0.9), z - oz))
+		grid_t.append(rt); grid_b.append(rb)
+	for j in NV:
+		for i in NU:
+			for g in [[grid_t, top, false], [grid_b, bot, true]]:
+				var G: Array = g[0]; var st: SurfaceTool = g[1]
+				var a: Vector3 = G[j][i]; var b: Vector3 = G[j][i + 1]; var c: Vector3 = G[j + 1][i + 1]; var d: Vector3 = G[j + 1][i]
+				var tris = [[a, b, c], [a, c, d]] if not g[2] else [[a, c, b], [a, d, c]]
+				for tr in tris:
+					for v in tr:
+						st.set_uv(_top_uv(v.x, v.z + oz) if not g[2] else _top_uv(-v.x, v.z + oz))
+						st.add_vertex(v)
+	# the back and the nose: close the gap between top and bottom
+	var rear = SurfaceTool.new(); rear.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nose = SurfaceTool.new(); nose.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in NU:
+		for e in [[NV, rear, true], [0, nose, false]]:
+			var j: int = e[0]; var st: SurfaceTool = e[1]
+			var a: Vector3 = grid_t[j][i]; var b: Vector3 = grid_t[j][i + 1]; var c: Vector3 = grid_b[j][i + 1]; var d: Vector3 = grid_b[j][i]
+			var tris = [[a, c, b], [a, d, c]] if e[2] else [[a, b, c], [a, c, d]]
+			for tr in tris:
+				for v in tr:
+					if e[2]: st.set_uv(_rear_uv(v.x, v.y))
+					else: st.set_uv(_top_uv(v.x * 0.9, 0.15 - v.y * 0.1))
+					st.add_vertex(v)
+	for pr in [[top, "ships/cobra_top.jpg", 1.0], [bot, "ships/cobra_top.jpg", 0.45], [rear, "ships/cobra_rear.jpg", 1.0], [nose, "ships/cobra_top.jpg", 0.8]]:
+		var st: SurfaceTool = pr[0]
+		st.generate_normals()
+		var mi = MeshInstance3D.new()
+		mi.mesh = st.commit()
+		mi.material_override = _cobra_mat(pr[1], pr[2])
+		body.add_child(mi)
+	# the canopy
+	var can = MeshInstance3D.new()
+	var sp = SphereMesh.new(); sp.radius = 1.0; sp.height = 2.0; sp.is_hemisphere = true
+	can.mesh = sp
+	var cm = StandardMaterial3D.new()
+	cm.albedo_color = Color(0.55, 0.7, 0.85, 0.75); cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cm.metallic = 0.9; cm.roughness = 0.08
+	can.material_override = cm
+	can.scale = Vector3(0.95, 0.55, 1.25)
+	can.position = Vector3(0, _cobra_ht(2.2) - 0.08, 2.2 - oz)
+	body.add_child(can)
+	# the two engines
+	var em = _cobra_mat("ships/cobra_top.jpg", 0.75)
+	for sx in [-1, 1]:
+		var cyl = MeshInstance3D.new()
+		var cy = CylinderMesh.new(); cy.top_radius = 0.85; cy.bottom_radius = 0.95; cy.height = 2.1; cy.radial_segments = 20
+		cyl.mesh = cy
+		var m2 = StandardMaterial3D.new(); m2.albedo_color = Color(0.35, 0.37, 0.4); m2.metallic = 0.8; m2.roughness = 0.35
+		cyl.material_override = m2
+		cyl.rotation.x = PI * 0.5
+		cyl.position = Vector3(sx * 1.8, -0.15, ZT + 0.9 - oz)
+		body.add_child(cyl)
+		var noz = MeshInstance3D.new()
+		var nz = CylinderMesh.new(); nz.top_radius = 0.7; nz.bottom_radius = 0.7; nz.height = 0.05; nz.radial_segments = 20
+		noz.mesh = nz
+		var dm = StandardMaterial3D.new()
+		dm.albedo_color = Color(0.05, 0.06, 0.08)
+		dm.emission_enabled = true; dm.emission = Color(0.15, 0.35, 0.9); dm.emission_energy_multiplier = 0.8
+		noz.material_override = dm
+		noz.rotation.x = PI * 0.5
+		noz.position = Vector3(sx * 1.8, -0.15, ZT + 1.96 - oz)
+		body.add_child(noz)
+	body.scale = Vector3.ONE * (radius / 10.3)
 	return root

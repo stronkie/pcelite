@@ -188,6 +188,7 @@ func page_market() -> void:
 	_h("MARKET")
 	var nw = Game.news_for(int(Game.c["system"]))
 	if nw >= 0: _w("NEWS: " + str(Data.NEWS[nw]["text"]), 20, UI.YELLOW)
+	var pv = _preview("goods/%s.png" % Data.slug(Data.goods[0]["name"]))
 	var g = GridContainer.new()
 	g.columns = 9
 	g.add_theme_constant_override("h_separation", 8)
@@ -197,14 +198,21 @@ func page_market() -> void:
 		g.add_child(UI.label(t, 18, UI.GREY, true))
 	for i in Data.goods.size():
 		var gd: Dictionary = Data.goods[i]
-		g.add_child(UI.image("goods/%s.png" % Data.slug(gd["name"]), Vector2(36, 36), TextureRect.STRETCH_KEEP_ASPECT))
+		var gp = "goods/%s.png" % Data.slug(gd["name"])
+		var ic = UI.image(gp, Vector2(54, 36), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+		g.add_child(ic)
 		var nl = UI.label(gd["name"], 20); nl.custom_minimum_size.x = 170
 		g.add_child(nl)
+		for hv in [ic, nl]:
+			hv.mouse_filter = Control.MOUSE_FILTER_STOP
+			hv.mouse_entered.connect(_show_pic.bind(pv, gp))
 		g.add_child(UI.label(Data.cr(int(Game.market["price"][i])), 20, UI.CYAN))
 		g.add_child(UI.label("%dT" % Game.market["qty"][i], 20))
 		g.add_child(UI.label("%dT" % Game.c["cargo"][i], 20, UI.GREEN if Game.c["cargo"][i] > 0 else UI.GREY))
 		var ii: int = i
-		g.add_child(UI.button("BUY", func(): _trade(ii, 1), 17))
+		var bb = UI.button("BUY", func(): _trade(ii, 1), 17)
+		bb.mouse_entered.connect(_show_pic.bind(pv, gp))
+		g.add_child(bb)
 		g.add_child(UI.button("MAX", func(): _trade(ii, 999), 17))
 		g.add_child(UI.button("SELL", func(): _trade(ii, -1), 17))
 		g.add_child(UI.button("ALL", func(): _trade(ii, -999), 17))
@@ -214,6 +222,19 @@ func page_market() -> void:
 		if tips != "":
 			content.add_child(UI.label("TRADE COMPUTER", 22, UI.ORANGE, true))
 			_w(tips, 18, UI.CYAN)
+
+## a big picture at the top of the market and equipment pages: whatever the mouse is on
+var last_pic = {}
+
+func _preview(path: String) -> TextureRect:
+	var pv = UI.image(last_pic.get(page, path), Vector2(0, 230), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(pv)
+	return pv
+
+func _show_pic(pv: TextureRect, path: String) -> void:
+	if is_instance_valid(pv): pv.texture = Art.tex(path)
+	last_pic[page] = path
 
 func _trade(i: int, n: int) -> void:
 	var done = 0
@@ -232,6 +253,7 @@ func _trade(i: int, n: int) -> void:
 func page_equipment() -> void:
 	_h("EQUIPMENT  -  TECH LEVEL %d" % Game.cur_sys()["tech"])
 	_w("LASER: %s   MISSILES %d/%d   BATTERIES %d   NANOBOTS %d   MINES %d   DISRUPTORS %d" % [Game.laser_name(), Game.c["missiles"], Game.max_missiles(), Game.c["batt"], Game.c["nano"], Game.c["mines"], Game.c["disrupt"]], 18, UI.GREY)
+	var pv = _preview("equipment/eq_01.png")
 	var g = GridContainer.new()
 	g.columns = 5
 	g.add_theme_constant_override("h_separation", 10)
@@ -239,15 +261,21 @@ func page_equipment() -> void:
 	content.add_child(g)
 	for e in Data.equip.size():
 		var ed: Dictionary = Data.equip[e]
-		g.add_child(UI.image("equipment/eq_%02d.png" % e, Vector2(36, 36), TextureRect.STRETCH_KEEP_ASPECT))
+		var ep = "equipment/eq_%02d.png" % e
+		var ic = UI.image(ep, Vector2(54, 36), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+		g.add_child(ic)
 		var nl = UI.wrap_label(str(ed["name"]).strip_edges(), 19); nl.custom_minimum_size.x = 300
 		g.add_child(nl)
+		for hv in [ic, nl]:
+			hv.mouse_filter = Control.MOUSE_FILTER_STOP
+			hv.mouse_entered.connect(_show_pic.bind(pv, ep))
 		g.add_child(UI.label(Data.cr(Game.eq_price(e)), 19, UI.CYAN))
 		var st = Game.eq_state(e)
 		var sl = UI.label(st, 16, UI.GREEN if st == "FITTED" else UI.RED); sl.custom_minimum_size.x = 150
 		g.add_child(sl)
 		var ee: int = e
 		var b = UI.button("BUY", func(): _buy_eq(ee), 17)
+		b.mouse_entered.connect(_show_pic.bind(pv, ep))
 		b.disabled = st != ""
 		g.add_child(b)
 
@@ -290,12 +318,7 @@ func _buy_ship() -> void:
 	if why == "":
 		say("ENJOY YOUR NEW SHIP!")
 		Snd.play("cash")
-		interior.ship_node.queue_free()
-		interior.ship_node = Models.make(Game.ship()["model"])
-		interior.ship_node.scale = Vector3.ONE * 3.2
-		interior.add_child(interior.ship_node)
-		interior.ship_node.position = interior.pad_pos + Vector3(0, 1.5, 0)
-		interior.ship_node.rotation.y = PI
+		interior.set_ship(Game.ship()["model"])
 	else:
 		say(why); Snd.play("error")
 	refresh()

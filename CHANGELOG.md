@@ -1,5 +1,24 @@
 # Stronkie's Space Trader - PC Edition - Change Log
 
+## V1.2 (4 December 2026)
+- Station interiors rebuilt: one main corridor with a moving walkway, the hangar at its end and
+  the rooms on both sides. Every room is closed (floor, ceiling, walls) with a sliding door, so
+  space no longer shows through gaps: only through the hangar bay doors (they open for take-off
+  and landing, then close) and the big window of the observation deck.
+- Walking makes sense now: choosing a menu option walks you there at eye height, out of the
+  door, along the corridor and in through the other door. No more camera drifting or flying.
+- The gimmicky room animations are gone (swinging crane, flailing robot arm, chasing lights,
+  pulsing spheres). What moves now is what should: people, doors, the walkway, the shipyard
+  turntable, the hologram globe.
+- The people are the realistic characters of the World of Stronkie PC Edition (Lyra, Edmund,
+  the Queen, Roger, Vex, the guards, Bix, Pip, Gobbo, Elder Zooma, Sage, Quill, Lumi and the
+  rabbit), walking with their own walk cycles; the bar regulars match the bar list.
+- Your ship is now the blue Cobra Mk III from Mark's photos: the hull is built from the top view
+  and painted with it, the back with the rear view. The shipyard shows the photo.
+- Mark's photos for 10 trade goods and 12 pieces of equipment: on screens in the market and the
+  equipment shop, and big at the top of the market and equipment pages (the one under the mouse).
+- Controls: Q / E roll left / right. ECM moved from E to 4.
+
 ## V1.1 (4 December 2026)
 - Music: back to the classical music of Frontier: Elite II, in new FM synthesizer arrangements:
   the Promenade / Great Gate of Kiev (title), the Blue Danube (docking and docked), Ride of the

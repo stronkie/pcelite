@@ -12,6 +12,12 @@ func _ready() -> void:
 	if "--extra" in OS.get_cmdline_user_args():
 		extra_shots()
 		return
+	if "--shipview" in OS.get_cmdline_user_args():
+		ship_view()
+		return
+	if "--interior" in OS.get_cmdline_user_args():
+		interior_shots()
+		return
 	if "--station" in OS.get_cmdline_user_args():
 		station_shots()
 		return
@@ -271,4 +277,55 @@ func extra_shots() -> void:
 	f._land()
 	await wait(120)
 	await shot("x_landing")
+	get_tree().quit(0)
+
+func interior_shots() -> void:
+	Game.new_commander()
+	main.dock(0, false)
+	await wait(40)
+	await shot("i_arrive1")
+	await wait(100)
+	await shot("i_arrive2")
+	await wait(420)
+	var st = main.screen
+	var it = st.interior
+	await shot("i_home_ui")
+	st.visible = false
+	await shot("i_hangar")
+	for r in ["market", "equipment", "bar", "shipyard", "bulletin", "commander", "sysdata"]:
+		it.goto(r)
+		await wait(25)
+		await shot("i_walk_" + r)
+		await wait(400)
+		await shot("i_" + r)
+	it.goto("hangar")
+	await wait(500)
+	st.visible = true
+	st.show_page("market")
+	await wait(500)
+	await shot("i_market_ui")
+	st.show_page("home")
+	await wait(500)
+	st._launch()
+	await wait(110)
+	await shot("i_launch")
+	await wait(200)
+	p("DONE OK")
+	get_tree().quit(0)
+
+func ship_view() -> void:
+	var w = Node3D.new()
+	main.add_child(w)
+	var we = WorldEnvironment.new(); var e = Environment.new()
+	e.background_mode = Environment.BG_COLOR; e.background_color = Color(0.15, 0.16, 0.2)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(0.5, 0.5, 0.55)
+	we.environment = e; w.add_child(we)
+	var l = DirectionalLight3D.new(); l.rotation = Vector3(-0.8, 0.5, 0); l.light_energy = 1.4; w.add_child(l)
+	var m = Models.make("sparrow"); w.add_child(m)
+	var c = Camera3D.new(); w.add_child(c); c.current = true
+	var views = [[Vector3(5, 4, 6), "a"], [Vector3(0, 8, 0.01), "top"], [Vector3(-3, 1, -7), "front"], [Vector3(2, 1.5, 7.5), "rear"], [Vector3(-7, 0.6, 0.5), "side"], [Vector3(4, -3, -4), "under"]]
+	for v in views:
+		c.position = v[0]
+		c.look_at(Vector3.ZERO, Vector3.UP if v[1] != "top" else Vector3.FORWARD)
+		await shot("ship_" + v[1])
 	get_tree().quit(0)

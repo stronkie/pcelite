@@ -9,6 +9,20 @@ B = os.path.join(ROOT, 'build')
 
 def pictures_readme():
     L = json.load(open(os.path.join(HERE, 'art_list.json')))
+    # Mark's own photos (goods, equipment, his ship) replace the drawn icons where they exist
+    for a in L:
+        if a['folder'] in ('goods', 'equipment') and a['file'].endswith('.png'):
+            jp = a['file'][:-4] + '.jpg'
+            if os.path.exists(os.path.join(ROOT, 'art', a['folder'], jp)):
+                a['file'] = jp; a['size'] = '1200x800'; a['what'] = 'YOUR PICTURE: ' + a['what']; a['prompt'] = ''
+        if a['folder'] == 'shipyard' and a['file'] == 'sparrow.jpg':
+            a['what'] = 'YOUR PICTURE: your starting ship (side view photo)'; a['prompt'] = ''
+    L.append({'folder': 'ships', 'file': 'cobra_top.jpg', 'size': '1920x1280', 'what': 'YOUR PICTURE: your ship from above. The game builds the hull from this outline and paints it with it (nose up, same place and size).', 'prompt': ''})
+    L.append({'folder': 'ships', 'file': 'cobra_rear.jpg', 'size': '1920x1280', 'what': 'YOUR PICTURE: your ship from behind (paints the back of the hull).', 'prompt': ''})
+    pd = os.path.join(ROOT, 'art', 'people')
+    for f in sorted(os.listdir(pd)):
+        if f.endswith('.png'):
+            L.append({'folder': 'people', 'file': f, 'size': '1400x1280', 'what': 'Walking person in the station (from the World of Stronkie PC Edition): 7x4 frames, right/front/back/dance.', 'prompt': ''})
     by = collections.OrderedDict()
     for a in L: by.setdefault(a['folder'], []).append(a)
     intro = {'backgrounds': 'Full screen pictures behind the menus and screens.',
@@ -20,7 +34,8 @@ def pictures_readme():
              'ships': 'Hull textures, tiled over the 3D ships. Seamless tileable squares.',
              'stations': 'Textures of the station, bases, gates, lane rings, asteroids, crates. Seamless tileable squares.',
              'shipyard': 'The big picture of each ship in the shipyard (16:9).',
-             'goods': 'Market icons (square).', 'equipment': 'Equipment shop icons (square), eq_00 to eq_15 in the shop order.',
+             'goods': 'Market pictures (3:2 photos, or square icons).', 'equipment': 'Equipment shop pictures (3:2 photos, or square icons), eq_00 to eq_15 in the shop order.',
+             'people': 'The people walking around in the stations (sprite sheets, keep the frame grid).',
              'ui': 'The logo, the cockpit frame (F4 in flight) and your Stronkie Soft banner (shown at the start).'}
     out = ["STRONKIE'S SPACE TRADER - PC EDITION", "PICTURES TO UPGRADE", "Created By Mark Stronks, Stronkie Soft", "=" * 60, "",
            "Every picture the PC Edition uses is in this zip, in the folders the game",
