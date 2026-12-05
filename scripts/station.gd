@@ -27,6 +27,7 @@ func _ready() -> void:
 	interior = load("res://scripts/interior.gd").new()
 	main.add_child(interior)
 	interior.setup(Game.port_kind())
+	interior.st = self
 	var top = UI.panel()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 24; top.offset_right = -24; top.offset_top = 16; top.offset_bottom = 90
@@ -54,7 +55,7 @@ func _ready() -> void:
 		["4  SHIPYARD", func(): show_page("shipyard")], ["5  MAPS", func(): main.map_screen(0, refresh)],
 		["6  STAR CHART", func(): main.galaxy_map(true, refresh)], ["7  BULLETIN BOARD", func(): show_page("bulletin")],
 		["8  THE BAR", func(): show_page("bar")], ["9  COMMANDER", func(): show_page("commander")],
-		["0  SYSTEM DATA", func(): show_page("sysdata")], ["S  SAVE GAME", _save], ["O  OPTIONS", func(): main.options(refresh)],
+		["0  SYSTEM DATA", func(): show_page("sysdata")], ["W  WALK AROUND", _walk], ["S  SAVE GAME", _save], ["O  OPTIONS", func(): main.options(refresh)],
 		["Q  QUIT TO TITLE", _quit]]
 	for it in items:
 		var b = UI.button(it[0], it[1], 23)
@@ -508,8 +509,22 @@ func _save() -> void:
 func _quit() -> void:
 	main.confirm("QUIT TO THE TITLE?\n(UNSAVED PROGRESS IS LOST)", func(): main.quit_to_title())
 
+## walk around the station yourself (the menus hide until you are back)
+func _walk() -> void:
+	if busy: return
+	visible = false
+	interior.start_free_walk()
+
+func walk_done(p: String) -> void:
+	visible = true
+	page = p
+	cpanel.modulate.a = 0.0
+	var tw = create_tween()
+	tw.tween_property(cpanel, "modulate:a", 1.0, 0.35).set_delay(0.2)
+	_build(p)
+
 func _unhandled_input(e: InputEvent) -> void:
-	if main.overlay or busy: return
+	if main.overlay or busy or interior.free_walk: return
 	if e is InputEventKey and e.pressed and not e.echo:
 		var k: int = e.keycode
 		if e.ctrl_pressed: return
@@ -525,6 +540,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_8: show_page("bar")
 			KEY_9: show_page("commander")
 			KEY_0: show_page("sysdata")
+			KEY_W: _walk()
 			KEY_S: _save()
 			KEY_O: main.options(refresh)
 			KEY_Q: _quit()

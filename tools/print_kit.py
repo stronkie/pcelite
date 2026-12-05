@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SHOTS, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 os.makedirs(OUT, exist_ok=True)
-VERSION = 'V1.2'
+VERSION = 'V1.3'
 NAME = 'StronkiesSpaceTrader_PC'
 U = json.load(open(os.path.join(ROOT, 'data', 'universe.json')))
 ART = os.path.join(ROOT, 'art')
@@ -164,8 +164,10 @@ def manual():
         first two chapters of the story. Everything else is the same as the full game.</div>
       <img class="shot" src="{shot('01_title')}"><div class="cap">The title screen, with Gateway Station flying by.</div>''', 2))
     pg.append(mpage(f'''<h1>In the station</h1>
-      <p>When you dock you walk around a real station. Each menu option takes you to its room: out of the door,
-        along the corridor with its moving walkway, in through the next door.</p>
+      <p>Every port is a real station with a fixed map: three junctions on one spine of modules, each room in its own
+        place. Each menu option walks you to its room over the map (Space skips the walk), and the station map at the
+        bottom shows where you are. Press <b>W</b> to walk around yourself: W A S D and the mouse, E uses the room you
+        are in, Tab or Esc takes you back to the menu.</p>
       <img class="shot" src="{shot('i_market_ui')}"><div class="cap">The market: buy low, sell high. Under the mouse, the picture of the goods.</div>
       <table><tr><th>Key</th><th>Room</th><th>What you do there</th></tr>
         <tr><td class="k">1</td><td>Hangar</td><td>Launch. Your ship takes off through the bay doors.</td></tr>
@@ -176,6 +178,7 @@ def manual():
         <tr><td class="k">7</td><td>Bulletin board</td><td>Contracts: cargo, passengers, bounties, escorts.</td></tr>
         <tr><td class="k">8</td><td>The bar</td><td>Rumours, trade tips and wingmen for hire (up to 3).</td></tr>
         <tr><td class="k">9 / 0</td><td>Commander / system data</td><td>Your record, rank and the star system.</td></tr>
+        <tr><td class="k">W</td><td colspan="2">Walk around the station yourself</td></tr>
         <tr><td class="k">S / O / Q</td><td colspan="2">Save the game / options / quit to the title</td></tr></table>''', 3, section='Stations'))
     pg.append(mpage(f'''<h1>Flying</h1>
       <p>Steer with the mouse: the ship turns toward the pointer. Roll with Q and E or the cursor keys, speed up with W and

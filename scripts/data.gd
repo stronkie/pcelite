@@ -5,7 +5,7 @@ extends Node
 ## Enhanced Edition data by tools/make_data.py (data/universe.json).
 
 const SCALE := 1.0 / 50.0          # Amiga world units -> PC units
-const VERSION := "1.2"
+const VERSION := "1.3"
 const ITCH_URL := "https://stronkie.itch.io/"
 const DISCORD_URL := "https://discord.gg/agn4aWZum"
 

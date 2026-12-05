@@ -1,4 +1,4 @@
-STRONKIE'S SPACE TRADER - PC EDITION  V1.2
+STRONKIE'S SPACE TRADER - PC EDITION  V1.3
 The Enhanced Edition of the Amiga 500 game, rebuilt for PC (Windows)
 Created By Mark Stronks, Stronkie Soft (c) 2026
 
@@ -63,9 +63,13 @@ AT A STATION OR BASE
   1 launch  2 market  3 equipment  4 shipyard  5 maps  6 star chart
   7 bulletin board (contracts)  8 the bar  9 commander  0 system data,
   S save game (3 slots), O options, Q quit. Everything can be clicked.
-  Inside every port you walk through the live 3D rooms: the hangar with
-  your ship, the market, the equipment shop, the shipyard, the bar, the
-  bulletin board, your quarters and the observation deck.
+  Every port is a real station with a fixed map: three junctions on one
+  spine of modules, the hangar, market, equipment shop, shipyard, bar,
+  bulletin board, quarters and observation deck each in their own place.
+  Choosing a menu option walks you there over the map (SPACE skips the
+  walk). The station map at the bottom shows where you are.
+  W walk around yourself: W A S D / arrows walk, mouse looks, SHIFT runs,
+  E uses the room you are in, TAB or ESC takes you back to the menu.
   The game saves itself every time you dock (LOAD GAME: AUTOSAVE).
   The trade computer remembers every price you see and shows the best deals.
 

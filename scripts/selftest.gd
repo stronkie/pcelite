@@ -289,10 +289,6 @@ func extra_shots() -> void:
 func interior_shots() -> void:
 	Game.new_commander()
 	main.dock(0, false)
-	await wait(40)
-	await shot("i_arrive1")
-	await wait(100)
-	await shot("i_arrive2")
 	await wait(420)
 	var st = main.screen
 	var it = st.interior
@@ -301,18 +297,48 @@ func interior_shots() -> void:
 	await shot("i_hangar")
 	for r in ["market", "equipment", "bar", "shipyard", "bulletin", "commander", "sysdata"]:
 		it.goto(r)
-		await wait(25)
+		await wait(90)
 		await shot("i_walk_" + r)
-		await wait(400)
+		await wait(900)
 		await shot("i_" + r)
+	# views along the map
+	var views = [[Vector3(4.5, 1.7, 0), Vector3(20, 1.7, 0), "i_spine_a"], [Vector3(14, 1.7, 0), Vector3(22, 2.4, 0), "i_junction2"],
+		[Vector3(26.5, 1.7, 0.5), Vector3(40, 1.6, -1.0), "i_spine_b"], [Vector3(22, 1.7, 1.5), Vector3(22, 1.6, 8), "i_tunnel_market"],
+		[Vector3(30, 1.7, 0.6), Vector3(30, 1.5, -6), "i_window"]]
+	for v in views:
+		it.walk = {}
+		it.cam.global_position = v[0]
+		it.cam.look_at(v[1], Vector3.UP)
+		await wait(10)
+		await shot(v[2])
+	# you can't walk through walls: push the walker into a module wall and into the market crates
 	it.goto("hangar")
-	await wait(500)
+	await wait(900)
+	it.start_free_walk()
+	it.body.global_position = Vector3(10, 0.02, 0)
+	for k in 60:
+		it.body.velocity = Vector3(0, 0, -4)
+		it.body.move_and_slide()
+	p("WALL TEST z=%.2f (wall at -1.3)" % it.body.global_position.z)
+	if it.body.global_position.z < -1.31: p("SCRIPT ERROR: walked through the module wall")
+	it.body.global_position = Vector3(22, 0.02, 0)
+	for k in 200:
+		it.body.velocity = Vector3(0, 0, 4)
+		it.body.move_and_slide()
+	p("MARKET WALK z=%.2f room=%s" % [it.body.global_position.z, it._room_at(it.body.global_position + Vector3(0, 1.7, 0))])
+	await wait(5)
+	await shot("i_freewalk")
+	it._end_free_walk(true)
+	await wait(400)
+	await shot("i_after_walk")
+	it.goto("hangar")
+	await wait(900)
 	st.visible = true
 	st.show_page("market")
 	await wait(500)
 	await shot("i_market_ui")
 	st.show_page("home")
-	await wait(500)
+	await wait(900)
 	st._launch()
 	await wait(110)
 	await shot("i_launch")

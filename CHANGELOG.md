@@ -1,5 +1,19 @@
 # Stronkie's Space Trader - PC Edition - Change Log
 
+## V1.3 (5 December 2026)
+- The station has a real, fixed map: three junction nodes on one spine of narrow modules, and
+  every room in its own place on a node with its own hatch tunnel (hangar, bulletin board and
+  equipment at Junction 01, quarters and market at Junction 02, observation deck, bar and
+  shipyard at Junction 03).
+- It looks like a real space station now: walls full of rack panels, switch panels, vents and
+  labels, glowing screens with telemetry, handrails, cable bundles, stowage bags, fire
+  extinguishers, hazard-striped hatches, junction signs with arrows to everything, and big
+  windows with the planet outside.
+- Walking by the menu follows the map, through the modules, junctions and hatches, never
+  through walls. SPACE skips the walk. A station map at the bottom shows where you are.
+- New: W WALK AROUND, walk the station yourself (optional). Walls, racks, counters and furniture
+  are solid; E uses the room you are in, TAB or ESC goes back to the menu.
+
 ## V1.2 (4 December 2026)
 - Station interiors rebuilt: one main corridor with a moving walkway, the hangar at its end and
   the rooms on both sides. Every room is closed (floor, ceiling, walls) with a sliding door, so
